@@ -205,7 +205,7 @@
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:37.5%;">
-<p><img data-src="images/icon1_nb.png" style="margin-left:-60px"></p>
+<p><img data-src="images/icon1_nb.png" style="margin-left:-10px"></p>
 </div><div class="column" style="width:60%;">
 <div class="title" data-id="title">
 <p>Módulo 3: Visualización de datos con <code>{ggplot2}</code></p>
@@ -213,17 +213,17 @@
 <p>Mauricio Moreno, PhD</p>
 <p>sábado 28 de noviembre de 2026</p>
 </div></div>
-<p><img data-src="images/ggplot.png" class="image-left"></p>
+<p><img data-src="images/ggplot.png" class="absolute" style="left: 0px; bottom: 50px; width: 460px; "></p>
 </section>
 <section id="hoy" class="slide level2">
 <h2>Hoy</h2>
 <ol type="1">
-<li>Elegir el gráfico según las variables</li>
-<li>Gráficos comunes</li>
+<li>Tipos de gráficos según las variables</li>
+<li>Gráficos univariados y bivariados</li>
+<li>Combinar y exportar gráficos</li>
 <li>Figuras con estadísticos</li>
-<li>Gráficos especiales: facetas y mapas de calor</li>
-<li>Escalas, etiquetas y temas</li>
-<li>Exportar gráficos</li>
+<li>Gráficos especiales con <code>{tidyplots}</code></li>
+<li>Análisis exploratorio con <code>{GWalkR}</code></li>
 </ol>
 </section>
 <section id="los-datos-de-hoy" class="slide level2 smaller">
@@ -232,8 +232,8 @@
 <details class="code-fold">
 <summary>Mostrar el código</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a></a>pinguinos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"datos/pinguinos.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(sex)) <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a></a>pinguinos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"datos/pinguinos.csv"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-3"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(sex)) <span class="sc">%&gt;%</span></span>
 <span id="cb1-4"><a></a>  <span class="fu">mutate</span>(<span class="at">species =</span> <span class="fu">factor</span>(species), <span class="at">sex =</span> <span class="fu">factor</span>(sex), <span class="at">island =</span> <span class="fu">factor</span>(island))</span>
 <span id="cb1-5"><a></a>pinguinos</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
@@ -257,10 +257,698 @@
 </div>
 <p>Quitamos las 11 filas sin sexo, para que no aparezca una categoría <code>NA</code> en los gráficos.</p>
 </section>
+<section id="otras-tablas-que-usaremos" class="slide level2 smaller">
+<h2>Otras tablas que usaremos</h2>
+<p>Además de <code>pinguinos</code>, usaremos tablas que ya vienen con R, así que no hay que leer ningún archivo:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tabla</th>
+<th style="text-align: left;">Viene en</th>
+<th style="text-align: left;">Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>msleep</code></td>
+<td style="text-align: left;"><code>{ggplot2}</code></td>
+<td style="text-align: left;">horas de sueño y otras características de 83 mamíferos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>airquality</code></td>
+<td style="text-align: left;">R base (<code>{datasets}</code>)</td>
+<td style="text-align: left;">calidad del aire en Nueva York, de mayo a septiembre de 1973</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mpg</code></td>
+<td style="text-align: left;"><code>{ggplot2}</code></td>
+<td style="text-align: left;">consumo de combustible de 234 modelos de autos</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>economics</code></td>
+<td style="text-align: left;"><code>{ggplot2}</code></td>
+<td style="text-align: left;">series económicas mensuales de EE. UU. (por ejemplo, el gasto de consumo <code>pce</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>diamonds</code></td>
+<td style="text-align: left;"><code>{ggplot2}</code></td>
+<td style="text-align: left;">precio, corte y otras características de unos 54 000 diamantes</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Escribe <code>?msleep</code> (o el nombre de cualquier otra tabla) en la consola para ver qué significa cada columna.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="tipos-de-gráficos" class="slide level2 smaller">
+<h2>Tipos de gráficos</h2>
+<ul>
+<li class="fragment"><p>En resumen, los tipos usados con más frecuencia, dependiendo del tipo de datos son:</p>
+<ul>
+<li class="fragment"><p>Univariados</p>
+<ul>
+<li class="fragment"><p>Datos categóricos</p></li>
+<li class="fragment"><p>Datos cuantitativos</p></li>
+</ul></li>
+<li class="fragment"><p>Bivariados</p>
+<ul>
+<li class="fragment"><p>Datos categóricos vs.&nbsp;datos categóricos</p></li>
+<li class="fragment"><p>Datos cuantitativos vs.&nbsp;datos cuantitativos</p></li>
+<li class="fragment"><p>Datos categóricos vs.&nbsp;datos cuantitativos</p></li>
+</ul></li>
+<li class="fragment"><p>Figuras con estadísticos</p></li>
+</ul></li>
+</ul>
+</section>
 <section>
-<section id="elegir-el-gráfico" class="title-slide slide level1 center">
-<h1>Elegir el gráfico</h1>
+<section id="gráficos-univariados-categóricos" class="title-slide slide level1 center">
+<h1>Gráficos univariados categóricos</h1>
 
+</section>
+<section id="gráficos-de-barras" class="slide level2">
+<h2>Gráficos de barras</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb3" data-code-line-numbers="2-3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb3-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> island)) <span class="sc">+</span></span>
+<span id="cb3-3"><a></a>  <span class="fu">geom_bar</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-2-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-barras-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de barras</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb4" data-code-line-numbers="2-9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb4-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> island, <span class="at">fill =</span> island)) <span class="sc">+</span></span>
+<span id="cb4-3"><a></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb4-4"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Pingüinos de Palmer"</span>,</span>
+<span id="cb4-5"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb4-6"><a></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb4-7"><a></a>       <span class="at">y =</span> <span class="st">"# de Pingüinos"</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb4-9"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-3-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-barras-2" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de barras</h2>
+<p>Ejes con porcentajes usando <code>{scales}</code> y <code>{ggplot2}</code></p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb5" data-code-line-numbers="3|12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb5-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> island, </span>
+<span id="cb5-3"><a></a>           <span class="at">y =</span> <span class="fu">after_stat</span>(count<span class="sc">/</span><span class="fu">sum</span>(count)),</span>
+<span id="cb5-4"><a></a>           <span class="at">fill =</span> island)) <span class="sc">+</span></span>
+<span id="cb5-5"><a></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb5-6"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Pingüinos de Palmer"</span>,</span>
+<span id="cb5-7"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb5-8"><a></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb5-9"><a></a>       <span class="at">y =</span> <span class="st">"% de Pingüinos"</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb5-11"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb5-12"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-barras-3" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de barras</h2>
+<p>Añadiendo texto</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb6" data-code-line-numbers="1-3|9-10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb6-2"><a></a>plt_resumen <span class="ot">&lt;-</span> pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb6-3"><a></a>  <span class="fu">count</span>(island)</span>
+<span id="cb6-4"><a></a></span>
+<span id="cb6-5"><a></a><span class="fu">ggplot</span>(plt_resumen,</span>
+<span id="cb6-6"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> island, </span>
+<span id="cb6-7"><a></a>           <span class="at">y =</span> n,</span>
+<span id="cb6-8"><a></a>           <span class="at">fill =</span> island)) <span class="sc">+</span></span>
+<span id="cb6-9"><a></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb6-10"><a></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb6-11"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Pingüinos de Palmer"</span>,</span>
+<span id="cb6-12"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb6-13"><a></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-14"><a></a>       <span class="at">y =</span> <span class="st">"# de Pingüinos"</span>) <span class="sc">+</span></span>
+<span id="cb6-15"><a></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb6-16"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-5-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-barras-4" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de barras</h2>
+<p>Arreglando texto en los ejes (y otros detalles)</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb7" data-code-line-numbers="2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb7-2"><a></a>plt2_resumen <span class="ot">&lt;-</span> msleep <span class="sc">%&gt;%</span></span>
+<span id="cb7-3"><a></a>  <span class="fu">count</span>(order) <span class="sc">%&gt;%</span></span>
+<span id="cb7-4"><a></a>  <span class="fu">mutate</span>(<span class="at">pge =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb7-5"><a></a>         <span class="at">pge_tex =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(pge <span class="sc">*</span> <span class="dv">100</span>), <span class="st">"%"</span>))</span>
+<span id="cb7-6"><a></a></span>
+<span id="cb7-7"><a></a><span class="fu">ggplot</span>(plt2_resumen,</span>
+<span id="cb7-8"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(order, pge), </span>
+<span id="cb7-9"><a></a>           <span class="at">y =</span> pge,</span>
+<span id="cb7-10"><a></a>           <span class="at">fill =</span> order)) <span class="sc">+</span></span>
+<span id="cb7-11"><a></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb7-12"><a></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> pge_tex), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb7-13"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"% de animales por orden en un estudio del sueño"</span>,</span>
+<span id="cb7-14"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb7-15"><a></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb7-16"><a></a>       <span class="at">y =</span> <span class="st">"% de animales por orden"</span>) <span class="sc">+</span></span>
+<span id="cb7-17"><a></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb7-18"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb7-19"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-6-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-barras-5" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de barras</h2>
+<p>Arreglando texto en los ejes (y otros detalles)</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb8" data-code-line-numbers="10|11|12|18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb8-2"><a></a>plt2_resumen <span class="ot">&lt;-</span> msleep <span class="sc">%&gt;%</span></span>
+<span id="cb8-3"><a></a>  <span class="fu">count</span>(order) <span class="sc">%&gt;%</span></span>
+<span id="cb8-4"><a></a>  <span class="fu">mutate</span>(<span class="at">pge =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb8-5"><a></a>         <span class="at">pge_tex =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(pge <span class="sc">*</span> <span class="dv">100</span>), <span class="st">"%"</span>))</span>
+<span id="cb8-6"><a></a></span>
+<span id="cb8-7"><a></a><span class="fu">ggplot</span>(plt2_resumen,</span>
+<span id="cb8-8"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(order, pge), </span>
+<span id="cb8-9"><a></a>           <span class="at">y =</span> pge)) <span class="sc">+</span></span>
+<span id="cb8-10"><a></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb8-11"><a></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> pge_tex), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.25</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"% de animales por orden</span><span class="sc">\n</span><span class="st">en un estudio del sueño"</span>,</span>
+<span id="cb8-13"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb8-14"><a></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-15"><a></a>       <span class="at">y =</span> <span class="st">"% de animales por orden"</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb8-17"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb8-18"><a></a>  <span class="fu">coord_flip</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-7-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-barras-6" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de barras</h2>
+<p>Rotando el texto en los ejes</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb9" data-code-line-numbers="11|18-19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb9-2"><a></a>plt2_resumen <span class="ot">&lt;-</span> msleep <span class="sc">%&gt;%</span></span>
+<span id="cb9-3"><a></a>  <span class="fu">count</span>(order) <span class="sc">%&gt;%</span></span>
+<span id="cb9-4"><a></a>  <span class="fu">mutate</span>(<span class="at">pge =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb9-5"><a></a>         <span class="at">pge_tex =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(pge <span class="sc">*</span> <span class="dv">100</span>), <span class="st">"%"</span>))</span>
+<span id="cb9-6"><a></a></span>
+<span id="cb9-7"><a></a><span class="fu">ggplot</span>(plt2_resumen,</span>
+<span id="cb9-8"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(order, pge), </span>
+<span id="cb9-9"><a></a>           <span class="at">y =</span> pge)) <span class="sc">+</span></span>
+<span id="cb9-10"><a></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">fill =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> pge_tex), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.25</span>) <span class="sc">+</span></span>
+<span id="cb9-12"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"% de animales por orden</span><span class="sc">\n</span><span class="st">en un estudio del sueño"</span>,</span>
+<span id="cb9-13"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb9-14"><a></a>       <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb9-15"><a></a>       <span class="at">y =</span> <span class="st">"% de animales por orden"</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb9-17"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb9-18"><a></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, </span>
+<span id="cb9-19"><a></a>                                   <span class="at">hjust =</span> <span class="dv">1</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-8-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="gráficos-univariados-cuantitativos" class="title-slide slide level1 center">
+<h1>Gráficos univariados cuantitativos</h1>
+
+</section>
+<section id="histogramas" class="slide level2">
+<h2>Histogramas</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb10" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="fu">ggplot</span>(airquality, <span class="co"># Tabla de datos: airquality (R base)</span></span>
+<span id="cb10-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> Temp)) <span class="sc">+</span></span>
+<span id="cb10-3"><a></a>  <span class="fu">geom_histogram</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-9-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráfico-de-densidad-kernel" class="slide level2">
+<h2>Gráfico de densidad kernel</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb11" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a><span class="fu">ggplot</span>(airquality, <span class="co"># Tabla de datos: airquality (R base)</span></span>
+<span id="cb11-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> Temp)) <span class="sc">+</span></span>
+<span id="cb11-3"><a></a>  <span class="fu">geom_density</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-10-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="gráficos-bivariados-categórico-vs.-categórico" class="title-slide slide level1 center">
+<h1>Gráficos bivariados categórico vs.&nbsp;categórico</h1>
+
+</section>
+<section id="gráfico-de-barras-apiladas" class="slide level2">
+<h2>Gráfico de barras apiladas</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb12" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="fu">ggplot</span>(mpg, <span class="co"># Tabla de datos: mpg (ggplot2)</span></span>
+<span id="cb12-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> class,</span>
+<span id="cb12-3"><a></a>           <span class="at">fill =</span> drv)) <span class="sc">+</span></span>
+<span id="cb12-4"><a></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"stack"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-11-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráfico-de-barras-agrupadas" class="slide level2">
+<h2>Gráfico de barras agrupadas</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb13" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a><span class="fu">ggplot</span>(mpg, <span class="co"># Tabla de datos: mpg (ggplot2)</span></span>
+<span id="cb13-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> class,</span>
+<span id="cb13-3"><a></a>           <span class="at">fill =</span> drv)) <span class="sc">+</span></span>
+<span id="cb13-4"><a></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-12-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráfico-de-barras-agrupadas-1" class="slide level2" data-visibility="uncounted">
+<h2>Gráfico de barras agrupadas</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb14" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">ggplot</span>(mpg, <span class="co"># Tabla de datos: mpg (ggplot2)</span></span>
+<span id="cb14-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> class,</span>
+<span id="cb14-3"><a></a>           <span class="at">fill =</span> drv)) <span class="sc">+</span></span>
+<span id="cb14-4"><a></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">preserve =</span> <span class="st">"single"</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-13-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráfico-de-barras-segmentadas" class="slide level2">
+<h2>Gráfico de barras segmentadas</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb15" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="fu">ggplot</span>(mpg, <span class="co"># Tabla de datos: mpg (ggplot2)</span></span>
+<span id="cb15-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> class,</span>
+<span id="cb15-3"><a></a>           <span class="at">fill =</span> drv)) <span class="sc">+</span></span>
+<span id="cb15-4"><a></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-14-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="agregando-más-formatos" class="slide level2 smaller">
+<h2>Agregando más formatos</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="fu">library</span>(scales)</span>
+<span id="cb16-2"><a></a><span class="fu">ggplot</span>(mpg, </span>
+<span id="cb16-3"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(class,</span>
+<span id="cb16-4"><a></a>                      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"2seater"</span>, <span class="st">"subcompact"</span>, </span>
+<span id="cb16-5"><a></a>                                <span class="st">"compact"</span>, <span class="st">"midsize"</span>, </span>
+<span id="cb16-6"><a></a>                                <span class="st">"minivan"</span>, <span class="st">"suv"</span>, <span class="st">"pickup"</span>)),</span>
+<span id="cb16-7"><a></a>           <span class="at">fill =</span> <span class="fu">factor</span>(drv, </span>
+<span id="cb16-8"><a></a>                         <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"r"</span>, <span class="st">"4"</span>),</span>
+<span id="cb16-9"><a></a>                         <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"delantera"</span>, </span>
+<span id="cb16-10"><a></a>                                    <span class="st">"trasera"</span>, </span>
+<span id="cb16-11"><a></a>                                    <span class="st">"4x4"</span>)))) <span class="sc">+</span> </span>
+<span id="cb16-12"><a></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span></span>
+<span id="cb16-13"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, .<span class="dv">2</span>), </span>
+<span id="cb16-14"><a></a>                     <span class="at">label =</span> percent) <span class="sc">+</span></span>
+<span id="cb16-15"><a></a>  <span class="fu">scale_fill_brewer</span>(<span class="at">palette =</span> <span class="st">"Set2"</span>) <span class="sc">+</span></span>
+<span id="cb16-16"><a></a>  <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">"Porcentaje"</span>, </span>
+<span id="cb16-17"><a></a>       <span class="at">fill=</span><span class="st">"Tracción"</span>,</span>
+<span id="cb16-18"><a></a>       <span class="at">x =</span> <span class="st">"Clase"</span>,</span>
+<span id="cb16-19"><a></a>       <span class="at">title =</span> <span class="st">"Tracción de autos por clase"</span>) <span class="sc">+</span></span>
+<span id="cb16-20"><a></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-15-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="gráficos-bivariados-cuantitativo-vs.-cuantitativo" class="title-slide slide level1 center">
+<h1>Gráficos bivariados cuantitativo vs.&nbsp;cuantitativo</h1>
+
+</section>
+<section id="gráficos-de-dispersión" class="slide level2">
+<h2>Gráficos de dispersión</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb17" data-code-line-numbers="1|4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_depth_mm, </span>
+<span id="cb17-3"><a></a>             <span class="at">y =</span> bill_length_mm)) <span class="sc">+</span></span>
+<span id="cb17-4"><a></a>  <span class="fu">geom_point</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-16-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-dispersión-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos de dispersión</h2>
+<p>Añadiendo líneas de regresión</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18" data-code-line-numbers="5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_depth_mm, </span>
+<span id="cb18-3"><a></a>             <span class="at">y =</span> bill_length_mm)) <span class="sc">+</span></span>
+<span id="cb18-4"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb18-5"><a></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-17-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19" data-code-line-numbers="5-6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_depth_mm, </span>
+<span id="cb19-3"><a></a>             <span class="at">y =</span> bill_length_mm)) <span class="sc">+</span></span>
+<span id="cb19-4"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb19-5"><a></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, </span>
+<span id="cb19-6"><a></a>              <span class="at">formula =</span> y <span class="sc">~</span> <span class="fu">poly</span>(x, <span class="dv">2</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-18-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-líneas" class="slide level2">
+<h2>Gráficos de líneas</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb20" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>economics <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> date, </span>
+<span id="cb20-3"><a></a>             <span class="at">y =</span> pce)) <span class="sc">+</span></span>
+<span id="cb20-4"><a></a>  <span class="fu">geom_line</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-19-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="gráficos-bivariados-categórico-vs.-cuantitativo" class="title-slide slide level1 center">
+<h1>Gráficos bivariados categórico vs.&nbsp;cuantitativo</h1>
+
+</section>
+<section id="gráficos-de-barras-para-estadísticos-descriptivos" class="slide level2">
+<h2>Gráficos de barras (para estadísticos descriptivos)</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb21" data-code-line-numbers="1-5|12-14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>fig_dia <span class="ot">&lt;-</span> diamonds <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a></a>  <span class="fu">group_by</span>(cut) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a></a>  <span class="fu">summarise</span>(<span class="at">precio_media =</span> <span class="fu">mean</span>(price),</span>
+<span id="cb21-4"><a></a>            <span class="at">std.dev =</span> <span class="fu">sd</span>(price),</span>
+<span id="cb21-5"><a></a>            <span class="at">se =</span> std.dev<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">n</span>()))</span>
+<span id="cb21-6"><a></a></span>
+<span id="cb21-7"><a></a>fig_dia <span class="sc">%&gt;%</span></span>
+<span id="cb21-8"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(cut, precio_media), </span>
+<span id="cb21-9"><a></a>             <span class="at">y =</span> precio_media,  </span>
+<span id="cb21-10"><a></a>             <span class="at">fill =</span> cut)) <span class="sc">+</span></span>
+<span id="cb21-11"><a></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>) <span class="sc">+</span></span>
+<span id="cb21-12"><a></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> precio_media <span class="sc">-</span> se,</span>
+<span id="cb21-13"><a></a>                    <span class="at">ymax =</span> precio_media <span class="sc">+</span> se),</span>
+<span id="cb21-14"><a></a>                <span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">"red"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-20-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-densidad-kernel-agrupados" class="slide level2">
+<h2>Gráficos de densidad kernel agrupados</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb22" data-code-line-numbers="2-4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, </span>
+<span id="cb22-3"><a></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb22-4"><a></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-21-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-caja-y-bigote" class="slide level2">
+<h2>Gráficos de caja y bigote</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb23" data-code-line-numbers="2-5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> species,</span>
+<span id="cb23-3"><a></a>             <span class="at">y =</span> bill_length_mm, </span>
+<span id="cb23-4"><a></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb23-5"><a></a>  <span class="fu">geom_boxplot</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-violín" class="slide level2">
+<h2>Gráficos de violín</h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb24" data-code-line-numbers="2-5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> species,</span>
+<span id="cb24-3"><a></a>             <span class="at">y =</span> bill_length_mm, </span>
+<span id="cb24-4"><a></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb24-5"><a></a>  <span class="fu">geom_violin</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-23-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-de-violín-1" class="slide level2" data-visibility="uncounted">
+<h2>Gráficos de violín</h2>
+<p>Combinados con caja y bigotes</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb25" data-code-line-numbers="6-9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> species,</span>
+<span id="cb25-3"><a></a>             <span class="at">y =</span> bill_length_mm, </span>
+<span id="cb25-4"><a></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb25-5"><a></a>  <span class="fu">geom_violin</span>()<span class="sc">+</span></span>
+<span id="cb25-6"><a></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb25-7"><a></a>               <span class="at">fill =</span> <span class="st">"orange"</span>,</span>
+<span id="cb25-8"><a></a>               <span class="at">outlier.color =</span> <span class="st">"red"</span>,</span>
+<span id="cb25-9"><a></a>               <span class="at">outlier.size =</span> <span class="dv">3</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="combinando-y-exportando-gráficos" class="title-slide slide level1 center">
+<h1>Combinando y exportando gráficos</h1>
+
+</section>
+<section id="patchwork" class="slide level2 smaller">
+<h2><code>{patchwork}</code></h2>
+<p>Primero guardamos tres gráficos que ya hicimos como objetos:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar el código</summary>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb26-2"><a></a>p1 <span class="ot">&lt;-</span> pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> species,</span>
+<span id="cb26-4"><a></a>             <span class="at">y =</span> bill_length_mm, </span>
+<span id="cb26-5"><a></a>             <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb26-6"><a></a>  <span class="fu">geom_violin</span>()<span class="sc">+</span></span>
+<span id="cb26-7"><a></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb26-8"><a></a>               <span class="at">fill =</span> <span class="st">"orange"</span>,</span>
+<span id="cb26-9"><a></a>               <span class="at">outlier.color =</span> <span class="st">"red"</span>,</span>
+<span id="cb26-10"><a></a>               <span class="at">outlier.size =</span> <span class="dv">3</span>)</span>
+<span id="cb26-11"><a></a></span>
+<span id="cb26-12"><a></a>p2 <span class="ot">&lt;-</span> pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb26-13"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_depth_mm, </span>
+<span id="cb26-14"><a></a>             <span class="at">y =</span> bill_length_mm)) <span class="sc">+</span></span>
+<span id="cb26-15"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb26-16"><a></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span>
+<span id="cb26-17"><a></a></span>
+<span id="cb26-18"><a></a>p3 <span class="ot">&lt;-</span> economics <span class="sc">%&gt;%</span></span>
+<span id="cb26-19"><a></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> date, </span>
+<span id="cb26-20"><a></a>             <span class="at">y =</span> pce)) <span class="sc">+</span></span>
+<span id="cb26-21"><a></a>  <span class="fu">geom_line</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p>Luego los combinamos: <code>+</code> los pone lado a lado y <code>/</code> uno debajo del otro.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a>(p1 <span class="sc">+</span> p2)<span class="sc">/</span>p3</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-26-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="patchwork-1" class="slide level2" data-visibility="uncounted">
+<h2><code>{patchwork}</code></h2>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a>fig1 <span class="ot">&lt;-</span> (p1 <span class="sc">+</span> p2)<span class="sc">/</span>p3 <span class="sc">+</span> <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"A"</span>)</span>
+<span id="cb28-2"><a></a>fig1</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-27-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
+<section id="exportando-gráficos-con-ggsave" class="slide level2">
+<h2>Exportando gráficos con <code>ggsave</code></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a><span class="fu">ggsave</span>(<span class="st">"resultados/figura1.png"</span>, <span class="at">plot =</span> fig1, <span class="at">width =</span> <span class="dv">8</span>)</span>
+<span id="cb29-2"><a></a><span class="fu">ggsave</span>(<span class="st">"resultados/figura1.jpg"</span>, <span class="at">plot =</span> fig1, <span class="at">width =</span> <span class="dv">8</span>)</span>
+<span id="cb29-3"><a></a><span class="fu">ggsave</span>(<span class="st">"resultados/figura1.pdf"</span>, <span class="at">plot =</span> fig1, <span class="at">width =</span> <span class="dv">8</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Mira en la ayuda para más información de los argumentos de <code>ggsave</code>.</p>
 </section>
 <section id="qué-gráfico-uso" class="slide level2 smaller">
 <h2>¿Qué gráfico uso?</h2>
@@ -312,112 +1000,6 @@
 </table>
 </section></section>
 <section>
-<section id="gráficos-comunes" class="title-slide slide level1 center">
-<h1>Gráficos comunes</h1>
-
-</section>
-<section id="barras" class="slide level2 smaller">
-<h2>Barras</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species)) <span class="sc">+</span></span>
-<span id="cb3-2"><a></a>  <span class="fu">geom_bar</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-2-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> island, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
-<span id="cb4-2"><a></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-3-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p><code>geom_bar()</code> cuenta las filas. Si ya tienes los conteos en una columna, usa <code>geom_col()</code>.</p>
-</section>
-<section id="distribuciones" class="slide level2 smaller">
-<h2>Distribuciones</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb5-2"><a></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">200</span>,</span>
-<span id="cb5-3"><a></a>                 <span class="at">color =</span> <span class="st">"white"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-4-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> body_mass_g, <span class="at">fill =</span> species)) <span class="sc">+</span></span>
-<span id="cb6-2"><a></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-5-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section>
-<section id="una-numérica-y-una-categórica" class="slide level2 smaller">
-<h2>Una numérica y una categórica</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb7-2"><a></a>  <span class="fu">geom_boxplot</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-6-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb8-2"><a></a>  <span class="fu">geom_violin</span>() <span class="sc">+</span></span>
-<span id="cb8-3"><a></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-7-1.png" width="960"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-<p>Con pocos datos, muestra los puntos: un diagrama de caja puede esconder cómo se reparten.</p>
-</section>
-<section id="líneas" class="slide level2 smaller">
-<h2>Líneas</h2>
-<p>Datos <code>economics</code>, incluidos en <code>{ggplot2}</code>: desempleo mensual en EE. UU.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="fu">ggplot</span>(economics, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> unemploy <span class="sc">/</span> <span class="dv">1000</span>)) <span class="sc">+</span></span>
-<span id="cb9-2"><a></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb9-3"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Desempleados (millones)"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
-</div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-8-1.png" width="1056" class="r-stretch"></section></section>
-<section>
 <section id="figuras-con-estadísticos" class="title-slide slide level1 center">
 <h1>Figuras con estadísticos</h1>
 
@@ -425,41 +1007,47 @@
 <section id="medias-y-barras-de-error" class="slide level2 smaller">
 <h2>Medias y barras de error</h2>
 <p><code>stat_summary()</code> calcula el estadístico por nosotros: aquí, la media ± un error estándar.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb10-2"><a></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb10-3"><a></a>  <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_se, <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="fl">0.8</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
+<span id="cb30-2"><a></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb30-3"><a></a>  <span class="fu">stat_summary</span>(<span class="at">fun.data =</span> mean_se, <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="fl">0.8</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-29-1.png" width="960"></p>
+</figure>
 </div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-9-1.png" width="960" class="r-stretch"></section>
+</div>
+</div></div>
+</section>
 <section id="medias-y-barras-de-error-calculadas-antes" class="slide level2 smaller">
 <h2>Medias y barras de error, calculadas antes</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Mostrar el código</summary>
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>resumen <span class="ot">&lt;-</span> pinguinos <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a></a>  <span class="fu">group_by</span>(species, sex) <span class="sc">|&gt;</span></span>
-<span id="cb11-3"><a></a>  <span class="fu">summarise</span>(<span class="at">media =</span> <span class="fu">mean</span>(body_mass_g),</span>
-<span id="cb11-4"><a></a>            <span class="at">ee =</span> <span class="fu">sd</span>(body_mass_g) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a>resumen <span class="ot">&lt;-</span> pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb31-2"><a></a>  <span class="fu">group_by</span>(species, sex) <span class="sc">%&gt;%</span></span>
+<span id="cb31-3"><a></a>  <span class="fu">summarise</span>(<span class="at">media =</span> <span class="fu">mean</span>(body_mass_g),</span>
+<span id="cb31-4"><a></a>            <span class="at">ee =</span> <span class="fu">sd</span>(body_mass_g) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">n</span>()), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="fu">ggplot</span>(resumen, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> media, <span class="at">color =</span> sex)) <span class="sc">+</span></span>
-<span id="cb12-2"><a></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.4</span>)) <span class="sc">+</span></span>
-<span id="cb12-3"><a></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> media <span class="sc">-</span> ee, <span class="at">ymax =</span> media <span class="sc">+</span> ee), <span class="at">width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb12-4"><a></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a><span class="fu">ggplot</span>(resumen, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> media, <span class="at">color =</span> sex)) <span class="sc">+</span></span>
+<span id="cb32-2"><a></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.4</span>)) <span class="sc">+</span></span>
+<span id="cb32-3"><a></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> media <span class="sc">-</span> ee, <span class="at">ymax =</span> media <span class="sc">+</span> ee), <span class="at">width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb32-4"><a></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-31-1.png" width="960"></p>
+</figure>
 </div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-11-1.png" width="960" class="r-stretch"></section>
-<section id="líneas-de-tendencia" class="slide level2 smaller">
-<h2>Líneas de tendencia</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">color =</span> species)) <span class="sc">+</span></span>
-<span id="cb13-2"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb13-3"><a></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
 </div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-12-1.png" width="960" class="r-stretch"><p><code>method = "lm"</code> ajusta una recta; la banda es su intervalo de confianza del 95%.</p>
+</div></div>
 </section>
 <section id="section-1" class="slide level2">
 <h2></h2>
@@ -481,154 +1069,197 @@
 
 <img data-src="images/snop.png" class="image-left r-stretch"></section></section>
 <section>
-<section id="gráficos-especiales" class="title-slide slide level1 center">
-<h1>Gráficos especiales</h1>
+<section id="gráficos-especiales-con-tidyplots" class="title-slide slide level1 center">
+<h1>Gráficos especiales con <code>{tidyplots}</code></h1>
 
 </section>
-<section id="facetas" class="slide level2 smaller">
-<h2>Facetas</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm,</span>
-<span id="cb14-2"><a></a>                      <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb14-3"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb14-4"><a></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> species)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="qué-es-tidyplots" class="slide level2 smaller">
+<h2>¿Qué es <code>{tidyplots}</code>?</h2>
+<ul>
+<li class="fragment">Un paquete construido sobre <code>{ggplot2}</code> para hacer figuras listas para un artículo con muy poco código.</li>
+<li class="fragment">Empezamos con <code>tidyplot()</code> y vamos <strong>añadiendo</strong> capas con funciones <code>add_*()</code>, <strong>ajustando</strong> con <code>adjust_*()</code> (por ejemplo, el tamaño con <code>adjust_size()</code>, en milímetros) y <strong>quitando</strong> con <code>remove_*()</code>.</li>
+<li class="fragment">Las capas se unen con el pipe <code>%&gt;%</code>, no con <code>+</code> como en <code>{ggplot2}</code>.</li>
+</ul>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb33" data-code-line-numbers="1|2-3|4-6|7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a><span class="fu">library</span>(tidyplots)</span>
+<span id="cb33-2"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb33-3"><a></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g, <span class="at">color =</span> species) <span class="sc">%&gt;%</span></span>
+<span id="cb33-4"><a></a>  <span class="fu">add_mean_bar</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb33-5"><a></a>  <span class="fu">add_sem_errorbar</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb33-6"><a></a>  <span class="fu">add_data_points_beeswarm</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb33-7"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">135</span>, <span class="at">height =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-13-1.png" width="960"></p>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-32-1.png" style="width:100.0%"></p>
 </figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb15-2"><a></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">250</span>) <span class="sc">+</span></span>
-<span id="cb15-3"><a></a>  <span class="fu">facet_grid</span>(sex <span class="sc">~</span> species)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-14-1.png" width="960"></p>
-</figure>
-</div>
 </div>
 </div>
 </div></div>
-<p><code>facet_wrap(~ a)</code>: un panel por nivel. <code>facet_grid(filas ~ columnas)</code>: una cuadrícula con dos factores.</p>
+</section>
+<section id="test-de-hipótesis" class="slide level2 smaller">
+<h2>Test de hipótesis</h2>
+<p><code>add_test_pvalue()</code> hace la prueba y escribe el valor <em>p</em> sobre el gráfico.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb34" data-code-line-numbers="3|4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb34-2"><a></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g, <span class="at">color =</span> species) <span class="sc">%&gt;%</span></span>
+<span id="cb34-3"><a></a>  <span class="fu">add_boxplot</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb34-4"><a></a>  <span class="fu">add_test_pvalue</span>(<span class="at">ref.group =</span> <span class="dv">1</span>, <span class="at">label =</span> <span class="st">"p.adj.format"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb34-5"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">135</span>, <span class="at">height =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-33-1.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="fragment">
+<ul>
+<li>Por defecto usa una prueba <em>t</em> (<code>method = "t_test"</code>); para Wilcoxon usa <code>method = "wilcox_test"</code>.</li>
+<li><code>ref.group = 1</code> compara cada especie con la primera (Adelie). Sin él, compara todos los pares.</li>
+<li>Con varias comparaciones conviene corregir: <code>p.adjust.method = "holm"</code>.</li>
+</ul>
+</div>
+</section>
+<section id="test-de-hipótesis-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Test de hipótesis</h2>
+<p>Si el color es otra variable, la prueba compara dentro de cada grupo del eje x: aquí, hembras contra machos en cada especie.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb35" data-code-line-numbers="2|6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb35-2"><a></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g, <span class="at">color =</span> sex) <span class="sc">%&gt;%</span></span>
+<span id="cb35-3"><a></a>  <span class="fu">add_mean_bar</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb35-4"><a></a>  <span class="fu">add_sem_errorbar</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb35-5"><a></a>  <span class="fu">add_data_points_beeswarm</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb35-6"><a></a>  <span class="fu">add_test_asterisks</span>(<span class="at">hide_info =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb35-7"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">135</span>, <span class="at">height =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-34-1.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="fragment">
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>El gráfico no revisa los supuestos de la prueba por nosotros: eso sigue siendo nuestro trabajo (normalidad, varianzas, independencia).</p>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="mapas-de-calor" class="slide level2 smaller">
 <h2>Mapas de calor</h2>
-<div class="cell">
-<details class="code-fold">
-<summary>Mostrar el código</summary>
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a>conteos <span class="ot">&lt;-</span> pinguinos <span class="sc">|&gt;</span> <span class="fu">count</span>(species, island)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a><span class="fu">ggplot</span>(conteos, <span class="fu">aes</span>(<span class="at">x =</span> island, <span class="at">y =</span> species, <span class="at">fill =</span> n)) <span class="sc">+</span></span>
-<span id="cb17-2"><a></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb17-3"><a></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n)) <span class="sc">+</span></span>
-<span id="cb17-4"><a></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"#e8f1f8"</span>, <span class="at">high =</span> <span class="st">"#1f5f8b"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
-</div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-16-1.png" width="960" class="r-stretch"></section></section>
-<section>
-<section id="escalas-etiquetas-y-temas" class="title-slide slide level1 center">
-<h1>Escalas, etiquetas y temas</h1>
-
-</section>
-<section id="un-gráfico-por-defecto" class="slide level2 smaller">
-<h2>Un gráfico por defecto…</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm, <span class="at">color =</span> species)) <span class="sc">+</span></span>
-<span id="cb18-2"><a></a>  <span class="fu">geom_point</span>()</span>
-<span id="cb18-3"><a></a>p</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
-</div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-17-1.png" width="960" class="r-stretch"><div class="fragment">
-<p>Un gráfico es un <strong>objeto</strong>: lo guardamos en <code>p</code> y le seguimos sumando capas.</p>
-</div>
-</section>
-<section id="paso-a-paso-listo-para-un-informe" class="slide level2 smaller">
-<h2>…paso a paso, listo para un informe</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a></a>p <span class="sc">+</span></span>
-<span id="cb19-2"><a></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Adelie =</span> <span class="st">"#E69F00"</span>, <span class="at">Chinstrap =</span> <span class="st">"#56B4E9"</span>, <span class="at">Gentoo =</span> <span class="st">"#009E73"</span>)) <span class="sc">+</span></span>
-<span id="cb19-3"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Largo del pico (mm)"</span>, <span class="at">y =</span> <span class="st">"Profundidad del pico (mm)"</span>, <span class="at">color =</span> <span class="st">"Especie"</span>,</span>
-<span id="cb19-4"><a></a>       <span class="at">title =</span> <span class="st">"Cada especie tiene una forma de pico distinta"</span>,</span>
-<span id="cb19-5"><a></a>       <span class="at">caption =</span> <span class="st">"Datos: Gorman et al. (2014), {palmerpenguins}"</span>) <span class="sc">+</span></span>
-<span id="cb19-6"><a></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb19-7"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
-</div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-18-1.png" width="960" class="r-stretch"></section>
-<section id="escalas-y-paletas" class="slide level2 smaller">
-<h2>Escalas y paletas</h2>
-<ul>
-<li class="fragment"><code>scale_color_*()</code> y <code>scale_fill_*()</code> controlan los colores: <code>_manual()</code>, <code>_brewer()</code>, <code>_viridis_d()</code> (discreta) y <code>_viridis_c()</code> (continua).</li>
-<li class="fragment">Usa paletas aptas para <strong>daltonismo</strong>: viridis u Okabe-Ito (la del gráfico anterior).</li>
-<li class="fragment"><code>scale_x_continuous()</code> y <code>scale_y_continuous()</code>: límites, cortes y etiquetas de los ejes.</li>
-<li class="fragment"><code>scale_y_log10()</code>: eje logarítmico.</li>
-</ul>
-</section>
-<section id="temas" class="slide level2 smaller">
-<h2>Temas</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>p <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>add_heatmap()</code> colorea cada celda según una variable numérica: aquí, cuántos pingüinos hay de cada especie en cada isla.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb36" data-code-line-numbers="2|3|4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb36-2"><a></a>  <span class="fu">count</span>(species, island) <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> island, <span class="at">y =</span> species, <span class="at">color =</span> n) <span class="sc">%&gt;%</span></span>
+<span id="cb36-4"><a></a>  <span class="fu">add_heatmap</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb36-5"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">120</span>, <span class="at">height =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-19-1.png" width="960"></p>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-35-1.png" style="width:100.0%"></p>
 </figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>p <span class="sc">+</span> <span class="fu">theme_classic</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-20-1.png" width="960"></p>
-</figure>
-</div>
 </div>
 </div>
 </div></div>
-<p><code>theme()</code> ajusta cualquier detalle: tamaño del texto, posición de la leyenda, líneas de la cuadrícula…</p>
-</section></section>
-<section>
-<section id="exportar-gráficos" class="title-slide slide level1 center">
-<h1>Exportar gráficos</h1>
-
 </section>
-<section id="ggsave" class="slide level2 smaller">
-<h2><code>ggsave()</code></h2>
+<section id="mapas-de-calor-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Mapas de calor</h2>
+<p>Con variables en escalas distintas, <code>scale = "row"</code> estandariza cada fila para comparar las especies.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>grafico <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
-<span id="cb22-2"><a></a></span>
-<span id="cb22-3"><a></a><span class="fu">ggsave</span>(<span class="st">"resultados/picos.png"</span>, <span class="at">plot =</span> grafico, <span class="at">width =</span> <span class="dv">16</span>, <span class="at">height =</span> <span class="dv">10</span>, <span class="at">units =</span> <span class="st">"cm"</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
-<span id="cb22-4"><a></a><span class="fu">ggsave</span>(<span class="st">"resultados/picos.pdf"</span>, <span class="at">plot =</span> grafico, <span class="at">width =</span> <span class="dv">16</span>, <span class="at">height =</span> <span class="dv">10</span>, <span class="at">units =</span> <span class="st">"cm"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<details class="code-fold">
+<summary>Mostrar el código</summary>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a>medias <span class="ot">&lt;-</span> pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb37-2"><a></a>  <span class="fu">pivot_longer</span>(bill_length_mm<span class="sc">:</span>body_mass_g,</span>
+<span id="cb37-3"><a></a>               <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"valor"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb37-4"><a></a>  <span class="fu">group_by</span>(species, variable) <span class="sc">%&gt;%</span></span>
+<span id="cb37-5"><a></a>  <span class="fu">summarise</span>(<span class="at">media =</span> <span class="fu">mean</span>(valor), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
 </div>
-<ul>
-<li class="fragment"><strong>png</strong> con <code>dpi = 300</code> para Word y presentaciones; <strong>pdf</strong> o <strong>svg</strong> (vectoriales) para publicaciones.</li>
-<li class="fragment">Fija <code>width</code> y <code>height</code>: si no, el tamaño depende de la ventana de RStudio.</li>
-</ul>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb38" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a></a>medias <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a></a>  <span class="fu">tidyplot</span>(<span class="at">x =</span> species, <span class="at">y =</span> variable, <span class="at">color =</span> media) <span class="sc">%&gt;%</span></span>
+<span id="cb38-3"><a></a>  <span class="fu">add_heatmap</span>(<span class="at">scale =</span> <span class="st">"row"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb38-4"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">120</span>, <span class="at">height =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-37-1.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div></div>
 </section>
-<section id="combinar-gráficos-con-patchwork" class="slide level2 smaller">
-<h2>Combinar gráficos con <code>{patchwork}</code></h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb23-2"><a></a>g1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>()</span>
-<span id="cb23-3"><a></a>g2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span> <span class="fu">geom_point</span>()</span>
-<span id="cb23-4"><a></a>g1 <span class="sc">+</span> g2 <span class="sc">+</span> <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"A"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
+<section id="gráficos-de-pastel" class="slide level2 smaller">
+<h2>Gráficos de pastel</h2>
+<p>Si solo damos <code>color</code>, <code>add_pie()</code> cuenta las filas de cada grupo.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb39" data-code-line-numbers="2|3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb39-2"><a></a>  <span class="fu">tidyplot</span>(<span class="at">color =</span> species) <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a></a>  <span class="fu">add_pie</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb39-4"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">100</span>, <span class="at">height =</span> <span class="dv">100</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-38-1.png" style="width:100.0%"></p>
+</figure>
 </div>
-<img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-22-1.png" width="1056" class="r-stretch"></section>
+</div>
+</div></div>
+<div class="fragment">
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Los pasteles funcionan con pocas categorías. Comparar ángulos es más difícil que comparar longitudes, así que con muchas categorías es mejor un gráfico de barras.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="gráficos-de-donas" class="slide level2 smaller">
+<h2>Gráficos de donas</h2>
+<p><code>add_donut()</code> es un pastel con un hueco en el centro; <code>split_plot()</code> hace un gráfico por cada isla.</p>
+<div class="cell columns column-output-location">
+<div class="column">
+<div class="sourceCode cell-code" id="cb40" data-code-line-numbers="3|5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a></a>pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb40-2"><a></a>  <span class="fu">tidyplot</span>(<span class="at">color =</span> species) <span class="sc">%&gt;%</span></span>
+<span id="cb40-3"><a></a>  <span class="fu">add_donut</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb40-4"><a></a>  <span class="fu">adjust_size</span>(<span class="at">width =</span> <span class="dv">75</span>, <span class="at">height =</span> <span class="dv">75</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb40-5"><a></a>  <span class="fu">split_plot</span>(<span class="at">by =</span> island)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-3_files/figure-revealjs/unnamed-chunk-39-1.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div></div>
+</section>
 <section id="section-2" class="slide level2">
 <h2></h2>
 <div class="columns">
@@ -647,7 +1278,36 @@
                 
 </div></div>
 
-<img data-src="images/medal.png" class="image-left r-stretch"></section>
+<img data-src="images/medal.png" class="image-left r-stretch"></section></section>
+<section>
+<section id="análisis-exploratorio-de-datos" class="title-slide slide level1 center">
+<h1>Análisis Exploratorio de Datos</h1>
+
+</section>
+<section id="introducción" class="slide level2 smaller">
+<h2>Introducción</h2>
+<ul>
+<li class="fragment"><p>Debería idealmente llevarse a cabo antes de formalmente analizar los datos.</p></li>
+<li class="fragment"><p>Es de mucha importancia porque nos permite:</p>
+<ul>
+<li class="fragment"><p>Hallar posibles inconsistencias de los datos</p></li>
+<li class="fragment"><p>Identificar observaciones perdidas y su posible impacto</p></li>
+<li class="fragment"><p>Determinar la presencia de posibles observaciones anormales (<em>outliers</em>)</p></li>
+<li class="fragment"><p>Tener una idea de la distribución de los datos.</p></li>
+<li class="fragment"><p>Checar por correlaciones múltiples entre las variables (particularmente útil en modelos de regresión lineal)</p></li>
+</ul></li>
+<li class="fragment"><p>El AED no tiene un flujo de trabajo formal, pero siempre vale la pena comenzar por chequear los estadísticos descriptivos y la posible pérdida de datos.</p></li>
+</ul>
+</section>
+<section id="paquete-gwalkr-para-exploración-de-datos" class="slide level2">
+<h2>Paquete <code>{GWalkR}</code> para exploración de datos</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a><span class="co"># install.packages("GWalkR")  # solo la primera vez</span></span>
+<span id="cb41-2"><a></a><span class="fu">library</span>(GWalkR)</span>
+<span id="cb41-3"><a></a><span class="fu">gwalkr</span>(pinguinos)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Se abre una ventana interactiva donde arrastramos columnas para explorar los datos sin escribir código.</p>
+</section>
 <section id="antes-de-la-próxima-sesión" class="slide level2 smaller">
 <h2>Antes de la próxima sesión</h2>
 <ol type="1">

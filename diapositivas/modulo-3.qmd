@@ -33,7 +33,7 @@ callout-appearance: simple
 
 ::: columns
 ::: {.column width="37.5%"}
-![](images/icon1_nb.png){style="margin-left:-60px"}
+![](images/icon1_nb.png){style="margin-left:-10px"}
 :::
 
 ::: {.column width="60%"}
@@ -47,31 +47,511 @@ Mauricio Moreno, PhD
 :::
 :::
 
-![](images/ggplot.png){.image-left}
+![](images/ggplot.png){.absolute bottom=50 left=0 width=460}
 
 ## Hoy
 
-1.  Elegir el gráfico según las variables
-2.  Gráficos comunes
-3.  Figuras con estadísticos
-4.  Gráficos especiales: facetas y mapas de calor
-5.  Escalas, etiquetas y temas
-6.  Exportar gráficos
+1.  Tipos de gráficos según las variables
+2.  Gráficos univariados y bivariados
+3.  Combinar y exportar gráficos
+4.  Figuras con estadísticos
+5.  Gráficos especiales con `{tidyplots}`
+6.  Análisis exploratorio con `{GWalkR}`
 
 ## Los datos de hoy {.smaller}
 
 ```{r}
 #| code-fold: true
 library(tidyverse)
-pinguinos <- read_csv("datos/pinguinos.csv") |>
-  filter(!is.na(sex)) |>
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex)) %>%
   mutate(species = factor(species), sex = factor(sex), island = factor(island))
 pinguinos
 ```
 
 Quitamos las 11 filas sin sexo, para que no aparezca una categoría `NA` en los gráficos.
 
-# Elegir el gráfico
+## Otras tablas que usaremos {.smaller}
+
+Además de `pinguinos`, usaremos tablas que ya vienen con R, así que no hay que leer ningún archivo:
+
+| Tabla | Viene en | Qué contiene |
+|:--|:--|:--|
+| `msleep` | `{ggplot2}` | horas de sueño y otras características de 83 mamíferos |
+| `airquality` | R base (`{datasets}`) | calidad del aire en Nueva York, de mayo a septiembre de 1973 |
+| `mpg` | `{ggplot2}` | consumo de combustible de 234 modelos de autos |
+| `economics` | `{ggplot2}` | series económicas mensuales de EE. UU. (por ejemplo, el gasto de consumo `pce`) |
+| `diamonds` | `{ggplot2}` | precio, corte y otras características de unos 54 000 diamantes |
+
+::: callout-tip
+Escribe `?msleep` (o el nombre de cualquier otra tabla) en la consola para ver qué significa cada columna.
+:::
+
+## Tipos de gráficos {.smaller}
+
+
+::: incremental
+
+-   En resumen, los tipos usados con más frecuencia, dependiendo del tipo de datos son:
+
+    -   Univariados
+    
+        -   Datos categóricos
+        
+        -   Datos cuantitativos
+    
+    -   Bivariados
+    
+        -   Datos categóricos vs. datos categóricos
+        
+        -   Datos cuantitativos vs. datos cuantitativos
+        
+        -   Datos categóricos vs. datos cuantitativos
+        
+    - Figuras con estadísticos
+
+:::
+
+# Gráficos univariados categóricos
+
+## Gráficos de barras
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2-3"
+ggplot(pinguinos,
+       aes(x = island)) +
+  geom_bar()
+```
+
+## Gráficos de barras {visibility="uncounted" .smaller}
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2-9"
+ggplot(pinguinos,
+       aes(x = island, fill = island)) +
+  geom_bar() +
+  labs(title = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = NULL,
+       y = "# de Pingüinos") +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+## Gráficos de barras {visibility="uncounted" .smaller}
+
+Ejes con porcentajes usando `{scales}` y `{ggplot2}`
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "3|12"
+ggplot(pinguinos,
+       aes(x = island, 
+           y = after_stat(count/sum(count)),
+           fill = island)) +
+  geom_bar() +
+  labs(title = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = NULL,
+       y = "% de Pingüinos") +
+  theme_bw() +
+  theme(legend.position = "none") +
+  scale_y_continuous(labels = scales::percent)
+```
+
+## Gráficos de barras {visibility="uncounted" .smaller}
+
+Añadiendo texto
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "1-3|9-10"
+library(dplyr)
+plt_resumen <- pinguinos %>%
+  count(island)
+
+ggplot(plt_resumen,
+       aes(x = island, 
+           y = n,
+           fill = island)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = n), vjust = -0.5) +
+  labs(title = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = NULL,
+       y = "# de Pingüinos") +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+## Gráficos de barras {visibility="uncounted" .smaller}
+
+Arreglando texto en los ejes (y otros detalles)
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2"
+library(dplyr)
+plt2_resumen <- msleep %>%
+  count(order) %>%
+  mutate(pge = n / sum(n),
+         pge_tex = paste0(round(pge * 100), "%"))
+
+ggplot(plt2_resumen,
+       aes(x = reorder(order, pge), 
+           y = pge,
+           fill = order)) +
+  geom_bar(stat = "identity") +
+  geom_text(aes(label = pge_tex), vjust = -0.5) +
+  labs(title = "% de animales por orden en un estudio del sueño",
+       caption = "Gráfica propia",
+       x = NULL,
+       y = "% de animales por orden") +
+  theme_bw() +
+  theme(legend.position = "none") +
+  scale_y_continuous(labels = scales::percent)
+```
+
+## Gráficos de barras {visibility="uncounted" .smaller}
+
+Arreglando texto en los ejes (y otros detalles)
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "10|11|12|18"
+library(dplyr)
+plt2_resumen <- msleep %>%
+  count(order) %>%
+  mutate(pge = n / sum(n),
+         pge_tex = paste0(round(pge * 100), "%"))
+
+ggplot(plt2_resumen,
+       aes(x = reorder(order, pge), 
+           y = pge)) +
+  geom_bar(stat = "identity", fill = "blue") +
+  geom_text(aes(label = pge_tex), hjust = -0.25) +
+  labs(title = "% de animales por orden\nen un estudio del sueño",
+       caption = "Gráfica propia",
+       x = NULL,
+       y = "% de animales por orden") +
+  theme_bw() +
+  scale_y_continuous(labels = scales::percent) +
+  coord_flip()
+```
+
+## Gráficos de barras {visibility="uncounted" .smaller}
+
+Rotando el texto en los ejes
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "11|18-19"
+library(dplyr)
+plt2_resumen <- msleep %>%
+  count(order) %>%
+  mutate(pge = n / sum(n),
+         pge_tex = paste0(round(pge * 100), "%"))
+
+ggplot(plt2_resumen,
+       aes(x = reorder(order, pge), 
+           y = pge)) +
+  geom_bar(stat = "identity", fill = "blue") +
+  geom_text(aes(label = pge_tex), vjust = -0.25) +
+  labs(title = "% de animales por orden\nen un estudio del sueño",
+       caption = "Gráfica propia",
+       x = NULL,
+       y = "% de animales por orden") +
+  theme_bw() +
+  scale_y_continuous(labels = scales::percent) +
+  theme(axis.text.x = element_text(angle = 45, 
+                                   hjust = 1))
+```
+
+
+# Gráficos univariados cuantitativos
+
+## Histogramas
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "3"
+ggplot(airquality, # Tabla de datos: airquality (R base)
+       aes(x = Temp)) +
+  geom_histogram()
+```
+
+
+## Gráfico de densidad kernel
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "3"
+ggplot(airquality, # Tabla de datos: airquality (R base)
+       aes(x = Temp)) +
+  geom_density()
+```
+
+# Gráficos bivariados categórico vs. categórico
+
+## Gráfico de barras apiladas
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "4"
+ggplot(mpg, # Tabla de datos: mpg (ggplot2)
+       aes(x = class,
+           fill = drv)) +
+  geom_bar(position = "stack")
+```
+
+## Gráfico de barras agrupadas
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "4"
+ggplot(mpg, # Tabla de datos: mpg (ggplot2)
+       aes(x = class,
+           fill = drv)) +
+  geom_bar(position = "dodge")
+```
+
+## Gráfico de barras agrupadas {visibility="uncounted"}
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "4"
+ggplot(mpg, # Tabla de datos: mpg (ggplot2)
+       aes(x = class,
+           fill = drv)) +
+  geom_bar(position = position_dodge(preserve = "single"))
+```
+
+
+## Gráfico de barras segmentadas
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "4"
+ggplot(mpg, # Tabla de datos: mpg (ggplot2)
+       aes(x = class,
+           fill = drv)) +
+  geom_bar(position = "fill")
+```
+
+## Agregando más formatos {.smaller}
+
+```{r}
+#| output-location: column-fragment
+library(scales)
+ggplot(mpg, 
+       aes(x = factor(class,
+                      levels = c("2seater", "subcompact", 
+                                "compact", "midsize", 
+                                "minivan", "suv", "pickup")),
+           fill = factor(drv, 
+                         levels = c("f", "r", "4"),
+                         labels = c("delantera", 
+                                    "trasera", 
+                                    "4x4")))) + 
+  geom_bar(position = "fill") +
+  scale_y_continuous(breaks = seq(0, 1, .2), 
+                     label = percent) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(y = "Porcentaje", 
+       fill="Tracción",
+       x = "Clase",
+       title = "Tracción de autos por clase") +
+  theme_minimal()
+```
+
+# Gráficos bivariados cuantitativo vs. cuantitativo
+
+## Gráficos de dispersión
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "1|4"
+pinguinos %>%
+  ggplot(aes(x = bill_depth_mm, 
+             y = bill_length_mm)) +
+  geom_point()
+```
+
+## Gráficos de dispersión {visibility="uncounted" .smaller}
+
+Añadiendo líneas de regresión
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| code-line-numbers: "5"
+pinguinos %>%
+  ggplot(aes(x = bill_depth_mm, 
+             y = bill_length_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| code-line-numbers: "5-6"
+pinguinos %>%
+  ggplot(aes(x = bill_depth_mm, 
+             y = bill_length_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm", 
+              formula = y ~ poly(x, 2))
+```
+:::
+:::
+
+## Gráficos de líneas
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "4"
+economics %>%
+  ggplot(aes(x = date, 
+             y = pce)) +
+  geom_line()
+```
+
+# Gráficos bivariados categórico vs. cuantitativo
+
+## Gráficos de barras (para estadísticos descriptivos)
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "1-5|12-14"
+fig_dia <- diamonds %>%
+  group_by(cut) %>%
+  summarise(precio_media = mean(price),
+            std.dev = sd(price),
+            se = std.dev/sqrt(n()))
+
+fig_dia %>%
+  ggplot(aes(x = reorder(cut, precio_media), 
+             y = precio_media,  
+             fill = cut)) +
+  geom_bar(stat = "identity") +
+  geom_errorbar(aes(ymin = precio_media - se,
+                    ymax = precio_media + se),
+                width = 0.2, color = "red")
+```
+
+## Gráficos de densidad kernel agrupados
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2-4"
+pinguinos %>%
+  ggplot(aes(x = bill_length_mm, 
+             fill = species)) +
+  geom_density(alpha = 0.4)
+```
+
+
+## Gráficos de caja y bigote
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2-5"
+pinguinos %>%
+  ggplot(aes(x = species,
+             y = bill_length_mm, 
+             fill = species)) +
+  geom_boxplot()
+```
+
+## Gráficos de violín
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2-5"
+pinguinos %>%
+  ggplot(aes(x = species,
+             y = bill_length_mm, 
+             fill = species)) +
+  geom_violin()
+```
+
+## Gráficos de violín {visibility="uncounted"}
+
+Combinados con caja y bigotes
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "6-9"
+pinguinos %>%
+  ggplot(aes(x = species,
+             y = bill_length_mm, 
+             fill = species)) +
+  geom_violin()+
+  geom_boxplot(width = 0.15,
+               fill = "orange",
+               outlier.color = "red",
+               outlier.size = 3)
+```
+
+# Combinando y exportando gráficos
+
+## `{patchwork}` {.smaller}
+
+Primero guardamos tres gráficos que ya hicimos como objetos:
+
+```{r}
+#| code-fold: true
+library(patchwork)
+p1 <- pinguinos %>%
+  ggplot(aes(x = species,
+             y = bill_length_mm, 
+             fill = species)) +
+  geom_violin()+
+  geom_boxplot(width = 0.15,
+               fill = "orange",
+               outlier.color = "red",
+               outlier.size = 3)
+
+p2 <- pinguinos %>%
+  ggplot(aes(x = bill_depth_mm, 
+             y = bill_length_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+
+p3 <- economics %>%
+  ggplot(aes(x = date, 
+             y = pce)) +
+  geom_line()
+```
+
+Luego los combinamos: `+` los pone lado a lado y `/` uno debajo del otro.
+
+```{r}
+#| output-location: column-fragment
+(p1 + p2)/p3
+```
+
+## `{patchwork}` {visibility="uncounted"}
+
+```{r}
+#| output-location: column-fragment
+fig1 <- (p1 + p2)/p3 + plot_annotation(tag_levels = "A")
+fig1
+```
+
+## Exportando gráficos con `ggsave`
+
+```{r}
+#| eval: false
+ggsave("resultados/figura1.png", plot = fig1, width = 8)
+ggsave("resultados/figura1.jpg", plot = fig1, width = 8)
+ggsave("resultados/figura1.pdf", plot = fig1, width = 8)
+```
+
+Mira en la ayuda para más información de los argumentos de `ggsave`.
 
 ## ¿Qué gráfico uso? {.smaller}
 
@@ -84,79 +564,7 @@ Quitamos las 11 filas sin sexo, para que no aparezca una categoría `NA` en los 
 | 2 numéricas | ¿Están relacionadas? | dispersión: `geom_point()` |
 | numérica en el tiempo | ¿Cómo cambia? | líneas: `geom_line()` |
 
-# Gráficos comunes
 
-## Barras {.smaller}
-
-::: columns
-::: {.column width="50%"}
-```{r}
-ggplot(pinguinos, aes(x = species)) +
-  geom_bar()
-```
-:::
-
-::: {.column width="50%"}
-```{r}
-ggplot(pinguinos, aes(x = island, fill = species)) +
-  geom_bar(position = "dodge")
-```
-:::
-:::
-
-`geom_bar()` cuenta las filas. Si ya tienes los conteos en una columna, usa `geom_col()`.
-
-## Distribuciones {.smaller}
-
-::: columns
-::: {.column width="50%"}
-```{r}
-ggplot(pinguinos, aes(x = body_mass_g)) +
-  geom_histogram(binwidth = 200,
-                 color = "white")
-```
-:::
-
-::: {.column width="50%"}
-```{r}
-ggplot(pinguinos, aes(x = body_mass_g, fill = species)) +
-  geom_density(alpha = 0.5)
-```
-:::
-:::
-
-## Una numérica y una categórica {.smaller}
-
-::: columns
-::: {.column width="50%"}
-```{r}
-ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
-  geom_boxplot()
-```
-:::
-
-::: {.column width="50%"}
-```{r}
-ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
-  geom_violin() +
-  geom_jitter(width = 0.15, alpha = 0.4)
-```
-:::
-:::
-
-Con pocos datos, muestra los puntos: un diagrama de caja puede esconder cómo se reparten.
-
-## Líneas {.smaller}
-
-Datos `economics`, incluidos en `{ggplot2}`: desempleo mensual en EE. UU.
-
-```{r}
-#| fig-height: 3.6
-#| fig-width: 11
-ggplot(economics, aes(x = date, y = unemploy / 1000)) +
-  geom_line() +
-  labs(x = NULL, y = "Desempleados (millones)")
-```
 
 # Figuras con estadísticos
 
@@ -165,6 +573,7 @@ ggplot(economics, aes(x = date, y = unemploy / 1000)) +
 `stat_summary()` calcula el estadístico por nosotros: aquí, la media ± un error estándar.
 
 ```{r}
+#| output-location: column-fragment
 ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
   geom_jitter(width = 0.15, alpha = 0.3) +
   stat_summary(fun.data = mean_se, color = "#D55E00", size = 0.8)
@@ -174,28 +583,21 @@ ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
 
 ```{r}
 #| code-fold: true
-resumen <- pinguinos |>
-  group_by(species, sex) |>
+resumen <- pinguinos %>%
+  group_by(species, sex) %>%
   summarise(media = mean(body_mass_g),
             ee = sd(body_mass_g) / sqrt(n()), .groups = "drop")
 ```
 
 ```{r}
+#| output-location: column-fragment
 ggplot(resumen, aes(x = species, y = media, color = sex)) +
   geom_point(size = 3, position = position_dodge(width = 0.4)) +
   geom_errorbar(aes(ymin = media - ee, ymax = media + ee), width = 0.15,
                 position = position_dodge(width = 0.4))
 ```
 
-## Líneas de tendencia {.smaller}
 
-```{r}
-ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm")
-```
-
-`method = "lm"` ajusta una recta; la banda es su intervalo de confianza del 95%.
 
 ## {}
 
@@ -215,128 +617,158 @@ ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) 
 
 ![](images/snop.png){.image-left}
 
-# Gráficos especiales
+# Gráficos especiales con `{tidyplots}`
 
-## Facetas {.smaller}
+## ¿Qué es `{tidyplots}`? {.smaller}
 
-::: columns
-::: {.column width="50%"}
+::: incremental
+-   Un paquete construido sobre `{ggplot2}` para hacer figuras listas para un artículo con muy poco código.
+-   Empezamos con `tidyplot()` y vamos **añadiendo** capas con funciones `add_*()`, **ajustando** con `adjust_*()` (por ejemplo, el tamaño con `adjust_size()`, en milímetros) y **quitando** con `remove_*()`.
+-   Las capas se unen con el pipe `%>%`, no con `+` como en `{ggplot2}`.
+:::
+
 ```{r}
-ggplot(pinguinos, aes(x = flipper_length_mm,
-                      y = body_mass_g)) +
-  geom_point() +
-  facet_wrap(~ species)
+#| output-location: column-fragment
+#| fig-width: 7
+#| fig-height: 5
+#| out-width: "100%"
+#| code-line-numbers: "1|2-3|4-6|7"
+library(tidyplots)
+pinguinos %>%
+  tidyplot(x = species, y = body_mass_g, color = species) %>%
+  add_mean_bar(alpha = 0.4) %>%
+  add_sem_errorbar() %>%
+  add_data_points_beeswarm() %>%
+  adjust_size(width = 135, height = 100)
 ```
-:::
 
-::: {.column width="50%"}
+## Test de hipótesis {.smaller}
+
+`add_test_pvalue()` hace la prueba y escribe el valor *p* sobre el gráfico.
+
 ```{r}
-ggplot(pinguinos, aes(x = body_mass_g)) +
-  geom_histogram(binwidth = 250) +
-  facet_grid(sex ~ species)
+#| output-location: column-fragment
+#| fig-width: 7
+#| fig-height: 5
+#| out-width: "100%"
+#| code-line-numbers: "3|4"
+pinguinos %>%
+  tidyplot(x = species, y = body_mass_g, color = species) %>%
+  add_boxplot() %>%
+  add_test_pvalue(ref.group = 1, label = "p.adj.format") %>%
+  adjust_size(width = 135, height = 100)
 ```
-:::
+
+::: {.fragment}
+-   Por defecto usa una prueba *t* (`method = "t_test"`); para Wilcoxon usa `method = "wilcox_test"`.
+-   `ref.group = 1` compara cada especie con la primera (Adelie). Sin él, compara todos los pares.
+-   Con varias comparaciones conviene corregir: `p.adjust.method = "holm"`.
 :::
 
-`facet_wrap(~ a)`: un panel por nivel. `facet_grid(filas ~ columnas)`: una cuadrícula con dos factores.
+## Test de hipótesis {visibility="uncounted" .smaller}
+
+Si el color es otra variable, la prueba compara dentro de cada grupo del eje x: aquí, hembras contra machos en cada especie.
+
+```{r}
+#| output-location: column-fragment
+#| fig-width: 7
+#| fig-height: 5
+#| out-width: "100%"
+#| code-line-numbers: "2|6"
+pinguinos %>%
+  tidyplot(x = species, y = body_mass_g, color = sex) %>%
+  add_mean_bar(alpha = 0.4) %>%
+  add_sem_errorbar() %>%
+  add_data_points_beeswarm() %>%
+  add_test_asterisks(hide_info = TRUE) %>%
+  adjust_size(width = 135, height = 100)
+```
+
+::: {.fragment}
+::: callout-warning
+El gráfico no revisa los supuestos de la prueba por nosotros: eso sigue siendo nuestro trabajo (normalidad, varianzas, independencia).
+:::
+:::
 
 ## Mapas de calor {.smaller}
 
+`add_heatmap()` colorea cada celda según una variable numérica: aquí, cuántos pingüinos hay de cada especie en cada isla.
+
+```{r}
+#| output-location: column-fragment
+#| fig-width: 7
+#| fig-height: 5
+#| out-width: "100%"
+#| code-line-numbers: "2|3|4"
+pinguinos %>%
+  count(species, island) %>%
+  tidyplot(x = island, y = species, color = n) %>%
+  add_heatmap() %>%
+  adjust_size(width = 120, height = 100)
+```
+
+## Mapas de calor {visibility="uncounted" .smaller}
+
+Con variables en escalas distintas, `scale = "row"` estandariza cada fila para comparar las especies.
+
 ```{r}
 #| code-fold: true
-conteos <- pinguinos |> count(species, island)
+medias <- pinguinos %>%
+  pivot_longer(bill_length_mm:body_mass_g,
+               names_to = "variable", values_to = "valor") %>%
+  group_by(species, variable) %>%
+  summarise(media = mean(valor), .groups = "drop")
 ```
 
 ```{r}
-#| fig-height: 3.6
-ggplot(conteos, aes(x = island, y = species, fill = n)) +
-  geom_tile(color = "white") +
-  geom_text(aes(label = n)) +
-  scale_fill_gradient(low = "#e8f1f8", high = "#1f5f8b")
+#| output-location: column-fragment
+#| fig-width: 7
+#| fig-height: 5
+#| out-width: "100%"
+#| code-line-numbers: "3"
+medias %>%
+  tidyplot(x = species, y = variable, color = media) %>%
+  add_heatmap(scale = "row") %>%
+  adjust_size(width = 120, height = 100)
 ```
 
-# Escalas, etiquetas y temas
+## Gráficos de pastel {.smaller}
 
-## Un gráfico por defecto... {.smaller}
+Si solo damos `color`, `add_pie()` cuenta las filas de cada grupo.
 
 ```{r}
-p <- ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +
-  geom_point()
-p
+#| output-location: column-fragment
+#| fig-width: 7
+#| fig-height: 4
+#| out-width: "100%"
+#| code-line-numbers: "2|3"
+pinguinos %>%
+  tidyplot(color = species) %>%
+  add_pie() %>%
+  adjust_size(width = 100, height = 100)
 ```
 
-. . .
-
-Un gráfico es un **objeto**: lo guardamos en `p` y le seguimos sumando capas.
-
-## ...paso a paso, listo para un informe {.smaller}
-
-```{r}
-#| fig-height: 4.4
-p +
-  scale_color_manual(values = c(Adelie = "#E69F00", Chinstrap = "#56B4E9", Gentoo = "#009E73")) +
-  labs(x = "Largo del pico (mm)", y = "Profundidad del pico (mm)", color = "Especie",
-       title = "Cada especie tiene una forma de pico distinta",
-       caption = "Datos: Gorman et al. (2014), {palmerpenguins}") +
-  theme_minimal(base_size = 14) +
-  theme(legend.position = "bottom")
-```
-
-## Escalas y paletas {.smaller}
-
-::: incremental
--   `scale_color_*()` y `scale_fill_*()` controlan los colores: `_manual()`, `_brewer()`, `_viridis_d()` (discreta) y `_viridis_c()` (continua).
--   Usa paletas aptas para **daltonismo**: viridis u Okabe-Ito (la del gráfico anterior).
--   `scale_x_continuous()` y `scale_y_continuous()`: límites, cortes y etiquetas de los ejes.
--   `scale_y_log10()`: eje logarítmico.
-:::
-
-## Temas {.smaller}
-
-::: columns
-::: {.column width="50%"}
-```{r}
-#| fig-height: 3.4
-p + theme_bw()
-```
-:::
-
-::: {.column width="50%"}
-```{r}
-#| fig-height: 3.4
-p + theme_classic()
-```
+::: {.fragment}
+::: callout-tip
+Los pasteles funcionan con pocas categorías. Comparar ángulos es más difícil que comparar longitudes, así que con muchas categorías es mejor un gráfico de barras.
 :::
 :::
 
-`theme()` ajusta cualquier detalle: tamaño del texto, posición de la leyenda, líneas de la cuadrícula...
+## Gráficos de donas {.smaller}
 
-# Exportar gráficos
-
-## `ggsave()` {.smaller}
+`add_donut()` es un pastel con un hueco en el centro; `split_plot()` hace un gráfico por cada isla.
 
 ```{r}
-#| eval: false
-grafico <- p + theme_minimal()
-
-ggsave("resultados/picos.png", plot = grafico, width = 16, height = 10, units = "cm", dpi = 300)
-ggsave("resultados/picos.pdf", plot = grafico, width = 16, height = 10, units = "cm")
-```
-
-::: incremental
--   **png** con `dpi = 300` para Word y presentaciones; **pdf** o **svg** (vectoriales) para publicaciones.
--   Fija `width` y `height`: si no, el tamaño depende de la ventana de RStudio.
-:::
-
-## Combinar gráficos con `{patchwork}` {.smaller}
-
-```{r}
-#| fig-height: 3.8
+#| output-location: column-fragment
 #| fig-width: 11
-library(patchwork)
-g1 <- ggplot(pinguinos, aes(x = species, y = body_mass_g)) + geom_boxplot()
-g2 <- ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g)) + geom_point()
-g1 + g2 + plot_annotation(tag_levels = "A")
+#| fig-height: 4
+#| out-width: "100%"
+#| code-line-numbers: "3|5"
+pinguinos %>%
+  tidyplot(color = species) %>%
+  add_donut() %>%
+  adjust_size(width = 75, height = 75) %>%
+  split_plot(by = island)
 ```
 
 ## {}
@@ -356,6 +788,41 @@ g1 + g2 + plot_annotation(tag_levels = "A")
 :::
 
 ![](images/medal.png){.image-left}
+
+# Análisis Exploratorio de Datos
+
+## Introducción {.smaller}
+
+::: incremental
+
+-   Debería idealmente llevarse a cabo antes de formalmente analizar los datos.
+
+-   Es de mucha importancia porque nos permite:
+
+    -   Hallar posibles inconsistencias de los datos
+    
+    -   Identificar observaciones perdidas y su posible impacto
+    
+    -   Determinar la presencia de posibles observaciones anormales (*outliers*)
+    
+    -   Tener una idea de la distribución de los datos.
+    
+    -   Checar por correlaciones múltiples entre las variables (particularmente útil en modelos de regresión lineal)
+
+-   El AED no tiene un flujo de trabajo formal, pero siempre vale la pena comenzar por chequear los estadísticos descriptivos y la posible pérdida de datos.
+
+:::
+
+## Paquete `{GWalkR}` para exploración de datos
+
+```{r}
+#| eval: false
+# install.packages("GWalkR")  # solo la primera vez
+library(GWalkR)
+gwalkr(pinguinos)
+```
+
+Se abre una ventana interactiva donde arrastramos columnas para explorar los datos sin escribir código.
 
 ## Antes de la próxima sesión {.smaller}
 

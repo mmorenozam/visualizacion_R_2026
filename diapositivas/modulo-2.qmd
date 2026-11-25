@@ -56,6 +56,7 @@ Mauricio Moreno, PhD
 3.  Cambiar formatos con `{tidyr}`
 4.  Operaciones con tablas en `{dplyr}`
 5.  Introducción a `{ggplot2}`: función de inicio, geometrías, estéticas y capas
+6.  Mejorar un gráfico: escalas, paletas de color, facetas, etiquetas y estilos
 
 ## Los datos de hoy {.smaller}
 
@@ -509,6 +510,374 @@ ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
 :::
 
 `{ggplot2}` avisa cuando descarta filas con `NA`; aquí, las dos sin masa.
+
+# Mejorar un gráfico paso a paso
+
+## Escalas {.smaller}
+
+Las funciones `scale_*()` controlan los ejes: aquí, dónde van las marcas de cada eje.
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "6-7"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2))
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2))
+```
+:::
+:::
+
+## Paletas de color {.smaller}
+
+::: incremental
+-   Una de las razones por las cuales `{ggplot2}` es tan popular es lo sencillo que resulta usar distintas paletas de color.
+
+-   Como punto de partida, usaremos las paletas de `{viridis}`, que ya vienen incluidas en `{ggplot2}`: `scale_color_viridis_d()` para variables discretas y `scale_color_viridis_c()` para continuas.
+
+-   `{viridis}` ofrece 8 paletas basadas en secuencias de azul y amarillo que evitan en la medida de lo posible el color rojo. Algunas revistas científicas las recomiendan por ser amigables con personas daltónicas.
+:::
+
+## Paletas de color {.smaller visibility="uncounted"}
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "8"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d()
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d()
+```
+:::
+:::
+
+## Facetas {.smaller}
+
+::: incremental
+-   Para generar gráficos de facetas (también conocidos como paneles), `{ggplot2}` cuenta con dos funciones:
+
+-   `facet_wrap()`: produce una figura de paneles en 2-D definida por una sola variable.
+
+-   `facet_grid()`: produce una figura de paneles en 2-D definida por variables que forman filas y columnas.
+:::
+
+. . .
+
+![](images/position-facets.png){fig-align="center"}
+
+## Facetas con `facet_wrap()` {.smaller}
+
+`facet_wrap()` con una variable
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "9"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_wrap(~ island)
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_wrap(~ island)
+```
+:::
+:::
+
+## Facetas con `facet_wrap()` {.smaller visibility="uncounted"}
+
+`facet_wrap()` con dos variables
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "9"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_wrap(species ~ island)
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_wrap(species ~ island)
+```
+:::
+:::
+
+## Facetas con `facet_grid()` {.smaller}
+
+Con `facet_grid()`, la variable de la izquierda de `~` va en las filas y la de la derecha, en las columnas: los paneles quedan alineados y no se repiten los títulos.
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "9"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island)
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island)
+```
+:::
+:::
+
+## Etiquetas {.smaller}
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "10-15"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island) +
+  labs(title = "Largo de pico vs. profundidad de pico",
+       subtitle = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = "Largo del pico (mm)",
+       y = "Profundidad del pico (mm)",
+       color = "Especie")
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island) +
+  labs(title = "Largo de pico vs. profundidad de pico",
+       subtitle = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = "Largo del pico (mm)",
+       y = "Profundidad del pico (mm)",
+       color = "Especie")
+```
+:::
+:::
+
+## Estilos {.smaller}
+
+-   `{ggplot2}` nos ofrece [10 estilos](https://ggplot2.tidyverse.org/reference/ggtheme.html){target="_blank"} predeterminados para la presentación de nuestras figuras.
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "16"
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island) +
+  labs(title = "Largo de pico vs. profundidad de pico",
+       subtitle = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = "Largo del pico (mm)",
+       y = "Profundidad del pico (mm)",
+       color = "Especie") +
+  theme_bw()
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island) +
+  labs(title = "Largo de pico vs. profundidad de pico",
+       subtitle = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = "Largo del pico (mm)",
+       y = "Profundidad del pico (mm)",
+       color = "Especie") +
+  theme_bw()
+```
+:::
+:::
+
+## Gráficos como objetos {.smaller}
+
+::: incremental
+-   A diferencia de los gráficos base de R, con `{ggplot2}` tenemos varias ventajas:
+
+    -   Añadir geometrías o estéticas sobre una figura sin necesidad de volver a ejecutar todo nuestro código.
+
+    -   Organizar gráficos en disposiciones más complejas con la ayuda de `{patchwork}`, como veremos en el [Módulo 3](modulo-3.html).
+
+    -   Guardar nuestros gráficos como objetos de R, sujetos a cambios posteriores.
+:::
+
+## Gráficos como objetos {.smaller visibility="uncounted"}
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| eval: false
+#| code-line-numbers: "1|18-19"
+fig1 <- ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island) +
+  labs(title = "Largo de pico vs. profundidad de pico",
+       subtitle = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = "Largo del pico (mm)",
+       y = "Profundidad del pico (mm)",
+       color = "Especie") +
+  theme_bw()
+
+fig2 <- fig1 + theme_classic()
+fig2
+```
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+fig1 <- ggplot(pinguinos,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm,
+           color = species)) +
+  geom_point(alpha = 0.25, size = 5) +
+  scale_x_continuous(breaks = seq(30, 60, 5)) +
+  scale_y_continuous(breaks = seq(10, 24, 2)) +
+  scale_color_viridis_d() +
+  facet_grid(species ~ island) +
+  labs(title = "Largo de pico vs. profundidad de pico",
+       subtitle = "Pingüinos de Palmer",
+       caption = "Gráfica propia",
+       x = "Largo del pico (mm)",
+       y = "Profundidad del pico (mm)",
+       color = "Especie") +
+  theme_bw()
+
+fig2 <- fig1 + theme_classic()
+fig2
+```
+:::
+:::
 
 ## {}
 

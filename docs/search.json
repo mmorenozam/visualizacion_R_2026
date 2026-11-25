@@ -130,7 +130,7 @@
     "href": "diapositivas/modulo-2.html#hoy",
     "title": "Visualización de datos en R",
     "section": "Hoy",
-    "text": "Hoy\n\nTipos de tablas y datos ordenados\nEl {tidyverse} y el operador de cascada\nCambiar formatos con {tidyr}\nOperaciones con tablas en {dplyr}\nIntroducción a {ggplot2}: función de inicio, geometrías, estéticas y capas"
+    "text": "Hoy\n\nTipos de tablas y datos ordenados\nEl {tidyverse} y el operador de cascada\nCambiar formatos con {tidyr}\nOperaciones con tablas en {dplyr}\nIntroducción a {ggplot2}: función de inicio, geometrías, estéticas y capas\nMejorar un gráfico: escalas, paletas de color, facetas, etiquetas y estilos"
   },
   {
     "objectID": "diapositivas/modulo-2.html#los-datos-de-hoy",
@@ -392,6 +392,83 @@
     "text": "Otras geometrías\n\n\n\nggplot(pinguinos, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250)\n\n\n\n\n\n\n\n\n\n\nggplot(pinguinos, aes(x = species, y = body_mass_g)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\n{ggplot2} avisa cuando descarta filas con NA; aquí, las dos sin masa."
   },
   {
+    "objectID": "diapositivas/modulo-2.html#escalas",
+    "href": "diapositivas/modulo-2.html#escalas",
+    "title": "Visualización de datos en R",
+    "section": "Escalas",
+    "text": "Escalas\nLas funciones scale_*() controlan los ejes: aquí, dónde van las marcas de cada eje.\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2))"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#paletas-de-color",
+    "href": "diapositivas/modulo-2.html#paletas-de-color",
+    "title": "Visualización de datos en R",
+    "section": "Paletas de color",
+    "text": "Paletas de color\n\nUna de las razones por las cuales {ggplot2} es tan popular es lo sencillo que resulta usar distintas paletas de color.\nComo punto de partida, usaremos las paletas de {viridis}, que ya vienen incluidas en {ggplot2}: scale_color_viridis_d() para variables discretas y scale_color_viridis_c() para continuas.\n{viridis} ofrece 8 paletas basadas en secuencias de azul y amarillo que evitan en la medida de lo posible el color rojo. Algunas revistas científicas las recomiendan por ser amigables con personas daltónicas."
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#paletas-de-color-1",
+    "href": "diapositivas/modulo-2.html#paletas-de-color-1",
+    "title": "Visualización de datos en R",
+    "section": "Paletas de color",
+    "text": "Paletas de color\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d()"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#facetas",
+    "href": "diapositivas/modulo-2.html#facetas",
+    "title": "Visualización de datos en R",
+    "section": "Facetas",
+    "text": "Facetas\n\nPara generar gráficos de facetas (también conocidos como paneles), {ggplot2} cuenta con dos funciones:\nfacet_wrap(): produce una figura de paneles en 2-D definida por una sola variable.\nfacet_grid(): produce una figura de paneles en 2-D definida por variables que forman filas y columnas."
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#facetas-con-facet_wrap",
+    "href": "diapositivas/modulo-2.html#facetas-con-facet_wrap",
+    "title": "Visualización de datos en R",
+    "section": "Facetas con facet_wrap()",
+    "text": "Facetas con facet_wrap()\nfacet_wrap() con una variable\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d() +\n  facet_wrap(~ island)"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#facetas-con-facet_wrap-1",
+    "href": "diapositivas/modulo-2.html#facetas-con-facet_wrap-1",
+    "title": "Visualización de datos en R",
+    "section": "Facetas con facet_wrap()",
+    "text": "Facetas con facet_wrap()\nfacet_wrap() con dos variables\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d() +\n  facet_wrap(species ~ island)"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#facetas-con-facet_grid",
+    "href": "diapositivas/modulo-2.html#facetas-con-facet_grid",
+    "title": "Visualización de datos en R",
+    "section": "Facetas con facet_grid()",
+    "text": "Facetas con facet_grid()\nCon facet_grid(), la variable de la izquierda de ~ va en las filas y la de la derecha, en las columnas: los paneles quedan alineados y no se repiten los títulos.\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d() +\n  facet_grid(species ~ island)"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#etiquetas",
+    "href": "diapositivas/modulo-2.html#etiquetas",
+    "title": "Visualización de datos en R",
+    "section": "Etiquetas",
+    "text": "Etiquetas\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d() +\n  facet_grid(species ~ island) +\n  labs(title = \"Largo de pico vs. profundidad de pico\",\n       subtitle = \"Pingüinos de Palmer\",\n       caption = \"Gráfica propia\",\n       x = \"Largo del pico (mm)\",\n       y = \"Profundidad del pico (mm)\",\n       color = \"Especie\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#estilos",
+    "href": "diapositivas/modulo-2.html#estilos",
+    "title": "Visualización de datos en R",
+    "section": "Estilos",
+    "text": "Estilos\n\n{ggplot2} nos ofrece 10 estilos predeterminados para la presentación de nuestras figuras.\n\n\n\n\nggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d() +\n  facet_grid(species ~ island) +\n  labs(title = \"Largo de pico vs. profundidad de pico\",\n       subtitle = \"Pingüinos de Palmer\",\n       caption = \"Gráfica propia\",\n       x = \"Largo del pico (mm)\",\n       y = \"Profundidad del pico (mm)\",\n       color = \"Especie\") +\n  theme_bw()"
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#gráficos-como-objetos",
+    "href": "diapositivas/modulo-2.html#gráficos-como-objetos",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos como objetos",
+    "text": "Gráficos como objetos\n\nA diferencia de los gráficos base de R, con {ggplot2} tenemos varias ventajas:\n\nAñadir geometrías o estéticas sobre una figura sin necesidad de volver a ejecutar todo nuestro código.\nOrganizar gráficos en disposiciones más complejas con la ayuda de {patchwork}, como veremos en el Módulo 3.\nGuardar nuestros gráficos como objetos de R, sujetos a cambios posteriores."
+  },
+  {
+    "objectID": "diapositivas/modulo-2.html#gráficos-como-objetos-1",
+    "href": "diapositivas/modulo-2.html#gráficos-como-objetos-1",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos como objetos",
+    "text": "Gráficos como objetos\n\n\n\nfig1 &lt;- ggplot(pinguinos,\n       aes(x = bill_length_mm,\n           y = bill_depth_mm,\n           color = species)) +\n  geom_point(alpha = 0.25, size = 5) +\n  scale_x_continuous(breaks = seq(30, 60, 5)) +\n  scale_y_continuous(breaks = seq(10, 24, 2)) +\n  scale_color_viridis_d() +\n  facet_grid(species ~ island) +\n  labs(title = \"Largo de pico vs. profundidad de pico\",\n       subtitle = \"Pingüinos de Palmer\",\n       caption = \"Gráfica propia\",\n       x = \"Largo del pico (mm)\",\n       y = \"Profundidad del pico (mm)\",\n       color = \"Especie\") +\n  theme_bw()\n\nfig2 &lt;- fig1 + theme_classic()\nfig2"
+  },
+  {
     "objectID": "diapositivas/modulo-2.html#section-2",
     "href": "diapositivas/modulo-2.html#section-2",
     "title": "Visualización de datos en R",
@@ -564,28 +641,28 @@
     "href": "ejercicios-2.html#parte-1",
     "title": "Ejercicios Módulo 2",
     "section": "Parte 1: El operador de cascada y los tipos de tablas",
-    "text": "Parte 1: El operador de cascada y los tipos de tablas\n\nEjercicio 1.1: Del anidado a la cascada\nReescribe round(sd(pinguinos$body_mass_g, na.rm = TRUE), 1) con el operador |&gt;, de modo que se lea de izquierda a derecha.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nx |&gt; f(y) es lo mismo que f(x, y): el resultado de la izquierda entra como primer argumento de la función de la derecha.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.2: Tibbles\nCompara cómo se imprime pinguinos (un tibble) con as.data.frame(pinguinos). ¿Qué clase tiene cada uno?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nUn tibble se imprime con sus dimensiones, solo las primeras filas y el tipo de cada columna (&lt;chr&gt;, &lt;dbl&gt;, &lt;int&gt;).\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.3: De ancho a largo\nLa tabla picos tiene una columna por medida. Pásala a formato largo, con una columna medida y otra mm. ¿Cuántas filas tiene ahora?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ncols son las columnas que se van a apilar; names_to es el nombre de la nueva columna con sus nombres; values_to, el de la columna con sus valores.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "text": "Parte 1: El operador de cascada y los tipos de tablas\n\nEjercicio 1.1: Del anidado a la cascada\nReescribe round(sd(pinguinos$body_mass_g, na.rm = TRUE), 1) con el operador |&gt;, de modo que se lea de izquierda a derecha.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nx |&gt; f(y) es lo mismo que f(x, y): el resultado de la izquierda entra como primer argumento de la función de la derecha.\n\n\n\n\nround(sd(pinguinos$body_mass_g, na.rm = TRUE), 1)\n\npinguinos$body_mass_g |&gt;\n  sd(na.rm = TRUE) |&gt;\n  round(1)\nLas dos formas dan 802 g. La segunda se lee como una receta: toma las masas, y luego calcula la desviación estándar, y luego redondea.\n\n\n\n\n\n\nEjercicio 1.2: Tibbles\nCompara cómo se imprime pinguinos (un tibble) con as.data.frame(pinguinos). ¿Qué clase tiene cada uno?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nUn tibble se imprime con sus dimensiones, solo las primeras filas y el tipo de cada columna (&lt;chr&gt;, &lt;dbl&gt;, &lt;int&gt;).\n\n\n\n\npinguinos\nclass(pinguinos)\n\nhead(as.data.frame(pinguinos))\nclass(as.data.frame(pinguinos))\nEl tibble muestra # A tibble: 344 × 8, las primeras 10 filas y el tipo de cada columna. Su clase incluye \"tbl_df\", \"tbl\" y \"data.frame\": es un data.frame, con mejoras. El data.frame normal solo tiene la clase \"data.frame\".\n\n\n\n\n\n\nEjercicio 1.3: De ancho a largo\nLa tabla picos tiene una columna por medida. Pásala a formato largo, con una columna medida y otra mm. ¿Cuántas filas tiene ahora?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ncols son las columnas que se van a apilar; names_to es el nombre de la nueva columna con sus nombres; values_to, el de la columna con sus valores.\n\n\n\n\npicos &lt;- tibble(id = c(1, 2, 3),\n                largo = c(39.1, 46.5, 50.0),\n                profundidad = c(18.7, 17.9, 15.2))\npicos\n\npicos |&gt;\n  pivot_longer(cols = c(largo, profundidad), names_to = \"medida\", values_to = \"mm\")\nLa tabla larga tiene 6 filas: una por cada combinación de pingüino y medida. Este es el formato que espera {ggplot2} para, por ejemplo, colorear por medida."
   },
   {
     "objectID": "ejercicios-2.html#parte-2",
     "href": "ejercicios-2.html#parte-2",
     "title": "Ejercicios Módulo 2",
     "section": "Parte 2: Operaciones con tablas en {dplyr}",
-    "text": "Parte 2: Operaciones con tablas en {dplyr}\n\nEjercicio 2.1: Filtrar filas\n¿Cuántos Chinstrap pesan más de 4000 g?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nDentro de filter(), las condiciones separadas por coma deben cumplirse a la vez. filter() descarta solo las filas donde la condición es NA.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.2: Seleccionar y ordenar\nMuestra la especie, la isla, el sexo y la masa de los pingüinos, del más pesado al más liviano. ¿Cómo son los cuatro más pesados?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\narrange() ordena de menor a mayor; para el orden inverso, envuelve la columna en desc().\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.3: Crear columnas\nCrea la columna masa_kg y calcula la masa media en kilogramos de los Gentoo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nmutate() crea (o modifica) columnas usando las que ya existen. summarise() reduce la tabla a una fila de resumen.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.4: Resumir por grupos\nPara cada especie, calcula el número de pingüinos y el largo medio de la aleta. ¿Qué especie tiene las aletas más largas?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup_by() no cambia la tabla: le dice a summarise() que calcule por separado en cada grupo. n() cuenta las filas del grupo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.5: Contar combinaciones\nCuenta cuántos pingüinos hay de cada especie en cada isla con count(). Compara con la tabla cruzada del Módulo 1.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ncount(a, b) es un atajo de group_by(a, b) |&gt; summarise(n = n()). Devuelve una tabla en formato largo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "text": "Parte 2: Operaciones con tablas en {dplyr}\n\nEjercicio 2.1: Filtrar filas\n¿Cuántos Chinstrap pesan más de 4000 g?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nDentro de filter(), las condiciones separadas por coma deben cumplirse a la vez. filter() descarta solo las filas donde la condición es NA.\n\n\n\n\npinguinos |&gt;\n  filter(species == \"Chinstrap\", body_mass_g &gt; 4000) |&gt;\n  nrow()\nSon 15 Chinstrap de 68.\n\n\n\n\n\n\nEjercicio 2.2: Seleccionar y ordenar\nMuestra la especie, la isla, el sexo y la masa de los pingüinos, del más pesado al más liviano. ¿Cómo son los cuatro más pesados?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\narrange() ordena de menor a mayor; para el orden inverso, envuelve la columna en desc().\n\n\n\n\npinguinos |&gt;\n  select(species, island, sex, body_mass_g) |&gt;\n  arrange(desc(body_mass_g)) |&gt;\n  head(4)\nLos cuatro más pesados son Gentoo machos de Biscoe: 6300, 6050, 6000 y 6000 g.\n\n\n\n\n\n\nEjercicio 2.3: Crear columnas\nCrea la columna masa_kg y calcula la masa media en kilogramos de los Gentoo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nmutate() crea (o modifica) columnas usando las que ya existen. summarise() reduce la tabla a una fila de resumen.\n\n\n\n\npinguinos |&gt;\n  mutate(masa_kg = body_mass_g / 1000) |&gt;\n  filter(species == \"Gentoo\") |&gt;\n  summarise(masa_media_kg = mean(masa_kg, na.rm = TRUE))\nLos Gentoo pesan en promedio 5.08 kg.\n\n\n\n\n\n\nEjercicio 2.4: Resumir por grupos\nPara cada especie, calcula el número de pingüinos y el largo medio de la aleta. ¿Qué especie tiene las aletas más largas?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup_by() no cambia la tabla: le dice a summarise() que calcule por separado en cada grupo. n() cuenta las filas del grupo.\n\n\n\n\npinguinos |&gt;\n  group_by(species) |&gt;\n  summarise(n = n(),\n            aleta_media = mean(flipper_length_mm, na.rm = TRUE))\nAdelie: 152 pingüinos y 189.95 mm; Chinstrap: 68 y 195.82 mm; Gentoo: 124 y 217.19 mm. Los Gentoo tienen las aletas más largas.\n\n\n\n\n\n\nEjercicio 2.5: Contar combinaciones\nCuenta cuántos pingüinos hay de cada especie en cada isla con count(). Compara con la tabla cruzada del Módulo 1.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ncount(a, b) es un atajo de group_by(a, b) |&gt; summarise(n = n()). Devuelve una tabla en formato largo.\n\n\n\n\npinguinos |&gt;\n  count(species, island)\nCinco combinaciones: Adelie en Biscoe (44), Dream (56) y Torgersen (52); Chinstrap en Dream (68); Gentoo en Biscoe (124). Es la misma información que table(species, island), pero como tabla de datos y sin las combinaciones vacías."
   },
   {
     "objectID": "ejercicios-2.html#parte-3",
     "href": "ejercicios-2.html#parte-3",
     "title": "Ejercicios Módulo 2",
     "section": "Parte 3: Primeros gráficos con {ggplot2}",
-    "text": "Parte 3: Primeros gráficos con {ggplot2}\n\nEjercicio 3.1: Un gráfico de dispersión\nHaz un gráfico de dispersión del largo de la aleta (eje x) frente a la masa corporal (eje y). ¿Qué relación observas?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nggplot() recibe los datos y el mapeo con aes(); la geometría de los puntos es geom_point(). {ggplot2} avisa que quitó 2 filas con NA.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.2: Color por especie\nRepite el gráfico, coloreando los puntos según la especie. ¿Qué especie ocupa la esquina superior derecha?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nPara que el color dependa de una variable, va dentro de aes(). {ggplot2} elige los colores y agrega la leyenda.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.3: Un histograma\nHaz un histograma de la masa corporal con barras de 250 g. ¿Dónde se concentran los valores? ¿Es simétrico?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nbinwidth es el ancho de cada barra, en las unidades de la variable.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.4: Diagramas de caja\nCompara el largo del pico (bill_length_mm) entre especies con diagramas de caja.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCon una variable categórica en el eje x y una numérica en el eje y, geom_boxplot() dibuja una caja por grupo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.5: Dentro o fuera de aes()\nEste código pretende pintar todos los puntos de azul, pero no funciona como esperamos. Ejecútalo, mira qué pasa y corrígelo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nDentro de aes(), \"blue\" se trata como un dato (una columna con el texto “blue”), no como un color. Un valor fijo va fuera de aes(), en la geometría.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "text": "Parte 3: Primeros gráficos con {ggplot2}\n\nEjercicio 3.1: Un gráfico de dispersión\nHaz un gráfico de dispersión del largo de la aleta (eje x) frente a la masa corporal (eje y). ¿Qué relación observas?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nggplot() recibe los datos y el mapeo con aes(); la geometría de los puntos es geom_point(). {ggplot2} avisa que quitó 2 filas con NA.\n\n\n\n\nggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point()\nUna relación positiva y bastante fuerte: los pingüinos con aletas más largas pesan más.\n\n\n\n\n\n\nEjercicio 3.2: Color por especie\nRepite el gráfico, coloreando los puntos según la especie. ¿Qué especie ocupa la esquina superior derecha?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nPara que el color dependa de una variable, va dentro de aes(). {ggplot2} elige los colores y agrega la leyenda.\n\n\n\n\nggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +\n  geom_point()\nLos Gentoo forman un grupo aparte arriba a la derecha: aletas más largas y más masa. Adelie y Chinstrap se superponen en la parte inferior izquierda.\n\n\n\n\n\n\nEjercicio 3.3: Un histograma\nHaz un histograma de la masa corporal con barras de 250 g. ¿Dónde se concentran los valores? ¿Es simétrico?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nbinwidth es el ancho de cada barra, en las unidades de la variable.\n\n\n\n\nggplot(pinguinos, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250)\nLa mayoría está entre 3250 y 4000 g, con una cola larga hacia la derecha, hasta más de 6000 g. Esa cola corresponde sobre todo a los Gentoo: el histograma mezcla especies distintas, y en el Módulo 3 lo separaremos por especie.\n\n\n\n\n\n\nEjercicio 3.4: Diagramas de caja\nCompara el largo del pico (bill_length_mm) entre especies con diagramas de caja.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCon una variable categórica en el eje x y una numérica en el eje y, geom_boxplot() dibuja una caja por grupo.\n\n\n\n\nggplot(pinguinos, aes(x = species, y = bill_length_mm)) +\n  geom_boxplot()\nLos Adelie tienen el pico más corto (unos 39 mm en promedio); Chinstrap y Gentoo, parecidos y más largos (unos 49 y 48 mm).\n\n\n\n\n\n\nEjercicio 3.5: Dentro o fuera de aes()\nEste código pretende pintar todos los puntos de azul, pero no funciona como esperamos. Ejecútalo, mira qué pasa y corrígelo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nDentro de aes(), \"blue\" se trata como un dato (una columna con el texto “blue”), no como un color. Un valor fijo va fuera de aes(), en la geometría.\n\n\n\n\nggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = \"blue\")) +\n  geom_point()\n\nggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g)) +\n  geom_point(color = \"blue\")\nEl primer gráfico pinta los puntos de rojo y agrega una leyenda que dice “blue”: {ggplot2} creó un grupo llamado “blue” y le asignó el primer color de su paleta. En el segundo, color = \"blue\" fuera de aes() pinta todos los puntos de azul, sin leyenda."
   },
   {
     "objectID": "ejercicios-2.html#parte-4",
     "href": "ejercicios-2.html#parte-4",
     "title": "Ejercicios Módulo 2",
     "section": "Parte 4: Más práctica",
-    "text": "Parte 4: Más práctica\n\nEjercicio 4.1: Varias condiciones\n¿Cuántos pingüinos de Biscoe o Dream tienen el sexo registrado?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\n%in% pregunta si el valor está en un conjunto. !is.na(x) se queda con las filas donde x no falta.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.2: Resumir por dos grupos\nSin los pingüinos de sexo desconocido, calcula el largo medio del pico por especie y sexo. ¿En qué especie es mayor la diferencia entre machos y hembras?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup_by() acepta varias columnas. .groups = \"drop\" quita la agrupación al terminar (y evita un mensaje).\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.3: De largo a ancho\nConvierte el conteo de especies por isla en una tabla ancha, con una columna por isla y ceros donde no hay pingüinos.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\npivot_wider() es el inverso de pivot_longer(): names_from da los nombres de las nuevas columnas y values_from, sus valores. values_fill rellena las combinaciones que faltan.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.4: La paradoja de los picos\nGrafica el largo del pico (x) frente a su profundidad (y) con una recta de tendencia para todos los pingüinos. Luego repite coloreando por especie. ¿Qué cambia?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuando el color está en ggplot(aes(...)), todas las capas lo heredan: geom_smooth() ajusta una recta por especie.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 21 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "text": "Parte 4: Más práctica\n\nEjercicio 4.1: Varias condiciones\n¿Cuántos pingüinos de Biscoe o Dream tienen el sexo registrado?\n\nEjercicioPista\n\n\n\n\n\n\n\n\n\n\n\n\n\n%in% pregunta si el valor está en un conjunto. !is.na(x) se queda con las filas donde x no falta.\n\n\n\n\n\n\nEjercicio 4.2: Resumir por dos grupos\nSin los pingüinos de sexo desconocido, calcula el largo medio del pico por especie y sexo. ¿En qué especie es mayor la diferencia entre machos y hembras?\n\nEjercicioPista\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup_by() acepta varias columnas. .groups = \"drop\" quita la agrupación al terminar (y evita un mensaje).\n\n\n\n\n\n\nEjercicio 4.3: De largo a ancho\nConvierte el conteo de especies por isla en una tabla ancha, con una columna por isla y ceros donde no hay pingüinos.\n\nEjercicioPista\n\n\n\n\n\n\n\n\n\n\n\n\n\npivot_wider() es el inverso de pivot_longer(): names_from da los nombres de las nuevas columnas y values_from, sus valores. values_fill rellena las combinaciones que faltan.\n\n\n\n\n\n\nEjercicio 4.4: La paradoja de los picos\nGrafica el largo del pico (x) frente a su profundidad (y) con una recta de tendencia para todos los pingüinos. Luego repite coloreando por especie. ¿Qué cambia?\n\nEjercicioPista\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuando el color está en ggplot(aes(...)), todas las capas lo heredan: geom_smooth() ajusta una recta por especie."
   },
   {
     "objectID": "ejercicios-2.html#con-tus-propios-datos",
@@ -893,42 +970,42 @@
     "href": "ejercicios-3.html",
     "title": "Ejercicios Módulo 3",
     "section": "",
-    "text": "Estos ejercicios siguen el Módulo 3. Los de gráficos corren en tu navegador; los de exportar se hacen en RStudio, porque crean archivos en tu computador. Donde veas ____, complétalo. ¿Te atascaste? Abre la pestaña Pista. Las soluciones se publican después de la sesión."
+    "text": "Estos ejercicios siguen el Módulo 3. La mayoría corre en tu navegador; los de exportar y de {GWalkR} se hacen en RStudio. Donde veas ____, complétalo. ¿Te atascaste? Abre la pestaña Pista. Las soluciones se publican después de la sesión."
   },
   {
     "objectID": "ejercicios-3.html#parte-1",
     "href": "ejercicios-3.html#parte-1",
     "title": "Ejercicios Módulo 3",
-    "section": "Parte 1: Gráficos comunes",
-    "text": "Parte 1: Gráficos comunes\n\nEjercicio 1.1: Barras agrupadas y apiladas\nHaz un gráfico de barras del número de pingüinos por isla, con las barras divididas por especie: primero una al lado de la otra (\"dodge\") y luego en proporciones (\"fill\").\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nposition = \"dodge\" pone las barras lado a lado; \"stack\" (por defecto) las apila; \"fill\" las apila y las lleva a la misma altura, de 0 a 1.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.2: Densidades por grupo\nCompara la distribución de la masa corporal entre especies con curvas de densidad semitransparentes.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nalpha va de 0 (transparente) a 1 (opaco). Con 0.4 o 0.5 se ven las curvas que se superponen.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.3: Violines con puntos\nCompara el largo de la aleta entre especies con un gráfico de violín y los puntos encima, un poco dispersos para que no se tapen.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_jitter() dibuja puntos con un pequeño desplazamiento aleatorio; width controla cuánto se mueven a los lados.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.4: Una serie de tiempo\nCon la tabla economics, grafica la tasa de ahorro personal (psavert, en %) a lo largo del tiempo (date). ¿Qué tendencia ves?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nPara una variable en el tiempo, geom_line() une los puntos en orden. labs(x = NULL) quita el título del eje x.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.5: Elegir el gráfico\nPregunta: ¿difiere la masa corporal entre machos y hembras dentro de cada especie? Elige un gráfico que lo responda de un vistazo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nUna variable numérica frente a dos categóricas: diagramas de caja por especie, con el relleno según el sexo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "section": "Parte 1: Gráficos univariados y bivariados",
+    "text": "Parte 1: Gráficos univariados y bivariados\n\nEjercicio 1.1: Barras agrupadas y apiladas\nHaz un gráfico de barras del número de pingüinos por isla, con las barras divididas por especie: primero una al lado de la otra (\"dodge\") y luego en proporciones (\"fill\").\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nposition = \"dodge\" pone las barras lado a lado; \"stack\" (por defecto) las apila; \"fill\" las apila y las lleva a la misma altura, de 0 a 1.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.2: Porcentajes en el eje\nDibuja el porcentaje de pingüinos en cada isla, con el eje y en porcentajes y sin leyenda.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nafter_stat(count / sum(count)) convierte cada conteo en una proporción. scales::percent muestra 0.25 como 25%. Para quitar la leyenda: legend.position = \"none\".\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.3: Etiquetas y nombres largos\nCon la tabla msleep, cuenta cuántos mamíferos hay en cada orden (order), ordena las barras por su tamaño, escribe el número sobre cada barra y gira el gráfico para que se lean los nombres.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_col() usa los conteos que ya calculaste (es lo mismo que geom_bar(stat = \"identity\")). reorder(order, n) ordena los órdenes según n. coord_flip() intercambia los ejes; por eso el texto se mueve con hjust y no con vjust.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.4: Densidades por grupo\nCompara la distribución de la masa corporal entre especies con curvas de densidad semitransparentes.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nalpha va de 0 (transparente) a 1 (opaco). Con 0.4 o 0.5 se ven las curvas que se superponen.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.5: Violines con cajas\nCompara el largo de la aleta entre especies con un gráfico de violín y una caja angosta encima, con los valores atípicos en rojo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nDibuja primero el violín y después la caja, para que la caja quede encima. Un width pequeño (0.1 o 0.15) hace la caja angosta.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.6: Una recta de tendencia\nGrafica el largo de la aleta frente a la masa, coloreado por especie, con una recta de regresión por especie y su intervalo de confianza.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_smooth(method = \"lm\") ajusta una recta; la banda gris es su intervalo de confianza del 95% (quítala con se = FALSE). Como color está en ggplot(), se ajusta una recta por especie.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.7: Una serie de tiempo\nCon la tabla economics, grafica la tasa de ahorro personal (psavert, en %) a lo largo del tiempo (date). ¿Qué tendencia ves?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nPara una variable en el tiempo, geom_line() une los puntos en orden. labs(x = NULL) quita el título del eje x.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 1.8: Elegir el gráfico\nPregunta: ¿difiere la masa corporal entre machos y hembras dentro de cada especie? Elige un gráfico que lo responda de un vistazo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nUna variable numérica frente a dos categóricas: diagramas de caja por especie, con el relleno según el sexo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
   },
   {
     "objectID": "ejercicios-3.html#parte-2",
     "href": "ejercicios-3.html#parte-2",
     "title": "Ejercicios Módulo 3",
-    "section": "Parte 2: Figuras con estadísticos",
-    "text": "Parte 2: Figuras con estadísticos\n\nEjercicio 2.1: La media y su error estándar\nSobre los puntos del largo de la aleta por especie, agrega la media ± un error estándar con stat_summary().\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nmean_se es una función de {ggplot2} que devuelve la media y la media ± un error estándar. stat_summary() la calcula en cada grupo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.2: Barras de error calculadas antes\nCalcula la masa media y la desviación estándar por especie y sexo, y grafícalas con puntos y barras de error de ± una desviación estándar.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_errorbar() necesita ymin y ymax dentro de aes(). position_dodge() separa los dos sexos; usa el mismo ancho en las dos capas para que coincidan.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.3: Una recta de tendencia\nGrafica el largo de la aleta frente a la masa, coloreado por especie, con una recta de regresión por especie y su intervalo de confianza.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_smooth(method = \"lm\") ajusta una recta; la banda gris es su intervalo de confianza del 95% (quítala con se = FALSE).\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "section": "Parte 2: Combinar, exportar y figuras con estadísticos",
+    "text": "Parte 2: Combinar, exportar y figuras con estadísticos\n\nEjercicio 2.1: La media y su error estándar\nSobre los puntos del largo de la aleta por especie, agrega la media ± un error estándar con stat_summary().\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nmean_se es una función de {ggplot2} que devuelve la media y la media ± un error estándar. stat_summary() la calcula en cada grupo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.2: Barras de error calculadas antes\nCalcula la masa media y la desviación estándar por especie y sexo, y grafícalas con puntos y barras de error de ± una desviación estándar.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_errorbar() necesita ymin y ymax dentro de aes(). position_dodge() separa los dos sexos; usa el mismo ancho en las dos capas para que coincidan.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.3: Barras de medias con error estándar\nComo en el ejemplo de diamonds de las diapositivas: calcula la media y el error estándar del largo de la aleta por especie, y dibújalos como barras con barras de error.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nDentro de summarise(), n() cuenta las filas de cada grupo. El error estándar es la desviación estándar dividida para la raíz de n.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.4: Dos gráficos lado a lado\nCon {patchwork}, pon lado a lado un diagrama de caja de la masa por especie y el gráfico de dispersión de aleta y masa, con las letras A y B.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCon {patchwork}, g1 + g2 pone los gráficos lado a lado y g1 / g2, uno sobre otro. plot_annotation(tag_levels = \"A\") agrega las letras. La primera vez, cargar {patchwork} en el navegador puede tardar un poco.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.5: Una figura de tres paneles\nArma una figura con dos gráficos arriba (A y B) y uno ancho abajo (C), y ponle un título general.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nLos paréntesis agrupan: (g1 + g2) / g3 pone la pareja arriba y g3 debajo, ocupando todo el ancho. plot_annotation() también recibe title.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 2.6: Exportar con ggsave()\nEn tu proyecto, guarda un gráfico como png (16 × 10 cm, 300 dpi) y como pdf en la carpeta resultados/.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\nEste ejercicio se hace en RStudio, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).\n\n\n\nlibrary(tidyverse)\npinguinos &lt;- read_csv(\"datos/pinguinos.csv\") %&gt;% filter(!is.na(sex))\n\ngrafico &lt;- ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +\n  geom_point() +\n  scale_color_viridis_d() +\n  labs(x = \"Largo del pico (mm)\", y = \"Profundidad del pico (mm)\", color = \"Especie\") +\n  theme_minimal()\n\nggsave(\"resultados/picos.png\", plot = ____, width = 16, height = 10, units = \"____\", dpi = ____)\nggsave(\"resultados/picos.____\", plot = grafico, width = 16, height = 10, units = \"cm\")\n\n\nCrea antes la carpeta resultados/. Fija siempre width, height y units; si no, el tamaño depende de la ventana de RStudio. El formato sale de la extensión del archivo.\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
   },
   {
     "objectID": "ejercicios-3.html#parte-3",
     "href": "ejercicios-3.html#parte-3",
     "title": "Ejercicios Módulo 3",
-    "section": "Parte 3: Gráficos especiales y formato",
-    "text": "Parte 3: Gráficos especiales y formato\n\nEjercicio 3.1: Facetas\nHaz un histograma de la masa con un panel por isla y el relleno por especie.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nfacet_wrap(~ variable) dibuja un panel por cada nivel de la variable, con los mismos ejes.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.2: Un mapa de calor\nCuenta los pingüinos por especie e isla y dibuja un mapa de calor con el número en cada celda.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ngeom_tile() dibuja un rectángulo por fila de la tabla; el color de relleno muestra el valor. geom_text() escribe la etiqueta encima.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.3: De un gráfico por defecto a uno para un informe\nMejora este gráfico: títulos de los ejes en español con unidades, título de la leyenda, una paleta apta para daltonismo y un tema limpio con la leyenda abajo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nlabs() cambia los títulos, incluido el de cada estética (color = ...). scale_color_viridis_d() usa la paleta viridis para variables discretas. theme(legend.position = \"bottom\") mueve la leyenda.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.4: Exportar con ggsave()\nEn tu proyecto, guarda el gráfico del ejercicio 3.3 como png (16 × 10 cm, 300 dpi) y como pdf en la carpeta resultados/.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\nEste ejercicio se hace en RStudio, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).\n\n\n\nlibrary(tidyverse)\npinguinos &lt;- read_csv(\"datos/pinguinos.csv\") |&gt; filter(!is.na(sex))\n\ngrafico &lt;- ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +\n  geom_point() +\n  scale_color_viridis_d() +\n  labs(x = \"Largo del pico (mm)\", y = \"Profundidad del pico (mm)\", color = \"Especie\") +\n  theme_minimal()\n\nggsave(\"resultados/picos.png\", plot = ____, width = 16, height = 10, units = \"____\", dpi = ____)\nggsave(\"resultados/picos.____\", plot = grafico, width = 16, height = 10, units = \"cm\")\n\n\nCrea antes la carpeta resultados/. Fija siempre width, height y units; si no, el tamaño depende de la ventana de RStudio. El formato sale de la extensión del archivo.\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "section": "Parte 3: Gráficos especiales con {tidyplots}",
+    "text": "Parte 3: Gráficos especiales con {tidyplots}\n\n\n\n\n\n\nCada ejercicio empieza con library(tidyplots). La primera vez, el navegador descarga el paquete y sus dependencias, y puede tardar uno o dos minutos. Si en tu navegador no carga, haz estos ejercicios en RStudio (instala antes el paquete con install.packages(\"tidyplots\")).\n\n\n\n\nEjercicio 3.1: Tu primer tidyplot\nCon {tidyplots}, dibuja la media del largo de la aleta por especie como barras, con su error estándar y los puntos de cada pingüino.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCada capa se añade con una función add_*() y se une con %&gt;%. El error estándar en inglés es standard error of the mean, abreviado sem.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.2: El valor p sobre el gráfico\nCompara el largo de la aleta de Chinstrap y de Gentoo con el de Adelie, con una prueba t y el valor p sobre el gráfico.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nref.group = 1 usa el primer nivel del eje x (Adelie) como grupo de referencia. label = \"p.adj.format\" escribe el valor p ya redondeado.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.3: Asteriscos dentro de cada especie\n¿Tienen los machos el pico más profundo que las hembras en cada especie? Usa el sexo como color y añade asteriscos de significancia.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuando el color es una variable distinta del eje x, la prueba compara los colores dentro de cada grupo del eje x. hide_info = TRUE evita que se imprima la información de la prueba debajo del gráfico.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.4: Un mapa de calor de conteos\nCuenta los pingüinos por especie e isla y dibuja un mapa de calor con add_heatmap().\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\ncount() crea la columna n. En tidyplot(), el color de cada celda viene de color =.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.5: Estandarizar las filas\nCon las medias de las cuatro medidas por especie, dibuja el mapa de calor dos veces: sin estandarizar y con scale = \"row\". ¿Cuál permite comparar las especies?\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nscale = \"row\" resta la media de cada fila y divide para su desviación estándar, así cada variable usa toda la escala de colores.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 3.6: Pastel y donas\nDibuja un pastel con el número de pingüinos por isla, y después una dona de las especies con un panel por sexo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nSi solo das color, add_pie() y add_donut() cuentan las filas de cada grupo. split_plot(by = sex) hace un gráfico por sexo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
   },
   {
     "objectID": "ejercicios-3.html#parte-4",
     "href": "ejercicios-3.html#parte-4",
     "title": "Ejercicios Módulo 3",
     "section": "Parte 4: Más práctica",
-    "text": "Parte 4: Más práctica\n\nEjercicio 4.1: Proporciones de sexo\n¿Están equilibrados los sexos en cada especie? Responde con un gráfico de barras en proporciones.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCon position = \"fill\", cada barra mide 1 y se ve qué fracción corresponde a cada sexo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.2: Ordenar las categorías\nDibuja diagramas de caja de la masa por especie, ordenando las especies según su mediana con reorder().\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nreorder(factor, variable, FUN = median) ordena los niveles del factor según la mediana de la variable. Ordenar las categorías por su valor facilita la lectura.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.3: Una cuadrícula de paneles\nGrafica el largo de la aleta frente a la masa, con una cuadrícula de paneles: sexo en las filas y especie en las columnas.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nEn facet_grid(filas ~ columnas), la variable de la izquierda define las filas de paneles y la de la derecha, las columnas.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.4: Una paleta propia\nColorea el gráfico de dispersión de los picos con colores elegidos por ti para cada especie, y aumenta el tamaño del texto del tema.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nscale_color_manual(values = ...) recibe un vector de colores con nombre, uno por nivel. Los temas aceptan base_size para el tamaño del texto. La paleta Okabe-Ito (#E69F00, #56B4E9, #009E73, …) es apta para daltonismo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.5: Combinar gráficos con {patchwork}\nEn RStudio, combina en una sola figura un diagrama de caja de la masa por especie y el gráfico de dispersión aleta y masa, con las letras A y B, y guárdala.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\nEste ejercicio se hace en RStudio, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).\n\n\n\n# install.packages(\"patchwork\")   # solo la primera vez\nlibrary(tidyverse)\nlibrary(patchwork)\npinguinos &lt;- read_csv(\"datos/pinguinos.csv\") |&gt; filter(!is.na(sex))\n\ng1 &lt;- ggplot(pinguinos, aes(x = species, y = body_mass_g)) + geom_boxplot()\ng2 &lt;- ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) + geom_point()\n\nfigura &lt;- g1 ____ g2 + plot_annotation(tag_levels = \"____\")\nfigura\nggsave(\"resultados/figura_combinada.png\", figura, width = 24, height = 10, units = \"cm\", dpi = 300)\n\n\nCon {patchwork}, g1 + g2 pone los gráficos lado a lado y g1 / g2, uno sobre otro. plot_annotation(tag_levels = \"A\") agrega las letras.\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
+    "text": "Parte 4: Más práctica\n\nEjercicio 4.1: Proporciones de sexo\n¿Están equilibrados los sexos en cada especie? Responde con un gráfico de barras en proporciones.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCon position = \"fill\", cada barra mide 1 y se ve qué fracción corresponde a cada sexo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.2: Ordenar las categorías\nDibuja diagramas de caja de la masa por especie, ordenando las especies según su mediana con reorder().\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nreorder(factor, variable, FUN = median) ordena los niveles del factor según la mediana de la variable. Ordenar las categorías por su valor facilita la lectura.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.3: Facetas (repaso del Módulo 2)\nHaz un histograma de la masa con un panel por isla y el relleno por especie.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nfacet_wrap(~ variable) dibuja un panel por cada nivel de la variable, con los mismos ejes.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.4: Una cuadrícula de paneles\nGrafica el largo de la aleta frente a la masa, con una cuadrícula de paneles: sexo en las filas y especie en las columnas.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nEn facet_grid(filas ~ columnas), la variable de la izquierda define las filas de paneles y la de la derecha, las columnas.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.5: De un gráfico por defecto a uno para un informe\nMejora este gráfico: títulos de los ejes en español con unidades, título de la leyenda, una paleta apta para daltonismo y un tema limpio con la leyenda abajo.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nlabs() cambia los títulos, incluido el de cada estética (color = ...). scale_color_viridis_d() usa la paleta viridis para variables discretas. theme(legend.position = \"bottom\") mueve la leyenda.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.6: Una paleta propia\nColorea el gráfico de dispersión de los picos con colores elegidos por ti para cada especie, y aumenta el tamaño del texto del tema.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nscale_color_manual(values = ...) recibe un vector de colores con nombre, uno por nivel. Los temas aceptan base_size para el tamaño del texto. La paleta Okabe-Ito (#E69F00, #56B4E9, #009E73, …) es apta para daltonismo.\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.7: Todas las comparaciones, con corrección\nCon {tidyplots}, compara el largo del pico entre todos** los pares de especies con la prueba de Wilcoxon y la corrección de Holm.**\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\n\n\n\n\n\nSin ref.group, la función compara todos los pares (aquí, tres). El nombre del método es \"wilcox_test\"; la corrección, \"holm\".\n\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista.\n\n\n\n\n\n\nEjercicio 4.8: Explorar con {GWalkR}\nEn RStudio, abre la tabla pinguinos con {GWalkR} y, arrastrando columnas, haz un gráfico de dispersión del largo frente a la profundidad del pico, coloreado por especie.\n\nEjercicioPistaSolución\n\n\n\n\n\n\n\n\nEste ejercicio se hace en RStudio, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).\n\n\n\n# install.packages(\"GWalkR\")   # solo la primera vez\nlibrary(tidyverse)\nlibrary(GWalkR)\npinguinos &lt;- read_csv(\"datos/pinguinos.csv\") %&gt;% filter(!is.na(sex))\n\ngwalkr(____)\n\n\ngwalkr() recibe la tabla. En la ventana que se abre, arrastra bill_length_mm al eje x, bill_depth_mm al eje y y species a Color. Si ves barras en lugar de puntos, desactiva la agregación (el botón con el símbolo de suma).\n\n\n\nLa solución se publicará después de la sesión (sábado 28 de noviembre de 2026). Mientras tanto, usa la pestaña Pista."
   },
   {
     "objectID": "ejercicios-3.html#con-tus-propios-datos",
     "href": "ejercicios-3.html#con-tus-propios-datos",
     "title": "Ejercicios Módulo 3",
     "section": "Con tus propios datos",
-    "text": "Con tus propios datos\nElige una pregunta sobre tus datos, el gráfico que la responde, y llévalo hasta una versión lista para un informe: etiquetas con unidades, colores accesibles, un tema limpio y exportado con ggsave()."
+    "text": "Con tus propios datos\nElige una pregunta sobre tus datos, el gráfico que la responde, y llévalo hasta una versión lista para un informe: etiquetas con unidades, colores accesibles, un tema limpio y exportado con ggsave(). Si la pregunta compara grupos, prueba también la versión con {tidyplots} y el valor p sobre el gráfico."
   },
   {
     "objectID": "autoevaluacion-1.html",
@@ -1005,14 +1082,14 @@
     "href": "recursos.html",
     "title": "Recursos",
     "section": "",
-    "text": "Instala los programas en este orden, antes de la primera clase:\n\nR, desde CRAN: elige tu sistema operativo y descarga la versión más reciente.\nRStudio Desktop, desde Posit (versión gratuita).\nAbre RStudio y, en la consola, instala los paquetes que usaremos:\n\ninstall.packages(c(\"tidyverse\", \"readxl\", \"patchwork\", \"knitr\", \"tidycomm\", \"fdth\", \"flextable\"))\n\n\n\n\n\n\n¿No puedes instalar R todavía?\n\n\n\nLos ejercicios de este sitio corren en tu navegador, así que puedes empezar a practicar mientras resuelves la instalación. Si tienes problemas, escribe al correo del curso antes del primer domingo.\n\n\n\nQuarto ya viene incluido en las versiones recientes de RStudio. Si tu RStudio es antiguo, instálalo desde quarto.org.\nPara reportes en PDF, instala además TinyTeX desde la consola de RStudio:\n\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()"
+    "text": "Instala los programas en este orden, antes de la primera clase:\n\nR, desde CRAN: elige tu sistema operativo y descarga la versión más reciente.\nRStudio Desktop, desde Posit (versión gratuita).\nAbre RStudio y, en la consola, instala los paquetes que usaremos:\n\ninstall.packages(c(\"tidyverse\", \"readxl\", \"patchwork\", \"knitr\", \"tidycomm\", \"fdth\", \"flextable\", \"tidyplots\", \"GWalkR\"))\n\n\n\n\n\n\n¿No puedes instalar R todavía?\n\n\n\nLos ejercicios de este sitio corren en tu navegador, así que puedes empezar a practicar mientras resuelves la instalación. Si tienes problemas, escribe al correo del curso antes del primer domingo.\n\n\n\nQuarto ya viene incluido en las versiones recientes de RStudio. Si tu RStudio es antiguo, instálalo desde quarto.org.\nPara reportes en PDF, instala además TinyTeX desde la consola de RStudio:\n\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()"
   },
   {
     "objectID": "recursos.html#instalacion",
     "href": "recursos.html#instalacion",
     "title": "Recursos",
     "section": "",
-    "text": "Instala los programas en este orden, antes de la primera clase:\n\nR, desde CRAN: elige tu sistema operativo y descarga la versión más reciente.\nRStudio Desktop, desde Posit (versión gratuita).\nAbre RStudio y, en la consola, instala los paquetes que usaremos:\n\ninstall.packages(c(\"tidyverse\", \"readxl\", \"patchwork\", \"knitr\", \"tidycomm\", \"fdth\", \"flextable\"))\n\n\n\n\n\n\n¿No puedes instalar R todavía?\n\n\n\nLos ejercicios de este sitio corren en tu navegador, así que puedes empezar a practicar mientras resuelves la instalación. Si tienes problemas, escribe al correo del curso antes del primer domingo.\n\n\n\nQuarto ya viene incluido en las versiones recientes de RStudio. Si tu RStudio es antiguo, instálalo desde quarto.org.\nPara reportes en PDF, instala además TinyTeX desde la consola de RStudio:\n\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()"
+    "text": "Instala los programas en este orden, antes de la primera clase:\n\nR, desde CRAN: elige tu sistema operativo y descarga la versión más reciente.\nRStudio Desktop, desde Posit (versión gratuita).\nAbre RStudio y, en la consola, instala los paquetes que usaremos:\n\ninstall.packages(c(\"tidyverse\", \"readxl\", \"patchwork\", \"knitr\", \"tidycomm\", \"fdth\", \"flextable\", \"tidyplots\", \"GWalkR\"))\n\n\n\n\n\n\n¿No puedes instalar R todavía?\n\n\n\nLos ejercicios de este sitio corren en tu navegador, así que puedes empezar a practicar mientras resuelves la instalación. Si tienes problemas, escribe al correo del curso antes del primer domingo.\n\n\n\nQuarto ya viene incluido en las versiones recientes de RStudio. Si tu RStudio es antiguo, instálalo desde quarto.org.\nPara reportes en PDF, instala además TinyTeX desde la consola de RStudio:\n\ninstall.packages(\"tinytex\")\ntinytex::install_tinytex()"
   },
   {
     "objectID": "recursos.html#libros-gratuitos-en-español",
@@ -1054,7 +1131,7 @@
     "href": "recursos.html#clases-grabadas",
     "title": "Recursos",
     "section": "Clases grabadas",
-    "text": "Clases grabadas\n\nMódulo 1 (14.11.2026)"
+    "text": "Clases grabadas\n\nMódulo 1 (14.11.2026)\nMódulo 2 (21.11.2026)"
   },
   {
     "objectID": "diapositivas/modulo-1.html#section",
@@ -1404,14 +1481,203 @@
     "href": "diapositivas/modulo-3.html#hoy",
     "title": "Visualización de datos en R",
     "section": "Hoy",
-    "text": "Hoy\n\nElegir el gráfico según las variables\nGráficos comunes\nFiguras con estadísticos\nGráficos especiales: facetas y mapas de calor\nEscalas, etiquetas y temas\nExportar gráficos"
+    "text": "Hoy\n\nTipos de gráficos según las variables\nGráficos univariados y bivariados\nCombinar y exportar gráficos\nFiguras con estadísticos\nGráficos especiales con {tidyplots}\nAnálisis exploratorio con {GWalkR}"
   },
   {
     "objectID": "diapositivas/modulo-3.html#los-datos-de-hoy",
     "href": "diapositivas/modulo-3.html#los-datos-de-hoy",
     "title": "Visualización de datos en R",
     "section": "Los datos de hoy",
-    "text": "Los datos de hoy\n\n\nMostrar el código\nlibrary(tidyverse)\npinguinos &lt;- read_csv(\"datos/pinguinos.csv\") |&gt;\n  filter(!is.na(sex)) |&gt;\n  mutate(species = factor(species), sex = factor(sex), island = factor(island))\npinguinos\n\n\n# A tibble: 333 × 8\n   species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n   &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;\n 1 Adelie  Torgersen           39.1          18.7               181        3750\n 2 Adelie  Torgersen           39.5          17.4               186        3800\n 3 Adelie  Torgersen           40.3          18                 195        3250\n 4 Adelie  Torgersen           36.7          19.3               193        3450\n 5 Adelie  Torgersen           39.3          20.6               190        3650\n 6 Adelie  Torgersen           38.9          17.8               181        3625\n 7 Adelie  Torgersen           39.2          19.6               195        4675\n 8 Adelie  Torgersen           41.1          17.6               182        3200\n 9 Adelie  Torgersen           38.6          21.2               191        3800\n10 Adelie  Torgersen           34.6          21.1               198        4400\n# ℹ 323 more rows\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;dbl&gt;\n\n\nQuitamos las 11 filas sin sexo, para que no aparezca una categoría NA en los gráficos."
+    "text": "Los datos de hoy\n\n\nMostrar el código\nlibrary(tidyverse)\npinguinos &lt;- read_csv(\"datos/pinguinos.csv\") %&gt;%\n  filter(!is.na(sex)) %&gt;%\n  mutate(species = factor(species), sex = factor(sex), island = factor(island))\npinguinos\n\n\n# A tibble: 333 × 8\n   species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n   &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;\n 1 Adelie  Torgersen           39.1          18.7               181        3750\n 2 Adelie  Torgersen           39.5          17.4               186        3800\n 3 Adelie  Torgersen           40.3          18                 195        3250\n 4 Adelie  Torgersen           36.7          19.3               193        3450\n 5 Adelie  Torgersen           39.3          20.6               190        3650\n 6 Adelie  Torgersen           38.9          17.8               181        3625\n 7 Adelie  Torgersen           39.2          19.6               195        4675\n 8 Adelie  Torgersen           41.1          17.6               182        3200\n 9 Adelie  Torgersen           38.6          21.2               191        3800\n10 Adelie  Torgersen           34.6          21.1               198        4400\n# ℹ 323 more rows\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;dbl&gt;\n\n\nQuitamos las 11 filas sin sexo, para que no aparezca una categoría NA en los gráficos."
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#otras-tablas-que-usaremos",
+    "href": "diapositivas/modulo-3.html#otras-tablas-que-usaremos",
+    "title": "Visualización de datos en R",
+    "section": "Otras tablas que usaremos",
+    "text": "Otras tablas que usaremos\nAdemás de pinguinos, usaremos tablas que ya vienen con R, así que no hay que leer ningún archivo:\n\n\n\n\n\n\n\n\nTabla\nViene en\nQué contiene\n\n\n\n\nmsleep\n{ggplot2}\nhoras de sueño y otras características de 83 mamíferos\n\n\nairquality\nR base ({datasets})\ncalidad del aire en Nueva York, de mayo a septiembre de 1973\n\n\nmpg\n{ggplot2}\nconsumo de combustible de 234 modelos de autos\n\n\neconomics\n{ggplot2}\nseries económicas mensuales de EE. UU. (por ejemplo, el gasto de consumo pce)\n\n\ndiamonds\n{ggplot2}\nprecio, corte y otras características de unos 54 000 diamantes\n\n\n\n\n\n\n\n\n\nEscribe ?msleep (o el nombre de cualquier otra tabla) en la consola para ver qué significa cada columna."
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#tipos-de-gráficos",
+    "href": "diapositivas/modulo-3.html#tipos-de-gráficos",
+    "title": "Visualización de datos en R",
+    "section": "Tipos de gráficos",
+    "text": "Tipos de gráficos\n\nEn resumen, los tipos usados con más frecuencia, dependiendo del tipo de datos son:\n\nUnivariados\n\nDatos categóricos\nDatos cuantitativos\n\nBivariados\n\nDatos categóricos vs. datos categóricos\nDatos cuantitativos vs. datos cuantitativos\nDatos categóricos vs. datos cuantitativos\n\nFiguras con estadísticos"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\n\n\nggplot(pinguinos,\n       aes(x = island)) +\n  geom_bar()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-1",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-1",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\n\n\nggplot(pinguinos,\n       aes(x = island, fill = island)) +\n  geom_bar() +\n  labs(title = \"Pingüinos de Palmer\",\n       caption = \"Gráfica propia\",\n       x = NULL,\n       y = \"# de Pingüinos\") +\n  theme_bw() +\n  theme(legend.position = \"none\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-2",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-2",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\nEjes con porcentajes usando {scales} y {ggplot2}\n\n\nggplot(pinguinos,\n       aes(x = island, \n           y = after_stat(count/sum(count)),\n           fill = island)) +\n  geom_bar() +\n  labs(title = \"Pingüinos de Palmer\",\n       caption = \"Gráfica propia\",\n       x = NULL,\n       y = \"% de Pingüinos\") +\n  theme_bw() +\n  theme(legend.position = \"none\") +\n  scale_y_continuous(labels = scales::percent)"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-3",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-3",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\nAñadiendo texto\n\n\nlibrary(dplyr)\nplt_resumen &lt;- pinguinos %&gt;%\n  count(island)\n\nggplot(plt_resumen,\n       aes(x = island, \n           y = n,\n           fill = island)) +\n  geom_bar(stat = \"identity\") +\n  geom_text(aes(label = n), vjust = -0.5) +\n  labs(title = \"Pingüinos de Palmer\",\n       caption = \"Gráfica propia\",\n       x = NULL,\n       y = \"# de Pingüinos\") +\n  theme_bw() +\n  theme(legend.position = \"none\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-4",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-4",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\nArreglando texto en los ejes (y otros detalles)\n\n\nlibrary(dplyr)\nplt2_resumen &lt;- msleep %&gt;%\n  count(order) %&gt;%\n  mutate(pge = n / sum(n),\n         pge_tex = paste0(round(pge * 100), \"%\"))\n\nggplot(plt2_resumen,\n       aes(x = reorder(order, pge), \n           y = pge,\n           fill = order)) +\n  geom_bar(stat = \"identity\") +\n  geom_text(aes(label = pge_tex), vjust = -0.5) +\n  labs(title = \"% de animales por orden en un estudio del sueño\",\n       caption = \"Gráfica propia\",\n       x = NULL,\n       y = \"% de animales por orden\") +\n  theme_bw() +\n  theme(legend.position = \"none\") +\n  scale_y_continuous(labels = scales::percent)"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-5",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-5",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\nArreglando texto en los ejes (y otros detalles)\n\n\nlibrary(dplyr)\nplt2_resumen &lt;- msleep %&gt;%\n  count(order) %&gt;%\n  mutate(pge = n / sum(n),\n         pge_tex = paste0(round(pge * 100), \"%\"))\n\nggplot(plt2_resumen,\n       aes(x = reorder(order, pge), \n           y = pge)) +\n  geom_bar(stat = \"identity\", fill = \"blue\") +\n  geom_text(aes(label = pge_tex), hjust = -0.25) +\n  labs(title = \"% de animales por orden\\nen un estudio del sueño\",\n       caption = \"Gráfica propia\",\n       x = NULL,\n       y = \"% de animales por orden\") +\n  theme_bw() +\n  scale_y_continuous(labels = scales::percent) +\n  coord_flip()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-6",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-6",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras",
+    "text": "Gráficos de barras\nRotando el texto en los ejes\n\n\nlibrary(dplyr)\nplt2_resumen &lt;- msleep %&gt;%\n  count(order) %&gt;%\n  mutate(pge = n / sum(n),\n         pge_tex = paste0(round(pge * 100), \"%\"))\n\nggplot(plt2_resumen,\n       aes(x = reorder(order, pge), \n           y = pge)) +\n  geom_bar(stat = \"identity\", fill = \"blue\") +\n  geom_text(aes(label = pge_tex), vjust = -0.25) +\n  labs(title = \"% de animales por orden\\nen un estudio del sueño\",\n       caption = \"Gráfica propia\",\n       x = NULL,\n       y = \"% de animales por orden\") +\n  theme_bw() +\n  scale_y_continuous(labels = scales::percent) +\n  theme(axis.text.x = element_text(angle = 45, \n                                   hjust = 1))"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#histogramas",
+    "href": "diapositivas/modulo-3.html#histogramas",
+    "title": "Visualización de datos en R",
+    "section": "Histogramas",
+    "text": "Histogramas\n\n\nggplot(airquality, # Tabla de datos: airquality (R base)\n       aes(x = Temp)) +\n  geom_histogram()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráfico-de-densidad-kernel",
+    "href": "diapositivas/modulo-3.html#gráfico-de-densidad-kernel",
+    "title": "Visualización de datos en R",
+    "section": "Gráfico de densidad kernel",
+    "text": "Gráfico de densidad kernel\n\n\nggplot(airquality, # Tabla de datos: airquality (R base)\n       aes(x = Temp)) +\n  geom_density()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráfico-de-barras-apiladas",
+    "href": "diapositivas/modulo-3.html#gráfico-de-barras-apiladas",
+    "title": "Visualización de datos en R",
+    "section": "Gráfico de barras apiladas",
+    "text": "Gráfico de barras apiladas\n\n\nggplot(mpg, # Tabla de datos: mpg (ggplot2)\n       aes(x = class,\n           fill = drv)) +\n  geom_bar(position = \"stack\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráfico-de-barras-agrupadas",
+    "href": "diapositivas/modulo-3.html#gráfico-de-barras-agrupadas",
+    "title": "Visualización de datos en R",
+    "section": "Gráfico de barras agrupadas",
+    "text": "Gráfico de barras agrupadas\n\n\nggplot(mpg, # Tabla de datos: mpg (ggplot2)\n       aes(x = class,\n           fill = drv)) +\n  geom_bar(position = \"dodge\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráfico-de-barras-agrupadas-1",
+    "href": "diapositivas/modulo-3.html#gráfico-de-barras-agrupadas-1",
+    "title": "Visualización de datos en R",
+    "section": "Gráfico de barras agrupadas",
+    "text": "Gráfico de barras agrupadas\n\n\nggplot(mpg, # Tabla de datos: mpg (ggplot2)\n       aes(x = class,\n           fill = drv)) +\n  geom_bar(position = position_dodge(preserve = \"single\"))"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráfico-de-barras-segmentadas",
+    "href": "diapositivas/modulo-3.html#gráfico-de-barras-segmentadas",
+    "title": "Visualización de datos en R",
+    "section": "Gráfico de barras segmentadas",
+    "text": "Gráfico de barras segmentadas\n\n\nggplot(mpg, # Tabla de datos: mpg (ggplot2)\n       aes(x = class,\n           fill = drv)) +\n  geom_bar(position = \"fill\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#agregando-más-formatos",
+    "href": "diapositivas/modulo-3.html#agregando-más-formatos",
+    "title": "Visualización de datos en R",
+    "section": "Agregando más formatos",
+    "text": "Agregando más formatos\n\n\nlibrary(scales)\nggplot(mpg, \n       aes(x = factor(class,\n                      levels = c(\"2seater\", \"subcompact\", \n                                \"compact\", \"midsize\", \n                                \"minivan\", \"suv\", \"pickup\")),\n           fill = factor(drv, \n                         levels = c(\"f\", \"r\", \"4\"),\n                         labels = c(\"delantera\", \n                                    \"trasera\", \n                                    \"4x4\")))) + \n  geom_bar(position = \"fill\") +\n  scale_y_continuous(breaks = seq(0, 1, .2), \n                     label = percent) +\n  scale_fill_brewer(palette = \"Set2\") +\n  labs(y = \"Porcentaje\", \n       fill=\"Tracción\",\n       x = \"Clase\",\n       title = \"Tracción de autos por clase\") +\n  theme_minimal()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-dispersión",
+    "href": "diapositivas/modulo-3.html#gráficos-de-dispersión",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de dispersión",
+    "text": "Gráficos de dispersión\n\n\npinguinos %&gt;%\n  ggplot(aes(x = bill_depth_mm, \n             y = bill_length_mm)) +\n  geom_point()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-dispersión-1",
+    "href": "diapositivas/modulo-3.html#gráficos-de-dispersión-1",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de dispersión",
+    "text": "Gráficos de dispersión\nAñadiendo líneas de regresión\n\n\n\npinguinos %&gt;%\n  ggplot(aes(x = bill_depth_mm, \n             y = bill_length_mm)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\n\n\npinguinos %&gt;%\n  ggplot(aes(x = bill_depth_mm, \n             y = bill_length_mm)) +\n  geom_point() +\n  geom_smooth(method = \"lm\", \n              formula = y ~ poly(x, 2))"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-líneas",
+    "href": "diapositivas/modulo-3.html#gráficos-de-líneas",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de líneas",
+    "text": "Gráficos de líneas\n\n\neconomics %&gt;%\n  ggplot(aes(x = date, \n             y = pce)) +\n  geom_line()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-barras-para-estadísticos-descriptivos",
+    "href": "diapositivas/modulo-3.html#gráficos-de-barras-para-estadísticos-descriptivos",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de barras (para estadísticos descriptivos)",
+    "text": "Gráficos de barras (para estadísticos descriptivos)\n\n\nfig_dia &lt;- diamonds %&gt;%\n  group_by(cut) %&gt;%\n  summarise(precio_media = mean(price),\n            std.dev = sd(price),\n            se = std.dev/sqrt(n()))\n\nfig_dia %&gt;%\n  ggplot(aes(x = reorder(cut, precio_media), \n             y = precio_media,  \n             fill = cut)) +\n  geom_bar(stat = \"identity\") +\n  geom_errorbar(aes(ymin = precio_media - se,\n                    ymax = precio_media + se),\n                width = 0.2, color = \"red\")"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-densidad-kernel-agrupados",
+    "href": "diapositivas/modulo-3.html#gráficos-de-densidad-kernel-agrupados",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de densidad kernel agrupados",
+    "text": "Gráficos de densidad kernel agrupados\n\n\npinguinos %&gt;%\n  ggplot(aes(x = bill_length_mm, \n             fill = species)) +\n  geom_density(alpha = 0.4)"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-caja-y-bigote",
+    "href": "diapositivas/modulo-3.html#gráficos-de-caja-y-bigote",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de caja y bigote",
+    "text": "Gráficos de caja y bigote\n\n\npinguinos %&gt;%\n  ggplot(aes(x = species,\n             y = bill_length_mm, \n             fill = species)) +\n  geom_boxplot()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-violín",
+    "href": "diapositivas/modulo-3.html#gráficos-de-violín",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de violín",
+    "text": "Gráficos de violín\n\n\npinguinos %&gt;%\n  ggplot(aes(x = species,\n             y = bill_length_mm, \n             fill = species)) +\n  geom_violin()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-violín-1",
+    "href": "diapositivas/modulo-3.html#gráficos-de-violín-1",
+    "title": "Visualización de datos en R",
+    "section": "Gráficos de violín",
+    "text": "Gráficos de violín\nCombinados con caja y bigotes\n\n\npinguinos %&gt;%\n  ggplot(aes(x = species,\n             y = bill_length_mm, \n             fill = species)) +\n  geom_violin()+\n  geom_boxplot(width = 0.15,\n               fill = \"orange\",\n               outlier.color = \"red\",\n               outlier.size = 3)"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#patchwork",
+    "href": "diapositivas/modulo-3.html#patchwork",
+    "title": "Visualización de datos en R",
+    "section": "{patchwork}",
+    "text": "{patchwork}\nPrimero guardamos tres gráficos que ya hicimos como objetos:\n\n\nMostrar el código\nlibrary(patchwork)\np1 &lt;- pinguinos %&gt;%\n  ggplot(aes(x = species,\n             y = bill_length_mm, \n             fill = species)) +\n  geom_violin()+\n  geom_boxplot(width = 0.15,\n               fill = \"orange\",\n               outlier.color = \"red\",\n               outlier.size = 3)\n\np2 &lt;- pinguinos %&gt;%\n  ggplot(aes(x = bill_depth_mm, \n             y = bill_length_mm)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\np3 &lt;- economics %&gt;%\n  ggplot(aes(x = date, \n             y = pce)) +\n  geom_line()\n\n\nLuego los combinamos: + los pone lado a lado y / uno debajo del otro.\n\n\n(p1 + p2)/p3"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#patchwork-1",
+    "href": "diapositivas/modulo-3.html#patchwork-1",
+    "title": "Visualización de datos en R",
+    "section": "{patchwork}",
+    "text": "{patchwork}\n\n\nfig1 &lt;- (p1 + p2)/p3 + plot_annotation(tag_levels = \"A\")\nfig1"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#exportando-gráficos-con-ggsave",
+    "href": "diapositivas/modulo-3.html#exportando-gráficos-con-ggsave",
+    "title": "Visualización de datos en R",
+    "section": "Exportando gráficos con ggsave",
+    "text": "Exportando gráficos con ggsave\n\nggsave(\"resultados/figura1.png\", plot = fig1, width = 8)\nggsave(\"resultados/figura1.jpg\", plot = fig1, width = 8)\nggsave(\"resultados/figura1.pdf\", plot = fig1, width = 8)\n\nMira en la ayuda para más información de los argumentos de ggsave."
   },
   {
     "objectID": "diapositivas/modulo-3.html#qué-gráfico-uso",
@@ -1421,53 +1687,18 @@
     "text": "¿Qué gráfico uso?\n\n\n\n\n\n\n\n\nVariables\nPregunta típica\nGráfico\n\n\n\n\n1 categórica\n¿Cuántos hay de cada grupo?\nbarras: geom_bar()\n\n\n1 numérica\n¿Cómo se distribuye?\nhistograma, densidad: geom_histogram(), geom_density()\n\n\n2 categóricas\n¿Cómo se combinan?\nbarras apiladas o agrupadas: geom_bar(position = ...)\n\n\nnumérica y categórica\n¿Difieren los grupos?\ncajas, violines, puntos: geom_boxplot(), geom_violin(), geom_jitter()\n\n\n2 numéricas\n¿Están relacionadas?\ndispersión: geom_point()\n\n\nnumérica en el tiempo\n¿Cómo cambia?\nlíneas: geom_line()"
   },
   {
-    "objectID": "diapositivas/modulo-3.html#barras",
-    "href": "diapositivas/modulo-3.html#barras",
-    "title": "Visualización de datos en R",
-    "section": "Barras",
-    "text": "Barras\n\n\n\nggplot(pinguinos, aes(x = species)) +\n  geom_bar()\n\n\n\n\n\n\n\n\n\n\nggplot(pinguinos, aes(x = island, fill = species)) +\n  geom_bar(position = \"dodge\")\n\n\n\n\n\n\n\n\n\ngeom_bar() cuenta las filas. Si ya tienes los conteos en una columna, usa geom_col()."
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#distribuciones",
-    "href": "diapositivas/modulo-3.html#distribuciones",
-    "title": "Visualización de datos en R",
-    "section": "Distribuciones",
-    "text": "Distribuciones\n\n\n\nggplot(pinguinos, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 200,\n                 color = \"white\")\n\n\n\n\n\n\n\n\n\n\nggplot(pinguinos, aes(x = body_mass_g, fill = species)) +\n  geom_density(alpha = 0.5)"
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#una-numérica-y-una-categórica",
-    "href": "diapositivas/modulo-3.html#una-numérica-y-una-categórica",
-    "title": "Visualización de datos en R",
-    "section": "Una numérica y una categórica",
-    "text": "Una numérica y una categórica\n\n\n\nggplot(pinguinos, aes(x = species, y = body_mass_g)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\n\nggplot(pinguinos, aes(x = species, y = body_mass_g)) +\n  geom_violin() +\n  geom_jitter(width = 0.15, alpha = 0.4)\n\n\n\n\n\n\n\n\n\nCon pocos datos, muestra los puntos: un diagrama de caja puede esconder cómo se reparten."
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#líneas",
-    "href": "diapositivas/modulo-3.html#líneas",
-    "title": "Visualización de datos en R",
-    "section": "Líneas",
-    "text": "Líneas\nDatos economics, incluidos en {ggplot2}: desempleo mensual en EE. UU.\n\nggplot(economics, aes(x = date, y = unemploy / 1000)) +\n  geom_line() +\n  labs(x = NULL, y = \"Desempleados (millones)\")"
-  },
-  {
     "objectID": "diapositivas/modulo-3.html#medias-y-barras-de-error",
     "href": "diapositivas/modulo-3.html#medias-y-barras-de-error",
     "title": "Visualización de datos en R",
     "section": "Medias y barras de error",
-    "text": "Medias y barras de error\nstat_summary() calcula el estadístico por nosotros: aquí, la media ± un error estándar.\n\nggplot(pinguinos, aes(x = species, y = body_mass_g)) +\n  geom_jitter(width = 0.15, alpha = 0.3) +\n  stat_summary(fun.data = mean_se, color = \"#D55E00\", size = 0.8)"
+    "text": "Medias y barras de error\nstat_summary() calcula el estadístico por nosotros: aquí, la media ± un error estándar.\n\n\nggplot(pinguinos, aes(x = species, y = body_mass_g)) +\n  geom_jitter(width = 0.15, alpha = 0.3) +\n  stat_summary(fun.data = mean_se, color = \"#D55E00\", size = 0.8)"
   },
   {
     "objectID": "diapositivas/modulo-3.html#medias-y-barras-de-error-calculadas-antes",
     "href": "diapositivas/modulo-3.html#medias-y-barras-de-error-calculadas-antes",
     "title": "Visualización de datos en R",
     "section": "Medias y barras de error, calculadas antes",
-    "text": "Medias y barras de error, calculadas antes\n\n\nMostrar el código\nresumen &lt;- pinguinos |&gt;\n  group_by(species, sex) |&gt;\n  summarise(media = mean(body_mass_g),\n            ee = sd(body_mass_g) / sqrt(n()), .groups = \"drop\")\n\n\n\nggplot(resumen, aes(x = species, y = media, color = sex)) +\n  geom_point(size = 3, position = position_dodge(width = 0.4)) +\n  geom_errorbar(aes(ymin = media - ee, ymax = media + ee), width = 0.15,\n                position = position_dodge(width = 0.4))"
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#líneas-de-tendencia",
-    "href": "diapositivas/modulo-3.html#líneas-de-tendencia",
-    "title": "Visualización de datos en R",
-    "section": "Líneas de tendencia",
-    "text": "Líneas de tendencia\n\nggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +\n  geom_point(alpha = 0.5) +\n  geom_smooth(method = \"lm\")\n\n\nmethod = \"lm\" ajusta una recta; la banda es su intervalo de confianza del 95%."
+    "text": "Medias y barras de error, calculadas antes\n\n\nMostrar el código\nresumen &lt;- pinguinos %&gt;%\n  group_by(species, sex) %&gt;%\n  summarise(media = mean(body_mass_g),\n            ee = sd(body_mass_g) / sqrt(n()), .groups = \"drop\")\n\n\n\n\nggplot(resumen, aes(x = species, y = media, color = sex)) +\n  geom_point(size = 3, position = position_dodge(width = 0.4)) +\n  geom_errorbar(aes(ymin = media - ee, ymax = media + ee), width = 0.15,\n                position = position_dodge(width = 0.4))"
   },
   {
     "objectID": "diapositivas/modulo-3.html#section-1",
@@ -1477,60 +1708,53 @@
     "text": "Ejercicios, Partes 1 y 2"
   },
   {
-    "objectID": "diapositivas/modulo-3.html#facetas",
-    "href": "diapositivas/modulo-3.html#facetas",
+    "objectID": "diapositivas/modulo-3.html#qué-es-tidyplots",
+    "href": "diapositivas/modulo-3.html#qué-es-tidyplots",
     "title": "Visualización de datos en R",
-    "section": "Facetas",
-    "text": "Facetas\n\n\n\nggplot(pinguinos, aes(x = flipper_length_mm,\n                      y = body_mass_g)) +\n  geom_point() +\n  facet_wrap(~ species)\n\n\n\n\n\n\n\n\n\n\nggplot(pinguinos, aes(x = body_mass_g)) +\n  geom_histogram(binwidth = 250) +\n  facet_grid(sex ~ species)\n\n\n\n\n\n\n\n\n\nfacet_wrap(~ a): un panel por nivel. facet_grid(filas ~ columnas): una cuadrícula con dos factores."
+    "section": "¿Qué es {tidyplots}?",
+    "text": "¿Qué es {tidyplots}?\n\nUn paquete construido sobre {ggplot2} para hacer figuras listas para un artículo con muy poco código.\nEmpezamos con tidyplot() y vamos añadiendo capas con funciones add_*(), ajustando con adjust_*() (por ejemplo, el tamaño con adjust_size(), en milímetros) y quitando con remove_*().\nLas capas se unen con el pipe %&gt;%, no con + como en {ggplot2}.\n\n\n\nlibrary(tidyplots)\npinguinos %&gt;%\n  tidyplot(x = species, y = body_mass_g, color = species) %&gt;%\n  add_mean_bar(alpha = 0.4) %&gt;%\n  add_sem_errorbar() %&gt;%\n  add_data_points_beeswarm() %&gt;%\n  adjust_size(width = 135, height = 100)"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#test-de-hipótesis",
+    "href": "diapositivas/modulo-3.html#test-de-hipótesis",
+    "title": "Visualización de datos en R",
+    "section": "Test de hipótesis",
+    "text": "Test de hipótesis\nadd_test_pvalue() hace la prueba y escribe el valor p sobre el gráfico.\n\n\npinguinos %&gt;%\n  tidyplot(x = species, y = body_mass_g, color = species) %&gt;%\n  add_boxplot() %&gt;%\n  add_test_pvalue(ref.group = 1, label = \"p.adj.format\") %&gt;%\n  adjust_size(width = 135, height = 100)\n\n\n\n\n\n\n\n\n\n\n\nPor defecto usa una prueba t (method = \"t_test\"); para Wilcoxon usa method = \"wilcox_test\".\nref.group = 1 compara cada especie con la primera (Adelie). Sin él, compara todos los pares.\nCon varias comparaciones conviene corregir: p.adjust.method = \"holm\"."
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#test-de-hipótesis-1",
+    "href": "diapositivas/modulo-3.html#test-de-hipótesis-1",
+    "title": "Visualización de datos en R",
+    "section": "Test de hipótesis",
+    "text": "Test de hipótesis\nSi el color es otra variable, la prueba compara dentro de cada grupo del eje x: aquí, hembras contra machos en cada especie.\n\n\npinguinos %&gt;%\n  tidyplot(x = species, y = body_mass_g, color = sex) %&gt;%\n  add_mean_bar(alpha = 0.4) %&gt;%\n  add_sem_errorbar() %&gt;%\n  add_data_points_beeswarm() %&gt;%\n  add_test_asterisks(hide_info = TRUE) %&gt;%\n  adjust_size(width = 135, height = 100)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEl gráfico no revisa los supuestos de la prueba por nosotros: eso sigue siendo nuestro trabajo (normalidad, varianzas, independencia)."
   },
   {
     "objectID": "diapositivas/modulo-3.html#mapas-de-calor",
     "href": "diapositivas/modulo-3.html#mapas-de-calor",
     "title": "Visualización de datos en R",
     "section": "Mapas de calor",
-    "text": "Mapas de calor\n\n\nMostrar el código\nconteos &lt;- pinguinos |&gt; count(species, island)\n\n\n\nggplot(conteos, aes(x = island, y = species, fill = n)) +\n  geom_tile(color = \"white\") +\n  geom_text(aes(label = n)) +\n  scale_fill_gradient(low = \"#e8f1f8\", high = \"#1f5f8b\")"
+    "text": "Mapas de calor\nadd_heatmap() colorea cada celda según una variable numérica: aquí, cuántos pingüinos hay de cada especie en cada isla.\n\n\npinguinos %&gt;%\n  count(species, island) %&gt;%\n  tidyplot(x = island, y = species, color = n) %&gt;%\n  add_heatmap() %&gt;%\n  adjust_size(width = 120, height = 100)"
   },
   {
-    "objectID": "diapositivas/modulo-3.html#un-gráfico-por-defecto",
-    "href": "diapositivas/modulo-3.html#un-gráfico-por-defecto",
+    "objectID": "diapositivas/modulo-3.html#mapas-de-calor-1",
+    "href": "diapositivas/modulo-3.html#mapas-de-calor-1",
     "title": "Visualización de datos en R",
-    "section": "Un gráfico por defecto…",
-    "text": "Un gráfico por defecto…\n\np &lt;- ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +\n  geom_point()\np\n\n\n\nUn gráfico es un objeto: lo guardamos en p y le seguimos sumando capas."
+    "section": "Mapas de calor",
+    "text": "Mapas de calor\nCon variables en escalas distintas, scale = \"row\" estandariza cada fila para comparar las especies.\n\n\nMostrar el código\nmedias &lt;- pinguinos %&gt;%\n  pivot_longer(bill_length_mm:body_mass_g,\n               names_to = \"variable\", values_to = \"valor\") %&gt;%\n  group_by(species, variable) %&gt;%\n  summarise(media = mean(valor), .groups = \"drop\")\n\n\n\n\nmedias %&gt;%\n  tidyplot(x = species, y = variable, color = media) %&gt;%\n  add_heatmap(scale = \"row\") %&gt;%\n  adjust_size(width = 120, height = 100)"
   },
   {
-    "objectID": "diapositivas/modulo-3.html#paso-a-paso-listo-para-un-informe",
-    "href": "diapositivas/modulo-3.html#paso-a-paso-listo-para-un-informe",
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-pastel",
+    "href": "diapositivas/modulo-3.html#gráficos-de-pastel",
     "title": "Visualización de datos en R",
-    "section": "…paso a paso, listo para un informe",
-    "text": "…paso a paso, listo para un informe\n\np +\n  scale_color_manual(values = c(Adelie = \"#E69F00\", Chinstrap = \"#56B4E9\", Gentoo = \"#009E73\")) +\n  labs(x = \"Largo del pico (mm)\", y = \"Profundidad del pico (mm)\", color = \"Especie\",\n       title = \"Cada especie tiene una forma de pico distinta\",\n       caption = \"Datos: Gorman et al. (2014), {palmerpenguins}\") +\n  theme_minimal(base_size = 14) +\n  theme(legend.position = \"bottom\")"
+    "section": "Gráficos de pastel",
+    "text": "Gráficos de pastel\nSi solo damos color, add_pie() cuenta las filas de cada grupo.\n\n\npinguinos %&gt;%\n  tidyplot(color = species) %&gt;%\n  add_pie() %&gt;%\n  adjust_size(width = 100, height = 100)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nLos pasteles funcionan con pocas categorías. Comparar ángulos es más difícil que comparar longitudes, así que con muchas categorías es mejor un gráfico de barras."
   },
   {
-    "objectID": "diapositivas/modulo-3.html#escalas-y-paletas",
-    "href": "diapositivas/modulo-3.html#escalas-y-paletas",
+    "objectID": "diapositivas/modulo-3.html#gráficos-de-donas",
+    "href": "diapositivas/modulo-3.html#gráficos-de-donas",
     "title": "Visualización de datos en R",
-    "section": "Escalas y paletas",
-    "text": "Escalas y paletas\n\nscale_color_*() y scale_fill_*() controlan los colores: _manual(), _brewer(), _viridis_d() (discreta) y _viridis_c() (continua).\nUsa paletas aptas para daltonismo: viridis u Okabe-Ito (la del gráfico anterior).\nscale_x_continuous() y scale_y_continuous(): límites, cortes y etiquetas de los ejes.\nscale_y_log10(): eje logarítmico."
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#temas",
-    "href": "diapositivas/modulo-3.html#temas",
-    "title": "Visualización de datos en R",
-    "section": "Temas",
-    "text": "Temas\n\n\n\np + theme_bw()\n\n\n\n\n\n\n\n\n\n\np + theme_classic()\n\n\n\n\n\n\n\n\n\ntheme() ajusta cualquier detalle: tamaño del texto, posición de la leyenda, líneas de la cuadrícula…"
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#ggsave",
-    "href": "diapositivas/modulo-3.html#ggsave",
-    "title": "Visualización de datos en R",
-    "section": "ggsave()",
-    "text": "ggsave()\n\ngrafico &lt;- p + theme_minimal()\n\nggsave(\"resultados/picos.png\", plot = grafico, width = 16, height = 10, units = \"cm\", dpi = 300)\nggsave(\"resultados/picos.pdf\", plot = grafico, width = 16, height = 10, units = \"cm\")\n\n\npng con dpi = 300 para Word y presentaciones; pdf o svg (vectoriales) para publicaciones.\nFija width y height: si no, el tamaño depende de la ventana de RStudio."
-  },
-  {
-    "objectID": "diapositivas/modulo-3.html#combinar-gráficos-con-patchwork",
-    "href": "diapositivas/modulo-3.html#combinar-gráficos-con-patchwork",
-    "title": "Visualización de datos en R",
-    "section": "Combinar gráficos con {patchwork}",
-    "text": "Combinar gráficos con {patchwork}\n\nlibrary(patchwork)\ng1 &lt;- ggplot(pinguinos, aes(x = species, y = body_mass_g)) + geom_boxplot()\ng2 &lt;- ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g)) + geom_point()\ng1 + g2 + plot_annotation(tag_levels = \"A\")"
+    "section": "Gráficos de donas",
+    "text": "Gráficos de donas\nadd_donut() es un pastel con un hueco en el centro; split_plot() hace un gráfico por cada isla.\n\n\npinguinos %&gt;%\n  tidyplot(color = species) %&gt;%\n  add_donut() %&gt;%\n  adjust_size(width = 75, height = 75) %&gt;%\n  split_plot(by = island)"
   },
   {
     "objectID": "diapositivas/modulo-3.html#section-2",
@@ -1538,6 +1762,20 @@
     "title": "Visualización de datos en R",
     "section": "",
     "text": "Ejercicios, Parte 3"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#introducción",
+    "href": "diapositivas/modulo-3.html#introducción",
+    "title": "Visualización de datos en R",
+    "section": "Introducción",
+    "text": "Introducción\n\nDebería idealmente llevarse a cabo antes de formalmente analizar los datos.\nEs de mucha importancia porque nos permite:\n\nHallar posibles inconsistencias de los datos\nIdentificar observaciones perdidas y su posible impacto\nDeterminar la presencia de posibles observaciones anormales (outliers)\nTener una idea de la distribución de los datos.\nChecar por correlaciones múltiples entre las variables (particularmente útil en modelos de regresión lineal)\n\nEl AED no tiene un flujo de trabajo formal, pero siempre vale la pena comenzar por chequear los estadísticos descriptivos y la posible pérdida de datos."
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#paquete-gwalkr-para-exploración-de-datos",
+    "href": "diapositivas/modulo-3.html#paquete-gwalkr-para-exploración-de-datos",
+    "title": "Visualización de datos en R",
+    "section": "Paquete {GWalkR} para exploración de datos",
+    "text": "Paquete {GWalkR} para exploración de datos\n\n# install.packages(\"GWalkR\")  # solo la primera vez\nlibrary(GWalkR)\ngwalkr(pinguinos)\n\nSe abre una ventana interactiva donde arrastramos columnas para explorar los datos sin escribir código."
   },
   {
     "objectID": "diapositivas/modulo-3.html#antes-de-la-próxima-sesión",

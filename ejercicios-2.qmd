@@ -17,7 +17,7 @@ webr:
     - datos/pinguinos.csv
 # Soluciones de este módulo: cambia a true después de la sesión y vuelve a renderizar.
 live:
-  show-solutions: false
+  show-solutions: true
 filters:
   - soluciones.lua
 engine: knitr
@@ -631,21 +631,7 @@ pinguinos |>
 `%in%` pregunta si el valor está en un conjunto. `!is.na(x)` se queda con las filas donde `x` **no** falta.
 :::
 
-## Solución
 
-::: {.solution exercise="ex_4_1"}
-```r
-pinguinos |>
-  filter(island %in% c("Biscoe", "Dream"), !is.na(sex)) |>
-  nrow()
-```
-
-Son 286 pingüinos.
-:::
-
-::: {.sol-pendiente}
-La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
-:::
 
 :::
 
@@ -671,22 +657,7 @@ pinguinos |>
 `group_by()` acepta varias columnas. `.groups = "drop"` quita la agrupación al terminar (y evita un mensaje).
 :::
 
-## Solución
 
-::: {.solution exercise="ex_4_2"}
-```r
-pinguinos |>
-  filter(!is.na(sex)) |>
-  group_by(species, sex) |>
-  summarise(n = n(), pico_medio = mean(bill_length_mm), .groups = "drop")
-```
-
-Hembras y machos: Adelie 37.26 y 40.39 mm; Chinstrap 46.57 y 51.09 mm; Gentoo 45.56 y 49.47 mm. La mayor diferencia es en **Chinstrap**, unos 4.5 mm.
-:::
-
-::: {.sol-pendiente}
-La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
-:::
 
 :::
 
@@ -711,21 +682,7 @@ pinguinos |>
 `pivot_wider()` es el inverso de `pivot_longer()`: `names_from` da los nombres de las nuevas columnas y `values_from`, sus valores. `values_fill` rellena las combinaciones que faltan.
 :::
 
-## Solución
 
-::: {.solution exercise="ex_4_3"}
-```r
-pinguinos |>
-  count(species, island) |>
-  pivot_wider(names_from = island, values_from = n, values_fill = 0)
-```
-
-Una fila por especie y una columna por isla: Adelie 44, 56 y 52; Chinstrap 0, 68 y 0; Gentoo 124, 0 y 0. Para leer, la tabla ancha es más cómoda; para graficar, la larga.
-:::
-
-::: {.sol-pendiente}
-La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
-:::
 
 :::
 
@@ -754,25 +711,7 @@ ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = ____)) +
 Cuando el color está en `ggplot(aes(...))`, todas las capas lo heredan: `geom_smooth()` ajusta una recta por especie.
 :::
 
-## Solución
 
-::: {.solution exercise="ex_4_4"}
-```r
-ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE)
-
-ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +
-  geom_point() +
-  geom_smooth(method = "lm", se = FALSE)
-```
-
-Con todos juntos, la recta **baja**: parece que los picos más largos son menos profundos. Dentro de cada especie, la recta **sube**. La relación global se invierte porque las especies difieren en ambas medidas (es un ejemplo de la paradoja de Simpson). Moraleja: mirar los grupos puede cambiar la conclusión.
-:::
-
-::: {.sol-pendiente}
-La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
-:::
 
 :::
 

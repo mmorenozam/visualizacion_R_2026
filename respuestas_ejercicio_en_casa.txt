@@ -106,3 +106,83 @@ Hembras y machos: Adelie 3368.84 y 4043.49 g; Chinstrap 3527.21 y 3938.97 g; Gen
 ::: {.sol-pendiente}
 La solución se publicará después de la sesión ({{< var fecha-m1 >}}). Mientras tanto, usa la pestaña **Pista**.
 :::
+
+
+MODULO 2
+
+PREGUNTA 4.1
+
+## Solución
+
+::: {.solution exercise="ex_4_1"}
+```r
+pinguinos |>
+  filter(island %in% c("Biscoe", "Dream"), !is.na(sex)) |>
+  nrow()
+```
+
+Son 286 pingüinos.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+PREGUNTA 4.2
+
+## Solución
+
+::: {.solution exercise="ex_4_2"}
+```r
+pinguinos |>
+  filter(!is.na(sex)) |>
+  group_by(species, sex) |>
+  summarise(n = n(), pico_medio = mean(bill_length_mm), .groups = "drop")
+```
+
+Hembras y machos: Adelie 37.26 y 40.39 mm; Chinstrap 46.57 y 51.09 mm; Gentoo 45.56 y 49.47 mm. La mayor diferencia es en **Chinstrap**, unos 4.5 mm.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+PREGUNTA 4.3
+
+## Solución
+
+::: {.solution exercise="ex_4_3"}
+```r
+pinguinos |>
+  count(species, island) |>
+  pivot_wider(names_from = island, values_from = n, values_fill = 0)
+```
+
+Una fila por especie y una columna por isla: Adelie 44, 56 y 52; Chinstrap 0, 68 y 0; Gentoo 124, 0 y 0. Para leer, la tabla ancha es más cómoda; para graficar, la larga.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+PREGUNTA 4.4
+
+## Solución
+
+::: {.solution exercise="ex_4_4"}
+```r
+ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)
+
+ggplot(pinguinos, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE)
+```
+
+Con todos juntos, la recta **baja**: parece que los picos más largos son menos profundos. Dentro de cada especie, la recta **sube**. La relación global se invierte porque las especies difieren en ambas medidas (es un ejemplo de la paradoja de Simpson). Moraleja: mirar los grupos puede cambiar la conclusión.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m2 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::

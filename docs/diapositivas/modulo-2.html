@@ -223,6 +223,7 @@
 <li>Cambiar formatos con <code>{tidyr}</code></li>
 <li>Operaciones con tablas en <code>{dplyr}</code></li>
 <li>Introducción a <code>{ggplot2}</code>: función de inicio, geometrías, estéticas y capas</li>
+<li>Mejorar un gráfico: escalas, paletas de color, facetas, etiquetas y estilos</li>
 </ol>
 </section>
 <section id="los-datos-de-hoy" class="slide level2 smaller">
@@ -785,6 +786,288 @@
 </div>
 </div></div>
 <p><code>{ggplot2}</code> avisa cuando descarta filas con <code>NA</code>; aquí, las dos sin masa.</p>
+</section></section>
+<section>
+<section id="mejorar-un-gráfico-paso-a-paso" class="title-slide slide level1 center">
+<h1>Mejorar un gráfico paso a paso</h1>
+
+</section>
+<section id="escalas" class="slide level2 smaller">
+<h2>Escalas</h2>
+<p>Las funciones <code>scale_*()</code> controlan los ejes: aquí, dónde van las marcas de cada eje.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28" data-code-line-numbers="6-7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb28-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb28-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb28-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb28-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb28-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb28-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-22-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="paletas-de-color" class="slide level2 smaller">
+<h2>Paletas de color</h2>
+<ul>
+<li class="fragment"><p>Una de las razones por las cuales <code>{ggplot2}</code> es tan popular es lo sencillo que resulta usar distintas paletas de color.</p></li>
+<li class="fragment"><p>Como punto de partida, usaremos las paletas de <code>{viridis}</code>, que ya vienen incluidas en <code>{ggplot2}</code>: <code>scale_color_viridis_d()</code> para variables discretas y <code>scale_color_viridis_c()</code> para continuas.</p></li>
+<li class="fragment"><p><code>{viridis}</code> ofrece 8 paletas basadas en secuencias de azul y amarillo que evitan en la medida de lo posible el color rojo. Algunas revistas científicas las recomiendan por ser amigables con personas daltónicas.</p></li>
+</ul>
+</section>
+<section id="paletas-de-color-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Paletas de color</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29" data-code-line-numbers="8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb29-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb29-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb29-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb29-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb29-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb29-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb29-8"><a></a>  <span class="fu">scale_color_viridis_d</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-24-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="facetas" class="slide level2 smaller">
+<h2>Facetas</h2>
+<ul>
+<li class="fragment"><p>Para generar gráficos de facetas (también conocidos como paneles), <code>{ggplot2}</code> cuenta con dos funciones:</p></li>
+<li class="fragment"><p><code>facet_wrap()</code>: produce una figura de paneles en 2-D definida por una sola variable.</p></li>
+<li class="fragment"><p><code>facet_grid()</code>: produce una figura de paneles en 2-D definida por variables que forman filas y columnas.</p></li>
+</ul>
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/position-facets.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</section>
+<section id="facetas-con-facet_wrap" class="slide level2 smaller">
+<h2>Facetas con <code>facet_wrap()</code></h2>
+<p><code>facet_wrap()</code> con una variable</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30" data-code-line-numbers="9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb30-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb30-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb30-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb30-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb30-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb30-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb30-8"><a></a>  <span class="fu">scale_color_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb30-9"><a></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> island)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-26-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="facetas-con-facet_wrap-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Facetas con <code>facet_wrap()</code></h2>
+<p><code>facet_wrap()</code> con dos variables</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31" data-code-line-numbers="9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb31-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb31-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb31-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb31-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb31-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb31-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb31-8"><a></a>  <span class="fu">scale_color_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb31-9"><a></a>  <span class="fu">facet_wrap</span>(species <span class="sc">~</span> island)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-28-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="facetas-con-facet_grid" class="slide level2 smaller">
+<h2>Facetas con <code>facet_grid()</code></h2>
+<p>Con <code>facet_grid()</code>, la variable de la izquierda de <code>~</code> va en las filas y la de la derecha, en las columnas: los paneles quedan alineados y no se repiten los títulos.</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32" data-code-line-numbers="9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb32-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb32-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb32-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb32-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb32-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb32-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb32-8"><a></a>  <span class="fu">scale_color_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb32-9"><a></a>  <span class="fu">facet_grid</span>(species <span class="sc">~</span> island)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-30-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="etiquetas" class="slide level2 smaller">
+<h2>Etiquetas</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33" data-code-line-numbers="10-15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb33-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb33-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb33-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb33-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb33-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb33-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb33-8"><a></a>  <span class="fu">scale_color_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb33-9"><a></a>  <span class="fu">facet_grid</span>(species <span class="sc">~</span> island) <span class="sc">+</span></span>
+<span id="cb33-10"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Largo de pico vs. profundidad de pico"</span>,</span>
+<span id="cb33-11"><a></a>       <span class="at">subtitle =</span> <span class="st">"Pingüinos de Palmer"</span>,</span>
+<span id="cb33-12"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb33-13"><a></a>       <span class="at">x =</span> <span class="st">"Largo del pico (mm)"</span>,</span>
+<span id="cb33-14"><a></a>       <span class="at">y =</span> <span class="st">"Profundidad del pico (mm)"</span>,</span>
+<span id="cb33-15"><a></a>       <span class="at">color =</span> <span class="st">"Especie"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-32-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="estilos" class="slide level2 smaller">
+<h2>Estilos</h2>
+<ul>
+<li><code>{ggplot2}</code> nos ofrece <a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" target="_blank">10 estilos</a> predeterminados para la presentación de nuestras figuras.</li>
+</ul>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb34" data-code-line-numbers="16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb34-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb34-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb34-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb34-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb34-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb34-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb34-8"><a></a>  <span class="fu">scale_color_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb34-9"><a></a>  <span class="fu">facet_grid</span>(species <span class="sc">~</span> island) <span class="sc">+</span></span>
+<span id="cb34-10"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Largo de pico vs. profundidad de pico"</span>,</span>
+<span id="cb34-11"><a></a>       <span class="at">subtitle =</span> <span class="st">"Pingüinos de Palmer"</span>,</span>
+<span id="cb34-12"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb34-13"><a></a>       <span class="at">x =</span> <span class="st">"Largo del pico (mm)"</span>,</span>
+<span id="cb34-14"><a></a>       <span class="at">y =</span> <span class="st">"Profundidad del pico (mm)"</span>,</span>
+<span id="cb34-15"><a></a>       <span class="at">color =</span> <span class="st">"Especie"</span>) <span class="sc">+</span></span>
+<span id="cb34-16"><a></a>  <span class="fu">theme_bw</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-34-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="gráficos-como-objetos" class="slide level2 smaller">
+<h2>Gráficos como objetos</h2>
+<ul>
+<li class="fragment"><p>A diferencia de los gráficos base de R, con <code>{ggplot2}</code> tenemos varias ventajas:</p>
+<ul>
+<li class="fragment"><p>Añadir geometrías o estéticas sobre una figura sin necesidad de volver a ejecutar todo nuestro código.</p></li>
+<li class="fragment"><p>Organizar gráficos en disposiciones más complejas con la ayuda de <code>{patchwork}</code>, como veremos en el <a href="modulo-3.html">Módulo 3</a>.</p></li>
+<li class="fragment"><p>Guardar nuestros gráficos como objetos de R, sujetos a cambios posteriores.</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="gráficos-como-objetos-1" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Gráficos como objetos</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35" data-code-line-numbers="1|18-19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>fig1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb35-2"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm,</span>
+<span id="cb35-3"><a></a>           <span class="at">y =</span> bill_depth_mm,</span>
+<span id="cb35-4"><a></a>           <span class="at">color =</span> species)) <span class="sc">+</span></span>
+<span id="cb35-5"><a></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb35-6"><a></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">60</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb35-7"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">24</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb35-8"><a></a>  <span class="fu">scale_color_viridis_d</span>() <span class="sc">+</span></span>
+<span id="cb35-9"><a></a>  <span class="fu">facet_grid</span>(species <span class="sc">~</span> island) <span class="sc">+</span></span>
+<span id="cb35-10"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Largo de pico vs. profundidad de pico"</span>,</span>
+<span id="cb35-11"><a></a>       <span class="at">subtitle =</span> <span class="st">"Pingüinos de Palmer"</span>,</span>
+<span id="cb35-12"><a></a>       <span class="at">caption =</span> <span class="st">"Gráfica propia"</span>,</span>
+<span id="cb35-13"><a></a>       <span class="at">x =</span> <span class="st">"Largo del pico (mm)"</span>,</span>
+<span id="cb35-14"><a></a>       <span class="at">y =</span> <span class="st">"Profundidad del pico (mm)"</span>,</span>
+<span id="cb35-15"><a></a>       <span class="at">color =</span> <span class="st">"Especie"</span>) <span class="sc">+</span></span>
+<span id="cb35-16"><a></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb35-17"><a></a></span>
+<span id="cb35-18"><a></a>fig2 <span class="ot">&lt;-</span> fig1 <span class="sc">+</span> <span class="fu">theme_classic</span>()</span>
+<span id="cb35-19"><a></a>fig2</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="modulo-2_files/figure-revealjs/unnamed-chunk-36-1.png" width="960"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
 </section>
 <section id="section-2" class="slide level2">
 <h2></h2>
