@@ -293,6 +293,17 @@ ggplot(airquality, # Tabla de datos: airquality (R base)
   geom_density()
 ```
 
+## Densidad kernel e histograma juntos
+
+```{r}
+#| output-location: column-fragment
+#| code-line-numbers: "2-4"
+ggplot(pinguinos, aes(x = body_mass_g)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 color = 1, fill = "white") +
+  geom_density()
+```
+
 # Gráficos bivariados categórico vs. categórico
 
 ## Gráfico de barras apiladas

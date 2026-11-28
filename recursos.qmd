@@ -60,3 +60,5 @@ tinytex::install_tinytex()
 - [Módulo 1 (14.11.2026)](https://1drv.ms/v/c/93e2169fba83ef57/IQCJpmmbrM7NTJLjd-Epma2jAZZ-I_vvd6gnmiA3lNdg5Yw?e=TFnd8J){target="_blank"}
 
 - [Módulo 2 (21.11.2026)](https://1drv.ms/v/c/93e2169fba83ef57/IQBNt4y_KDwYSrSFx6tb41zdAenscZIfQvXmxP9IK59nyvY?e=Ntfwta){target="_blank"}
+
+- [Módulo 3 (28.11.2026)](https://1drv.ms/v/c/93e2169fba83ef57/IQBqVauiPSIrSqvZfYnbSASbAXxPaGWp0rS8XY7DOLZJ3tc?e=7L9Zgi){target="_blank"}

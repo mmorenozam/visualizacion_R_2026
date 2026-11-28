@@ -1131,7 +1131,7 @@
     "href": "recursos.html#clases-grabadas",
     "title": "Recursos",
     "section": "Clases grabadas",
-    "text": "Clases grabadas\n\nMódulo 1 (14.11.2026)\nMódulo 2 (21.11.2026)"
+    "text": "Clases grabadas\n\nMódulo 1 (14.11.2026)\nMódulo 2 (21.11.2026)\nMódulo 3 (28.11.2026)"
   },
   {
     "objectID": "diapositivas/modulo-1.html#section",
@@ -1566,6 +1566,13 @@
     "title": "Visualización de datos en R",
     "section": "Gráfico de densidad kernel",
     "text": "Gráfico de densidad kernel\n\n\nggplot(airquality, # Tabla de datos: airquality (R base)\n       aes(x = Temp)) +\n  geom_density()"
+  },
+  {
+    "objectID": "diapositivas/modulo-3.html#densidad-kernel-e-histograma-juntos",
+    "href": "diapositivas/modulo-3.html#densidad-kernel-e-histograma-juntos",
+    "title": "Visualización de datos en R",
+    "section": "Densidad kernel e histograma juntos",
+    "text": "Densidad kernel e histograma juntos\n\n\nggplot(pinguinos, aes(x = body_mass_g)) +\n  geom_histogram(aes(y = after_stat(density)),\n                 color = 1, fill = \"white\") +\n  geom_density()"
   },
   {
     "objectID": "diapositivas/modulo-3.html#gráfico-de-barras-apiladas",
