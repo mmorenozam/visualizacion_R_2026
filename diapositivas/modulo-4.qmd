@@ -52,10 +52,28 @@ Mauricio Moreno, PhD
 
 1.  ¿Qué es Quarto?
 2.  Preparar el ambiente de trabajo
-3.  Estructura básica de un documento
-4.  Figuras y tablas
-5.  Generar reportes en html, Word y PDF
-6.  Cierre del curso, examen y certificado
+3.  Estructura de un documento: YAML, Markdown y ecuaciones
+4.  Fragmentos de código y sus opciones
+5.  Figuras, tablas y referencias cruzadas
+6.  Reportes en html, Word, PDF y presentaciones
+7.  Cierre del curso, examen y certificado
+
+## Los datos de hoy {.smaller}
+
+Los ejemplos de hoy usan la tabla `pinguinos`, como en los módulos anteriores.
+
+```{r}
+#| code-fold: true
+library(tidyverse)
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex)) %>%
+  mutate(species = factor(species), sex = factor(sex), island = factor(island))
+pinguinos
+```
+
+::: callout-tip
+Hoy el protagonista no es un gráfico nuevo, sino **dónde** ponemos los gráficos y tablas que ya sabemos hacer: un reporte que se actualiza solo.
+:::
 
 # ¿Qué es Quarto?
 
@@ -69,44 +87,149 @@ Mauricio Moreno, PhD
 -   Estas diapositivas y la página del curso están hechas con Quarto.
 :::
 
+## ¿Qué es Quarto? {.smaller}
+
+::: columns
+::: {.column width="65%"}
+::: incremental
+-   Un sistema de publicación científica, gratuito y de código abierto, construido sobre [Pandoc](https://pandoc.org/){target="_blank"}.
+-   Funciona con R, Python, Julia y Observable.
+-   Produce páginas web (html), Word, PDF, presentaciones, PowerPoint, sitios web y libros.
+-   Su nombre viene del **cuarto** (*quarto*), el formato de libro que se obtiene doblando dos veces una hoja impresa: 8 páginas por hoja. Se cree que el primer libro europeo impreso fue un cuarto, el [Sibyllenbuch](https://en.wikipedia.org/wiki/Sibyllenbuch_fragment){target="_blank"}, atribuido a Gutenberg (1452-1453).
+:::
+:::
+
+::: {.column width="35%"}
+![Un cuarto: fragmento de *Hamlet*, impreso en vida de Shakespeare](images/quarto.jpg){fig-align="center" width="70%"}
+:::
+:::
+
+## De R Markdown a Quarto {.smaller}
+
+::: incremental
+-   Antes, los reportes en R se hacían con `{rmarkdown}`. Funcionaba bien, pero:
+    -   era solo para R;
+    -   necesitaba un paquete distinto para cada cosa: `{blogdown}` para sitios web, `{bookdown}` para libros, `{xaringan}` para presentaciones;
+    -   instalar extensiones era complicado.
+-   En 2022, Posit (la empresa de RStudio) lanzó Quarto como la siguiente generación de R Markdown:
+    -   un solo sistema para documentos, presentaciones, sitios web y libros;
+    -   varios lenguajes;
+    -   extensiones fáciles de instalar (por ejemplo, el puntero láser y el temporizador de estas diapositivas).
+-   Si tienes archivos `.Rmd`, casi todos se renderizan en Quarto sin cambios.
+:::
+
+## ¿Qué es $\LaTeX$? {.smaller}
+
+::: columns
+::: {.column width="60%"}
+::: incremental
+-   $\TeX$ es un sistema para componer textos con fórmulas, creado por el matemático [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth){target="_blank"} en 1978.
+-   En 1984, [Leslie Lamport](https://en.wikipedia.org/wiki/Leslie_Lamport){target="_blank"} creó $\LaTeX$, que lo hace más fácil de usar.
+-   Es el estándar en matemáticas, física, estadística e ingenierías.
+-   Las ecuaciones de Quarto se escriben con la sintaxis de $\LaTeX$, en cualquier formato.
+-   Para generar **PDF**, Quarto necesita una instalación de $\LaTeX$.
+:::
+:::
+
+::: {.column width="40%"}
+![](images/equation.png){fig-align="center"}
+:::
+:::
+
 # Preparar el ambiente
 
 ## Instalación {.smaller}
 
 ::: incremental
--   Quarto viene incluido en las versiones recientes de RStudio. Comprueba con **File → New File → Quarto Document...**
--   Para documentos en **PDF** hace falta LaTeX. La forma más sencilla es TinyTeX:
+-   Quarto viene incluido en las versiones recientes de RStudio. Comprueba con **File → New File → Quarto Document...** (si no aparece, descarga el instalador de [quarto.org](https://quarto.org/docs/download/){target="_blank"}).
+-   Desde R, Quarto usa los paquetes `{knitr}` y `{rmarkdown}`: `install.packages(c("knitr", "rmarkdown"))`.
+-   Para **PDF** hace falta $\LaTeX$. Quarto recomienda **TinyTeX**, que se instala desde la pestaña **Terminal** de RStudio (no desde la consola de R):
 :::
 
 . . .
 
-```{r}
-#| eval: false
-install.packages("tinytex")
-tinytex::install_tinytex()
+::: columns
+::: {.column width="50%"}
+```bash
+quarto install tinytex
 ```
+
+::: callout-tip
+Desde la consola de R también se puede: `install.packages("tinytex")` y luego `tinytex::install_tinytex()`.
+:::
+:::
+
+::: {.column width="50%"}
+![](images/tiny_2.png){fig-align="center"}
+:::
+:::
 
 ## Un proyecto de Quarto {.smaller}
 
 ::: columns
 ::: {.column width="40%"}
-![](images/paso_4.png){fig-align="center"}
+![](images/paso_1.png){fig-align="center"}
 :::
 
 ::: {.column width="60%"}
 1.  *File* → *New Project...*
 2.  *New Directory* → *Quarto Project*
-3.  Elegimos el nombre y la ubicación de la carpeta → *Create Project*.
 :::
 :::
 
 ## Un proyecto de Quarto {visibility="uncounted" .smaller}
 
-RStudio crea un documento de ejemplo. Presiona **Render**:
+::: columns
+::: {.column width="40%"}
+![](images/paso_3.png){fig-align="center"}
+:::
+
+::: {.column width="60%"}
+1.  *File* → *New Project...*
+2.  *New Directory* → *Quarto Project*
+3.  Elegimos el nombre de la carpeta y dónde guardarla, y dejamos lo demás como está → *Create Project*.
+:::
+:::
+
+## Un proyecto de Quarto {visibility="uncounted" .smaller}
+
+RStudio crea la carpeta del proyecto con un documento de ejemplo (`.qmd`) ya abierto:
+
+![](images/paso_5.png){fig-align="center"}
+
+## ¿Todo funciona? {.smaller}
+
+::: incremental
+-   Presiona **Render** (o `Ctrl + Shift + K`).
+-   Quarto ejecuta el código y abre el resultado en el visor de RStudio o en tu navegador.
+-   Por defecto, el resultado es un **html**, en la misma carpeta que el `.qmd`.
+:::
+
+. . .
 
 ![](images/paso_6.png){fig-align="center"}
 
-# Estructura básica
+## Organizar el proyecto {.smaller}
+
+Una estructura sencilla, como la del curso:
+
+```
+mi_reporte/
+├── mi_reporte.Rproj
+├── reporte.qmd
+├── datos/
+│   └── pinguinos.csv
+├── images/
+│   └── foto.png
+└── resultados/
+```
+
+::: incremental
+-   Las rutas se escriben **relativas a la carpeta del proyecto**: `"datos/pinguinos.csv"`, nunca `"C:/Users/..."`.
+-   Así el proyecto funciona en cualquier computadora: lo comprimes, lo envías, y quien lo recibe solo presiona **Render**.
+:::
+
+# Estructura de un documento
 
 ## Las tres partes de un documento {.smaller}
 
@@ -131,6 +254,36 @@ pinguinos <- read_csv("datos/pinguinos.csv")
 2.  **Texto** en Markdown.
 3.  **Fragmentos de código** (*chunks*), entre ```` ``` ````.
 
+## El encabezado YAML {.smaller}
+
+````markdown
+---
+title: "Pingüinos del archipiélago Palmer"
+subtitle: "Reporte del Módulo 4"
+author: "Tu nombre"
+date: today
+lang: es
+format: html
+---
+````
+
+::: incremental
+-   Cada línea es `opción: valor`.
+-   **La sangría importa**: las opciones de un formato van dos espacios hacia adentro, debajo del formato.
+-   `date: today` pone la fecha del día en que se renderiza.
+-   `lang: es` traduce al español las palabras automáticas: "Figura", "Tabla", "Tabla de contenidos".
+:::
+
+## Editor visual y código fuente {.smaller}
+
+::: incremental
+-   En la esquina superior izquierda del documento, RStudio ofrece dos modos: **Source** y **Visual**.
+-   **Visual** se parece a Word: negritas, listas, tablas e imágenes con botones, y vemos el formato mientras escribimos.
+-   **Source** muestra el texto tal como está guardado, con sus símbolos de Markdown.
+-   Los dos editan el **mismo archivo**: podemos cambiar de modo cuando queramos.
+-   Para empezar, el editor visual es más cómodo; con el tiempo, el código fuente es más rápido.
+:::
+
 ## Markdown en un minuto {.smaller}
 
 | Escribes | Obtienes |
@@ -144,25 +297,187 @@ pinguinos <- read_csv("datos/pinguinos.csv")
 
 . . .
 
-Y código en línea: `` `r knitr::inline_expr("nrow(pinguinos)")` `` escribe el número de filas dentro del texto, y se actualiza solo.
+::: callout-important
+Deja una **línea en blanco** antes y después de títulos, listas y fragmentos de código. Es el error de Markdown más común.
+:::
+
+## Un poco más de Markdown {.smaller}
+
+::: columns
+::: {.column width="55%"}
+````markdown
+1.  Importar los datos
+2.  Graficar
+3.  Reportar
+
+> Citas o texto destacado.
+
+Una nota al pie.[^1]
+
+[^1]: El texto de la nota.
+
+![Pingüino Gentoo](images/gentoo.jpg){width=40%}
+````
+:::
+
+::: {.column width="45%"}
+::: incremental
+-   Listas numeradas con `1.`, `2.`...
+-   Citas con `>`.
+-   Notas al pie con `[^1]`.
+-   Imágenes con `![texto](ruta)`: igual que un enlace, con `!` delante.
+:::
+:::
+:::
+
+## Ecuaciones {.smaller}
+
+::: columns
+::: {.column width="50%"}
+En línea, entre `$`:
+
+```markdown
+La media es $\bar{x} = 4207$ g.
+```
+
+En su propia línea, entre `$$`:
+
+```markdown
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+```
+:::
+
+::: {.column .fragment width="50%"}
+La media es $\bar{x} = 4207$ g.
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+
+$$
+s = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n - 1}}
+$$
+:::
+:::
+
+. . .
+
+::: callout-tip
+El editor visual tiene **Insert → LaTeX Math** y muestra la ecuación mientras la escribes.
+:::
+
+## Recuadros destacados {.smaller}
+
+::: columns
+::: {.column width="50%"}
+````markdown
+::: {.callout-note}
+## Sobre los datos
+Datos del programa de investigación
+ecológica de largo plazo de
+la estación Palmer (Antártida).
+:::
+````
+
+Hay cinco tipos: `note`, `tip`, `important`, `warning` y `caution`.
+:::
+
+::: {.column .fragment width="50%"}
+::: {.callout-note appearance="default"}
+## Sobre los datos
+Datos del programa de investigación ecológica de largo plazo de la estación Palmer (Antártida).
+:::
+
+::: {.callout-warning appearance="default"}
+## Cuidado
+Quitamos 11 pingüinos sin dato de sexo.
+:::
+:::
+:::
+
+## Código en línea {.smaller}
+
+Los números del texto también pueden salir del código:
+
+```markdown
+Analizamos `r knitr::inline_expr("nrow(pinguinos)")` pingüinos, con una masa media de
+`r knitr::inline_expr("round(mean(pinguinos$body_mass_g))")` g.
+```
+
+. . .
+
+Se ve así:
+
+> Analizamos `r nrow(pinguinos)` pingüinos, con una masa media de `r round(mean(pinguinos$body_mass_g))` g.
+
+. . .
+
+::: callout-tip
+Si cambian los datos, los números del texto se actualizan solos al renderizar. Se acabó copiar y pegar.
+:::
+
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+
+::: {.column width="60%"}
+::: {.title data-id="title"}
+[Encuesta](https://forms.cloud.microsoft/r/7mqFeg3tpE?origin=QRCode){target="_blank"}
+:::
+
+::: {.timer #Timer0 seconds=300 starton=interaction}
+:::
+:::
+:::
+
+![](images/encuesta.png){.image-left}
+
+
+
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+
+::: {.column width="60%"}
+::: {.title data-id="title"}
+[Ejercicios, Parte 1](../ejercicios-4.html#parte-1){target="_blank"}
+:::
+
+::: {.timer #Timer1 seconds=900 starton=interaction}
+:::
+:::
+:::
+
+![](images/snop.png){.image-left}
+
+# Fragmentos de código
 
 ## Opciones de los fragmentos {.smaller}
 
-````markdown
-```{{r}}
-#| label: importar
-#| echo: false
-#| message: false
-library(tidyverse)
-```
-````
+Se escriben al inicio del fragmento, con `#|`:
+
+| Opción | ¿Corre el código? | ¿Muestra el código? | ¿Muestra resultados? |
+|:--|:--:|:--:|:--:|
+| (por defecto) | sí | sí | sí |
+| `echo: false` | sí | no | sí |
+| `eval: false` | no | sí | no |
+| `include: false` | sí | no | no |
+
+. . .
 
 | Opción | Qué hace |
 |:--|:--|
-| `echo: false` | muestra el resultado pero no el código |
-| `eval: false` | muestra el código pero no lo ejecuta |
-| `include: false` | ejecuta, pero no muestra nada |
-| `warning: false`, `message: false` | oculta advertencias y mensajes |
+| `warning: false`, `message: false` | oculta advertencias y mensajes (por ejemplo, al cargar paquetes) |
+| `error: true` | si hay un error, lo muestra y sigue renderizando |
+| `code-fold: true` | en html, esconde el código detrás de un botón |
+| `label: grafico-masa` | le da un nombre al fragmento: lo encuentras en el menú de navegación de RStudio y sabes **dónde** falló el render |
 
 ## Opciones globales {.smaller}
 
@@ -175,61 +490,222 @@ format: html
 execute:
   echo: false
   warning: false
+  message: false
 ---
 ````
 
 . . .
 
-::: callout-tip
-En un reporte para otras personas, lo habitual es `echo: false`: se ven los resultados, no el código.
+::: incremental
+-   Las opciones de un fragmento mandan sobre las globales: con `echo: false` global, un fragmento con `#| echo: true` sí muestra su código.
+-   En un reporte para otras personas, lo habitual es `echo: false`: se ven los resultados, no el código.
 :::
 
-# Figuras y tablas
+## El render empieza de cero {.smaller}
 
-## Figuras {.smaller}
+::: incremental
+-   Al renderizar, Quarto abre una **sesión nueva de R**: no ve lo que tienes en tu entorno (*Environment*).
+-   Por eso, todo lo que el documento necesita tiene que estar **dentro** del documento: `library()`, la lectura de los datos y cada paso de limpieza.
+-   Los errores más comunes al renderizar:
+    -   `could not find function "ggplot"`: falta `library(tidyverse)` en el documento.
+    -   `object 'pinguinos' not found`: el objeto se creó en la consola, no en el documento.
+    -   `'datos/pinguinos.csv' does not exist`: la ruta no es relativa al proyecto, o el archivo no está ahí.
+-   Truco: antes de renderizar, **Session → Restart R** y corre todos los fragmentos en orden (**Run All**). Si funciona así, funcionará al renderizar.
+:::
 
+## {}
+
+::: columns
+::: {.column width="37.5%"}
+:::
+
+::: {.column width="60%"}
+::: {.title data-id="title"}
+[Ejercicios, Parte 2](../ejercicios-4.html#parte-2){target="_blank"}
+:::
+
+::: {.timer #Timer2 seconds=900 starton=interaction}
+:::
+:::
+:::
+
+![](images/marcha.png){.image-left}
+
+# Figuras
+
+## Imágenes guardadas {.smaller}
+
+Para una foto, un logo o un diagrama que ya tienes como archivo:
+
+```markdown
+![Logo del curso](images/icon1_nb.png){fig-align="center" width=15%}
+```
+
+. . .
+
+![Logo del curso](images/icon1_nb.png){fig-align="center" width="15%"}
+
+::: incremental
+-   Guarda las imágenes en una carpeta del proyecto, por ejemplo `images/`, y escribe la ruta desde ahí.
+-   `width` en porcentaje del ancho de la página; `fig-align` para centrar.
+:::
+
+## Figuras desde el código {.smaller}
+
+::: columns
+::: {.column width="50%"}
+````markdown
+```{{r}}
+#| fig-cap: "Masa corporal por especie."
+ggplot(pinguinos,
+       aes(x = species, y = body_mass_g,
+           fill = species)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Masa corporal (g)") +
+  theme(legend.position = "none")
+```
+````
+:::
+
+::: {.column .fragment width="50%"}
+```{r}
+#| echo: false
+#| fig-cap: "Masa corporal por especie."
+ggplot(pinguinos,
+       aes(x = species, y = body_mass_g,
+           fill = species)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Masa corporal (g)") +
+  theme(legend.position = "none")
+```
+:::
+:::
+
+-   Un fragmento que produce un gráfico lo pone en el documento. `fig-cap` le agrega un título debajo.
+
+## El tamaño de las figuras {.smaller}
+
+| Opción | Qué controla |
+|:--|:--|
+| `fig-width`, `fig-height` | el tamaño con el que R **dibuja** la figura, en pulgadas |
+| `fig-asp` | la proporción alto/ancho (0.618 es la proporción áurea) |
+| `out-width` | el tamaño con el que se **muestra**, en % del ancho de la página |
+| `fig-align` | `left`, `center` o `right` |
+| `fig-dpi` | la resolución, para png |
+
+. . .
+
+::: columns
+::: {.column width="50%"}
+Para todo el documento, en el encabezado:
+
+``` yaml
+format:
+  html:
+    fig-width: 6
+    fig-asp: 0.618
+```
+:::
+
+::: {.column width="50%"}
+Para una figura, en su fragmento:
+
+``` yaml
+#| fig-asp: 0.4
+#| out-width: "70%"
+#| fig-align: center
+```
+:::
+:::
+
+## Varias figuras juntas {.smaller}
+
+```{r}
+#| echo: fenced
+#| layout-ncol: 2
+#| fig-height: 4
+ggplot(pinguinos, aes(x = body_mass_g)) + geom_histogram(bins = 20)
+ggplot(pinguinos, aes(x = species, y = body_mass_g)) + geom_boxplot()
+```
+
+-   `layout-ncol: 2` pone las figuras de un fragmento en dos columnas. También existe `layout-nrow`.
+
+# Tablas
+
+## Tablas desde el código {.smaller}
+
+::: columns
+::: {.column width="50%"}
+Por defecto, una tabla se imprime como en la consola:
+
+```{r}
+#| echo: fenced
+resumen <- pinguinos %>%
+  group_by(species) %>%
+  summarise(n = n(),
+            masa = mean(body_mass_g))
+resumen
+```
+:::
+
+::: {.column .fragment width="50%"}
+Con `knitr::kable()` se convierte en una tabla de verdad:
+
+```{r}
+#| echo: fenced
+knitr::kable(resumen, digits = 0,
+  col.names = c("Especie", "n",
+                "Masa media (g)"))
+```
+:::
+:::
+
+## Tablas con `{flextable}` {.smaller}
+
+`{flextable}` da más control sobre el formato, y la misma tabla funciona en html, Word y PDF:
+
+```{r}
+#| echo: fenced
+library(flextable)
+resumen %>%
+  flextable() %>%
+  set_header_labels(species = "Especie", masa = "Masa media (g)") %>%
+  colformat_double(digits = 0) %>%
+  autofit()
+```
+
+## Referencias cruzadas {.smaller}
+
+::: columns
+::: {.column width="55%"}
 ````markdown
 ```{{r}}
 #| label: fig-masa
 #| fig-cap: "Masa corporal por especie."
-#| fig-width: 6
-#| fig-height: 4
-ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
+ggplot(pinguinos, aes(species, body_mass_g)) +
   geom_boxplot()
 ```
 
-Como se ve en la @fig-masa, los Gentoo son los más pesados.
-````
-
-::: incremental
--   Una etiqueta que empieza con `fig-` numera la figura y permite citarla con `@fig-masa`.
--   `fig-width` y `fig-height`, en pulgadas.
--   Para una imagen guardada: `![Título](images/foto.png){width=50%}`.
-:::
-
-## Tablas {.smaller}
-
-````markdown
 ```{{r}}
 #| label: tbl-masa
-#| tbl-cap: "Masa corporal media por especie (g)."
-pinguinos |>
-  group_by(species) |>
-  summarise(n = n(), masa_media = mean(body_mass_g, na.rm = TRUE)) |>
-  knitr::kable(digits = 0)
+#| tbl-cap: "Masa corporal media por especie."
+knitr::kable(resumen, digits = 0)
 ```
+
+Como se ve en la @fig-masa y en la @tbl-masa,
+los Gentoo son los más pesados.
 ````
+:::
 
-. . .
-
-```{r}
-#| echo: false
-library(tidyverse)
-read_csv("datos/pinguinos.csv") |>
-  group_by(species) |>
-  summarise(n = n(), masa_media = mean(body_mass_g, na.rm = TRUE)) |>
-  knitr::kable(digits = 0)
-```
+::: {.column width="45%"}
+::: incremental
+-   Una etiqueta que empieza con `fig-` numera la figura; con `tbl-`, la tabla.
+-   `@fig-masa` escribe "Figura 1" con un enlace, y se renumera solo si agregas o mueves figuras.
+-   También para secciones: `## Resultados {#sec-resultados}` y luego `@sec-resultados`.
+-   Con `lang: es`, el documento dice "Figura" y "Tabla".
+:::
+:::
+:::
 
 # Generar reportes
 
@@ -252,6 +728,114 @@ format:
 -   **pdf:** necesita TinyTeX.
 :::
 
+. . .
+
+![](images/pdf_quarto.png){fig-align="center" width="45%"}
+
+## Opciones del formato html {.smaller}
+
+````markdown
+---
+title: "Pingüinos del archipiélago Palmer"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+    code-fold: true
+    embed-resources: true
+---
+````
+
+::: incremental
+-   `theme`: el estilo visual (`cosmo`, `flatly`, `journal`... hay más de 20 en [quarto.org](https://quarto.org/docs/output-formats/html-themes.html){target="_blank"}).
+-   `toc: true`: tabla de contenidos; `number-sections: true`: secciones numeradas.
+-   `code-fold: true`: el código queda escondido detrás de un botón.
+-   `embed-resources: true`: **un solo archivo html** con las figuras adentro, listo para enviar por correo.
+:::
+
+## Opciones de Word y PDF {.smaller}
+
+::: columns
+::: {.column width="50%"}
+**Word**
+
+``` yaml
+format:
+  docx:
+    toc: true
+    reference-doc: plantilla.docx
+```
+
+-   `reference-doc` toma los estilos (letra, títulos, márgenes) de un Word que ya tengas, por ejemplo la plantilla de tu institución.
+:::
+
+::: {.column width="50%"}
+**PDF**
+
+``` yaml
+format:
+  pdf:
+    toc: true
+    number-sections: true
+    papersize: a4
+    fig-format: png
+```
+
+-   Las figuras de un PDF son vectoriales. Con miles de puntos, el archivo se vuelve pesado: `fig-format: png` lo evita.
+:::
+:::
+
+## Presentaciones {.smaller}
+
+::: columns
+::: {.column width="55%"}
+````markdown
+---
+title: "Pingüinos del archipiélago Palmer"
+format: revealjs
+---
+
+## Los datos
+
+- 333 pingüinos de tres especies
+
+## La masa
+
+```{{r}}
+ggplot(pinguinos, aes(species, body_mass_g)) +
+  geom_boxplot()
+```
+````
+:::
+
+::: {.column width="45%"}
+::: incremental
+-   Cada `##` empieza una diapositiva nueva.
+-   `format: revealjs`: una presentación web, como estas diapositivas.
+-   `format: pptx`: un PowerPoint editable.
+-   Todo lo que vimos (código, figuras, tablas, ecuaciones) funciona igual.
+:::
+:::
+:::
+
+## Un reporte reproducible {.smaller}
+
+::: incremental
+1.  Todo en un **proyecto** de RStudio, con rutas relativas.
+2.  Los **datos originales** no se tocan: la limpieza se hace con código, dentro del documento.
+3.  Al inicio, un fragmento con todos los `library()`.
+4.  Los números del texto, con **código en línea**.
+5.  Figuras y tablas con **etiqueta y título**, citadas con `@fig-` y `@tbl-`.
+6.  **Session → Restart R** y renderiza: si funciona en una sesión limpia, funcionará en otra computadora.
+:::
+
+. . .
+
+::: callout-tip
+Prueba de fuego: ¿podría un colega obtener el mismo reporte solo con tu carpeta y el botón **Render**?
+:::
+
 ## {}
 
 ::: columns
@@ -260,15 +844,15 @@ format:
 
 ::: {.column width="60%"}
 ::: {.title data-id="title"}
-[Ejercicios](../ejercicios-4.html#parte-1){target="_blank"}
+[Ejercicios, Parte 3](../ejercicios-4.html#parte-3){target="_blank"}
 :::
 
-::: {.timer #Timer1 seconds=2400 starton=interaction}
+::: {.timer #Timer3 seconds=1200 starton=interaction}
 :::
 :::
 :::
 
-![](images/marcha.png){.image-left}
+![](images/korean.png){.image-left}
 
 # Cierre del curso
 
@@ -277,9 +861,19 @@ format:
 | Módulo | Lo que ya puedes hacer con R |
 |:--|:--|
 | 1 | Trabajar en un proyecto, importar datos y calcular estadísticos básicos. |
-| 2 | Transformar y resumir tablas con `{dplyr}`, y hacer los primeros gráficos. |
-| 3 | Elegir, mejorar y exportar gráficos con `{ggplot2}`. |
-| 4 | Reunir análisis, figuras y texto en un reporte reproducible. |
+| 2 | Transformar, resumir y cambiar el formato de tablas con `{dplyr}` y `{tidyr}`, y construir y mejorar gráficos con `{ggplot2}`. |
+| 3 | Elegir el gráfico según las variables, combinarlos y exportarlos, añadir estadísticos y usar `{tidyplots}` y `{GWalkR}`. |
+| 4 | Reunir análisis, figuras y texto en un reporte reproducible con Quarto. |
+
+## Para seguir aprendiendo {.smaller}
+
+::: incremental
+-   La documentación oficial: [quarto.org](https://quarto.org/){target="_blank"}, con guías para cada formato y una galería de ejemplos.
+-   El capítulo de Quarto de [*R for Data Science*](https://r4ds.hadley.nz/quarto.html){target="_blank"} (2.ª edición, gratis en línea).
+-   Cuando algo no funciona: busca el mensaje de error, o revisa los [*issues* de Quarto en GitHub](https://github.com/quarto-dev/quarto-cli/issues){target="_blank"}.
+-   Quarto es joven y crece rápido: cada versión trae funciones nuevas. Los conceptos de hoy (YAML, Markdown, fragmentos) no cambian.
+-   Lo más útil: tomar tu próximo análisis y escribirlo directamente en un `.qmd`.
+:::
 
 ## Examen y certificado {.smaller}
 

@@ -17,6 +17,7 @@ project:
     - autoevaluacion-2.qmd
     - autoevaluacion-3.qmd
     - autoevaluacion-4.qmd
+    - examen.qmd
     - recursos.qmd
     - acerca.qmd
     - diapositivas/modulo-1.qmd
@@ -25,6 +26,9 @@ project:
     - diapositivas/modulo-4.qmd
   resources:
     - datos/
+    - examen/datos_examen.csv
+    - examen/examen_visualizacion_R.R
+    - examen/reporte_examen.qmd
 
 website:
   title: "Visualización de datos en R"
@@ -81,6 +85,8 @@ website:
             text: "Autoevaluación Módulo 3"
           - href: autoevaluacion-4.qmd
             text: "Autoevaluación Módulo 4"
+      - href: examen.qmd
+        text: Examen
     right:
       - href: recursos.qmd
         text: Recursos

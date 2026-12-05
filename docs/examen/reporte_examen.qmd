@@ -1,0 +1,102 @@
+---
+title: "____"
+author: "____"
+date: today
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: ____
+    embed-resources: ____
+execute:
+  echo: ____
+  warning: false
+---
+
+<!--
+EXAMEN FINAL, PARTE B (3 puntos)
+
+Completa cada ____ y renderiza el reporte a html. Todo lo que necesitas está en
+los ejercicios del Módulo 4. El reporte debe:
+  1. Tener título, tu nombre como autor, secciones numeradas, todo en un solo
+     archivo html (embed-resources) y ocultar el código (echo).
+  2. Mostrar un recuadro de nota (callout) sobre los datos.
+  3. Importar los datos en el fragmento "importar", sin mostrar mensajes.
+  4. Decir en el texto, con código en línea, cuántas muestras hay y el puntaje
+     medio.
+  5. Mostrar la fórmula de la media.
+  6. Incluir una figura numerada, con título, citada en el texto con @fig-...
+  7. Incluir dos gráficos lado a lado en una sola figura (layout-ncol).
+  8. Incluir una tabla numerada, con título, hecha con knitr::kable() y citada
+     en el texto con @tbl-...
+  9. Citar la sección de conclusiones con @sec-... y terminar con tus
+     conclusiones (de tres a cinco frases).
+
+No cambies los nombres de las secciones (##).
+Entrega este archivo como reporte_apellido_nombre.qmd
+-->
+
+## Introducción
+
+Este reporte analiza la calidad en taza de muestras de café de tres provincias del Ecuador. Las respuestas a nuestra pregunta están en la @sec-____.
+
+::: {.callout-____}
+## Sobre los datos
+Son 120 muestras simuladas para el examen del curso: provincia, variedad, altitud de la finca, puntaje en taza, acidez y humedad.
+:::
+
+```{r}
+#| label: importar
+#| message: ____
+library(tidyverse)
+cafe <- read_csv("datos/datos_examen.csv")
+```
+
+Analizamos `r ____(cafe)` muestras de café, con un puntaje medio en taza de `r round(mean(cafe$____), 1)` puntos.
+
+## Métodos
+
+Resumimos cada provincia con la media del puntaje en taza:
+
+$$
+\____{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+
+## Resultados
+
+```{r}
+#| label: fig-____
+#| fig-cap: "____"
+ggplot(cafe, aes(x = altitud_m, y = puntaje_taza)) +
+  geom_point() +
+  labs(x = "Altitud (m s. n. m.)", y = "Puntaje en taza")
+```
+
+Como muestra la @fig-____, ____.
+
+```{r}
+#| label: fig-distribucion
+#| fig-cap: "Distribución del puntaje en taza (izquierda) y puntaje por provincia (derecha)."
+#| layout-ncol: ____
+ggplot(cafe, aes(x = puntaje_taza)) +
+  geom_histogram(bins = 15)
+ggplot(cafe, aes(x = provincia, y = puntaje_taza)) +
+  geom_boxplot()
+```
+
+La @fig-distribucion muestra ____.
+
+```{r}
+#| label: tbl-____
+#| tbl-cap: "____"
+cafe %>%
+  group_by(provincia) %>%
+  summarise(n = n(), puntaje_medio = mean(puntaje_taza)) %>%
+  knitr::____(digits = 1)
+```
+
+La @tbl-____ resume ____.
+
+## Conclusiones {#sec-____}
+
+____

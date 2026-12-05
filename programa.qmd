@@ -82,7 +82,7 @@ La nota final se pondera sobre un máximo de **10 puntos**:
 | Resolución de ejercicios durante cada sesión | 40% |
 | Examen (disponible a partir del {{< var fecha-examen >}}) | 60% |
 
-- El **examen** tiene dos partes: un script de R para completar (manejo de datos y gráficos) y un pequeño reporte de Quarto. Lo completas en tu proyecto con los datos del examen y entregas los dos archivos.
+- El **examen** tiene dos partes: un script de R para completar (manejo de datos y gráficos) y un pequeño reporte de Quarto. Lo completas en tu proyecto con los datos del examen y envías el proyecto completo, comprimido en un zip, hasta el {{< var fecha-entrega >}}. Todos los detalles, los archivos y cómo se califica están en la página del [Examen](examen.qmd).
 - Con una nota de **7 puntos o más** obtienes el **certificado de aprobación**.
 - Si no alcanzas la nota mínima, tienes derecho a un **certificado de asistencia**.
 - Las [autoevaluaciones](autoevaluacion-1.qmd) de este sitio no cuentan para la nota: son para que compruebes por tu cuenta qué ideas necesitan un repaso.

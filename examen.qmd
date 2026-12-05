@@ -1,0 +1,132 @@
+---
+title: "Examen final"
+subtitle: "Un script de R y un reporte de Quarto"
+---
+
+::: {.callout-important appearance="simple"}
+## Fechas
+
+- **Disponible desde:** {{< var fecha-examen >}}.
+- **Entrega:** hasta el **{{< var fecha-entrega >}}**, por correo a **mmorenozambrano\@gmail.com**.
+:::
+
+El examen vale el **60%** de la nota final (los ejercicios en clase, el 40%). Tiene dos partes, que haces en tu computadora, en un proyecto de RStudio, con los datos del examen:
+
+| Parte | Archivo | Qué haces | Puntos |
+|:--|:--|:--|:--:|
+| A | `examen_visualizacion_R.R` | Completar un script de R: datos y gráficos | 7 |
+| B | `reporte_examen.qmd` | Completar un reporte de Quarto y renderizarlo a html | 3 |
+
+: {tbl-colwidths="[8,32,50,10]"}
+
+## Descarga los archivos
+
+- [`examen_visualizacion_R.R`](examen/examen_visualizacion_R.R){download="examen_visualizacion_R.R"}: el script de la Parte A.
+- [`reporte_examen.qmd`](examen/reporte_examen.qmd){download="reporte_examen.qmd"}: el reporte de la Parte B.
+- [`datos_examen.csv`](examen/datos_examen.csv){download="datos_examen.csv"}: los datos, 120 muestras de café de tres provincias del Ecuador (datos simulados para el examen).
+
+Las columnas de los datos son:
+
+| Columna | Qué contiene |
+|:--|:--|
+| `muestra` | número de la muestra |
+| `provincia` | Loja, Manabi o Pichincha |
+| `variedad` | Caturra, Sarchimor o Typica |
+| `altitud_m` | altitud de la finca (m s. n. m.) |
+| `puntaje_taza` | puntaje de calidad en taza (escala SCA, sobre 100) |
+| `acidez` | puntaje de acidez (de 1 a 10) |
+| `humedad` | humedad del grano (%); faltan algunos valores |
+
+## Qué evalúa
+
+### Parte A: el script de R (7 puntos)
+
+Son 13 preguntas que **van de más fáciles a más difíciles**, en cuatro niveles:
+
+| Nivel | Preguntas | Qué haces | Temas |
+|:--|:--:|:--|:--|
+| 1 | 1 a 4 | Reemplazar cada `____` por una palabra o un valor | importar, media, mediana y desviación estándar, `filter()`, `group_by()` y `summarise()` |
+| 2 | 5 a 9 | Completar varias partes de cada línea | `mutate()` y valores faltantes, `pivot_wider()`, barras de proporciones, dispersión con rectas de regresión y paletas, diagramas de caja con etiquetas y temas |
+| 3 | 10 y 11 | Escribir partes del código | medias con barras de error, histograma con facetas, título y tema, y `ggsave()` |
+| 4 | 12 y 13 | Escribir el código completo | combinar gráficos con `{patchwork}` y un gráfico con `{tidyplots}` |
+
+En las preguntas 8 y 9 también escribes, en una o dos frases, qué muestra el gráfico.
+
+### Parte B: el reporte de Quarto (3 puntos)
+
+Un reporte corto, con espacios fáciles de completar. Cada parte vale 0.25 puntos: que se renderice a html; el encabezado (título, autor, secciones numeradas, un solo archivo html, sin mostrar el código); un recuadro; el fragmento que importa los datos; código en línea; la ecuación de la media; una figura numerada y citada; dos gráficos lado a lado; una tabla numerada y citada; una referencia a una sección; y tus conclusiones.
+
+::: {.callout-tip}
+## Todo lo que necesitas ya lo practicaste
+Cada pregunta corresponde a algo que hicimos en clase. Antes de empezar, repasa los [ejercicios](ejercicios-1.qmd) de los cuatro módulos: el reporte de los pingüinos de los [ejercicios del Módulo 4](ejercicios-4.qmd) es un buen modelo para la Parte B.
+:::
+
+## Paso a paso
+
+1.  **Prepara el proyecto.** Crea un proyecto de RStudio para el examen (o usa el del curso). Guarda el script y el reporte en la carpeta del proyecto, y `datos_examen.csv` en la carpeta `datos/`.
+2.  **Revisa los paquetes.** Necesitas `{tidyverse}`, `{patchwork}`, `{tidyplots}` y `{knitr}` (ver [Recursos](recursos.qmd#instalacion)).
+3.  **Completa la Parte A.** Escribe tu nombre y correo al inicio del script. Reemplaza cada `____`. **No cambies los nombres** de los objetos (`p1_`, `p2_`, ..., `r8_`, `r9_`, `cafe`): la revisión busca exactamente esos nombres.
+4.  **Comprueba que el script corre completo.** *Session → Restart R* y luego el botón **Source**. Si aparece un error, el script se detiene ahí y las preguntas siguientes no se pueden revisar: corrígelo, o deja esa línea como estaba.
+5.  **Completa la Parte B** y presiona **Render**. Debe generarse `reporte_examen.html` sin errores.
+6.  **Pon tu nombre en los archivos:** `examen_apellido_nombre.R` y `reporte_apellido_nombre.qmd` (por ejemplo, `examen_perez_ana.R` y `reporte_perez_ana.qmd`).
+7.  **Comprime toda la carpeta del proyecto** en un archivo zip llamado `apellido_nombre.zip` (en Windows: clic derecho sobre la carpeta → *Enviar a* → *Carpeta comprimida*).
+8.  **Envíalo por correo** a **mmorenozambrano\@gmail.com**, con el asunto `Examen Visualización - Apellido Nombre`, hasta el **{{< var fecha-entrega >}}**.
+
+::: {.callout-warning}
+## Qué debe tener el zip
+- `examen_apellido_nombre.R`
+- `reporte_apellido_nombre.qmd` y el `reporte_apellido_nombre.html` renderizado
+- `datos/datos_examen.csv`
+- `resultados/acidez.png` (lo crea la pregunta 11)
+
+Si el archivo es muy grande para el correo, comparte el zip por Google Drive o OneDrive y envía el enlace en el correo.
+:::
+
+## Cómo se califica
+
+La calificación tiene tres pasos.
+
+### 1. Revisión automática (9.25 de 10 puntos)
+
+Un script de R, preparado para este examen con la ayuda de una IA (Claude, de Anthropic), revisa la mayor parte del examen de la misma forma para todos:
+
+- **Ejecuta tu script** en una sesión nueva de R, con los datos del examen. Si una línea da error, lo anota y sigue con la siguiente.
+- **Compara tus resultados** (tablas y valores) con los correctos.
+- En los gráficos, revisa su **construcción**, no su aspecto: las variables en cada eje, el color, las geometrías, las facetas, los títulos, el tema. Por ejemplo, si te pedimos un diagrama de caja de `puntaje_taza` por `provincia`, comprueba que el gráfico use `geom_boxplot()` con esas variables.
+- Comprueba que `resultados/acidez.png` exista y tenga el tamaño pedido.
+- En el reporte, revisa cada parte de la lista de arriba y que se renderice a html.
+
+Por eso son importantes los nombres de los objetos y que el script corra completo.
+
+### 2. Respuestas escritas (0.75 puntos)
+
+Tus frases de las preguntas 8 y 9 y el texto del reporte (las frases que citan las figuras y la tabla, y las conclusiones) se revisan con la ayuda de una IA, con una rúbrica: se valora que la conclusión sea correcta y coherente con los gráficos, **no** la redacción ni la ortografía.
+
+Antes de esa revisión, tus respuestas se **separan de tu nombre**: la IA recibe solo el texto, los criterios y los resultados correctos, nunca quién lo escribió.
+
+### 3. Revisión del instructor
+
+El instructor revisa los resultados de los dos pasos anteriores, corrige a mano los casos dudosos (por ejemplo, un error al inicio del script que impidió revisar el resto) y **firma la nota final**. La IA ayuda a revisar, pero no decide tu nota.
+
+Recibirás tu nota con una retroalimentación corta, pregunta por pregunta.
+
+## Nota final y certificado
+
+| Componente | Peso |
+|:--|:--:|
+| Ejercicios durante las sesiones | 40% |
+| Examen | 60% |
+
+Con **7 de 10 puntos** o más obtienes el **certificado de aprobación**; si no, el **certificado de asistencia**.
+
+## Preguntas frecuentes
+
+**¿Puedo usar los materiales del curso?** Sí: las diapositivas, los ejercicios, tus apuntes y la ayuda de R (`?funcion`).
+
+**Una pregunta me da error y no sé resolverla. ¿Qué hago?** Déjala como estaba, con los `____`, o comenta las líneas con `#` (atajo: `Ctrl + Shift + C`). Así el resto del script corre y se puede revisar.
+
+**¿Puedo cambiar el código que ya viene escrito?** Solo completa lo que se pide. Puedes agregar líneas si te ayudan, pero no cambies los nombres de los objetos ni de las secciones del reporte.
+
+**No logro renderizar el reporte. ¿Lo envío igual?** Sí. Envía el `.qmd` aunque no se renderice: el resto de las partes del reporte se revisan igual. Solo pierdes los 0.25 puntos del render.
+
+**¿Tengo otra pregunta?** Escribe a **mmorenozambrano\@gmail.com**.

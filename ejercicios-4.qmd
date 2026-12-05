@@ -30,9 +30,10 @@ Estos ejercicios siguen el [Módulo 4](modulo-4.qmd). Todos se hacen **en RStudi
 
 ::: {.callout-note}
 ## Antes de empezar
-- Necesitas RStudio con Quarto (viene incluido en las versiones recientes) y los paquetes `{tidyverse}` y `{knitr}`. Para la parte de PDF, también TinyTeX (ver [Recursos](recursos.qmd#instalacion)).
+- Necesitas RStudio con Quarto (viene incluido en las versiones recientes) y los paquetes `{tidyverse}`, `{knitr}` y `{flextable}`. Para el PDF, también TinyTeX (ver [Recursos](recursos.qmd#instalacion)).
 - Trabaja en un **proyecto de Quarto** con la carpeta `datos/` y el archivo `pinguinos.csv` ([descargar](datos/pinguinos.csv)).
-- Al final de las partes 1 a 3 tendrás un reporte completo. Guárdalo: te servirá de modelo para el examen.
+- Todos los ejercicios construyen, paso a paso, **un mismo reporte** (`reporte.qmd`) sobre los pingüinos. Al final de las partes 1 a 3 tendrás un reporte completo: guárdalo, te servirá de modelo para el examen.
+- Renderiza después de cada ejercicio. Si algo falla, sabrás que fue lo último que cambiaste.
 :::
 
 ::: {.callout-important appearance="simple"}
@@ -43,12 +44,12 @@ En clase avanzamos por las partes 1 a 3. **Completa todos los ejercicios de esta
 ::: {.callout-tip collapse="true"}
 ## Ver el código que prepara los datos
 
-Este código ya se ejecutó por ti en esta página. En RStudio, córrelo al inicio de tu script.
+Lo escribes en el ejercicio 2.1, al inicio del reporte:
 
 ```r
-# Al inicio de tu reporte (ejercicio 2.1):
 library(tidyverse)
-pinguinos <- read_csv("datos/pinguinos.csv")
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex))
 ```
 :::
 
@@ -56,14 +57,14 @@ pinguinos <- read_csv("datos/pinguinos.csv")
 
 ### Ejercicio 1.1: Crear y renderizar
 
-**Crea un proyecto de Quarto (*File → New Project... → New Directory → Quarto Project*), abre el documento de ejemplo y presiona Render. Luego crea un documento nuevo llamado `reporte.qmd` y deja solo el encabezado.**
+**Crea un proyecto de Quarto (File → New Project... → New Directory → Quarto Project), abre el documento de ejemplo y presiona Render. Luego crea un documento nuevo llamado `reporte.qmd` y deja solo el encabezado.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -98,21 +99,22 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 ### Ejercicio 1.2: El encabezado YAML
 
-**Completa el encabezado con título, autor, fecha de hoy y formato html con tabla de contenidos.**
+**Completa el encabezado con título, autor, la fecha de hoy, el idioma español y formato html con tabla de contenidos.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
 ---
 title: "Pingüinos del archipiélago Palmer"
 author: "____"
-date: today
+date: ____
+lang: ____
 format:
   html:
     toc: ____
@@ -121,7 +123,7 @@ format:
 
 ## Pista
 
-`date: today` pone la fecha del día en que renderizas. Las opciones de un formato van con sangría, debajo de su nombre. En YAML, la sangría importa: usa espacios, no tabulaciones.
+`date: today` pone la fecha del día en que renderizas. `lang: es` traduce al español las palabras automáticas ("Figura", "Tabla", "Tabla de contenidos"). Las opciones de un formato van con sangría, debajo de su nombre: usa espacios, no tabulaciones.
 
 ## Solución
 
@@ -131,6 +133,7 @@ format:
 title: "Pingüinos del archipiélago Palmer"
 author: "Tu nombre"
 date: today
+lang: es
 format:
   html:
     toc: true
@@ -155,7 +158,7 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -198,18 +201,116 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 :::
 
-## Parte 2: Fragmentos de código {#parte-2}
+### Ejercicio 1.4: Una ecuación
 
-### Ejercicio 2.1: Importar los datos
-
-**Agrega un fragmento de código con la etiqueta `importar` que cargue el `{tidyverse}` e importe los datos, sin mostrar los mensajes de carga.**
+**Agrega una sección `Métodos` que diga que resumimos cada especie con la media, y escribe su fórmula como ecuación en su propia línea.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+## Métodos
+
+Para cada especie calculamos la masa media, $\____{x}$:
+
+$$
+\bar{x} = \frac{1}{____}\sum_{i=1}^{n} x_i
+$$
+````
+
+## Pista
+
+Las ecuaciones en línea van entre `$` y las de su propia línea, entre `$$`. `\bar{x}` es la x con barra; `\frac{a}{b}`, una fracción; `\sum_{i=1}^{n}`, una sumatoria. En el editor visual: **Insert → LaTeX Math**.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+## Métodos
+
+Para cada especie calculamos la masa media, $\bar{x}$:
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+$$
+````
+
+La ecuación se ve centrada y con los símbolos matemáticos. Funciona igual en html, Word y PDF.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 1.5: Un recuadro y una nota al pie
+
+**En la introducción, agrega un recuadro de nota que explique de dónde vienen los datos, y una nota al pie que diga que quitamos los pingüinos sin dato de sexo.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+::: {.callout-____}
+## Sobre los datos
+Datos de Gorman, Williams y Fraser (2014), publicados en el paquete `{palmerpenguins}`.
+:::
+
+Usamos 333 pingüinos.[^____]
+
+[^1]: Quitamos 11 pingüinos sin dato de sexo.
+````
+
+## Pista
+
+Hay cinco tipos de recuadros: `note`, `tip`, `important`, `warning` y `caution`. Una nota al pie tiene dos partes: la marca en el texto (`[^1]`) y el texto de la nota (`[^1]: ...`), que puede ir en cualquier lugar del documento.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+::: {.callout-note}
+## Sobre los datos
+Datos de Gorman, Williams y Fraser (2014), publicados en el paquete `{palmerpenguins}`.
+:::
+
+Usamos 333 pingüinos.[^1]
+
+[^1]: Quitamos 11 pingüinos sin dato de sexo.
+````
+
+En html se ve un recuadro azul con su título, y un número pequeño junto a "pingüinos" que lleva a la nota, al final del documento.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+## Parte 2: Fragmentos de código {#parte-2}
+
+### Ejercicio 2.1: Importar los datos
+
+**Agrega un fragmento con la etiqueta `importar` que cargue el `{tidyverse}`, importe los datos y quite los pingüinos sin dato de sexo, sin mostrar los mensajes de carga.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -217,7 +318,8 @@ Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el códig
 #| label: ____
 #| message: ____
 library(tidyverse)
-pinguinos <- read_csv("datos/pinguinos.csv")
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(____))
 ```
 ````
 
@@ -233,11 +335,12 @@ Las opciones de un fragmento van al inicio, en líneas que empiezan con `#|`. `m
 #| label: importar
 #| message: false
 library(tidyverse)
-pinguinos <- read_csv("datos/pinguinos.csv")
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex))
 ```
 ````
 
-Al renderizar se ve el código, pero no los mensajes. La ruta `datos/pinguinos.csv` es relativa a la carpeta del documento.
+Al renderizar se ve el código, pero no los mensajes. La ruta `datos/pinguinos.csv` es relativa a la carpeta del proyecto.
 :::
 
 ::: {.sol-pendiente}
@@ -255,7 +358,7 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -263,6 +366,7 @@ Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el códig
 title: "Pingüinos del archipiélago Palmer"
 author: "Tu nombre"
 date: today
+lang: es
 format:
   html:
     toc: true
@@ -284,6 +388,7 @@ execute:
 title: "Pingüinos del archipiélago Palmer"
 author: "Tu nombre"
 date: today
+lang: es
 format:
   html:
     toc: true
@@ -293,7 +398,7 @@ execute:
 ---
 ````
 
-Ahora el reporte muestra solo resultados y texto. Si quieres que el lector pueda ver el código si lo desea, prueba `code-fold: true` dentro de `html:` (Parte 4).
+Ahora el reporte muestra solo resultados y texto.
 :::
 
 ::: {.sol-pendiente}
@@ -311,27 +416,134 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
 Analizamos `r knitr::inline_expr("nrow(____)")` pingüinos, con una masa media de
-`r knitr::inline_expr("round(mean(pinguinos$body_mass_g, na.rm = ____))")` g.
+`r knitr::inline_expr("round(mean(pinguinos$____))")` g.
 ````
 
 ## Pista
 
-`` `r knitr::inline_expr("expresión")` `` dentro del texto ejecuta la expresión y escribe el resultado. Si cambian los datos, la frase se actualiza sola al renderizar.
+`` `r` `` seguido de una expresión, dentro del texto, ejecuta la expresión y escribe el resultado. Si cambian los datos, la frase se actualiza sola al renderizar.
 
 ## Solución
 
 ::: {.solucion-local}
 ````markdown
 Analizamos `r knitr::inline_expr("nrow(pinguinos)")` pingüinos, con una masa media de
-`r knitr::inline_expr("round(mean(pinguinos$body_mass_g, na.rm = TRUE))")` g.
+`r knitr::inline_expr("round(mean(pinguinos$body_mass_g))")` g.
 ````
 
-Al renderizar se lee: "Analizamos 344 pingüinos, con una masa media de 4202 g." El código en línea funciona aunque `echo` sea `false`.
+Al renderizar se lee: "Analizamos 333 pingüinos, con una masa media de 4207 g." El código en línea funciona aunque `echo` sea `false`.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 2.4: Un fragmento que sí muestra su código
+
+**Con `echo: false` global, agrega un fragmento que **sí** muestre su código, para enseñar cómo contaste los pingüinos por especie. Dale una etiqueta.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+```{{r}}
+#| label: ____
+#| echo: ____
+pinguinos %>%
+  count(species)
+```
+````
+
+## Pista
+
+Las opciones de un fragmento mandan sobre las globales. Las etiquetas no llevan espacios ni tildes: `conteo-especies`.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+```{{r}}
+#| label: conteo-especies
+#| echo: true
+pinguinos %>%
+  count(species)
+```
+````
+
+Este fragmento muestra su código y su resultado (Adelie 146, Chinstrap 68, Gentoo 119); los demás siguen ocultando el código.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 2.5: El render empieza de cero
+
+**Este reporte funciona cuando corres los fragmentos a mano, pero falla al renderizar con `object 'resumen' not found`. Encuentra el error y corrígelo.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+```{{r}}
+#| label: importar
+#| message: false
+library(tidyverse)
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex))
+```
+
+```{{r}}
+#| label: tabla-resumen
+knitr::kable(resumen, digits = 0)
+```
+````
+
+## Pista
+
+Al renderizar, Quarto usa una sesión nueva de R y solo conoce lo que el documento crea. ¿Dónde se crea `resumen`? Si lo creaste en la consola, el documento no lo ve. Para comprobarlo antes de renderizar: **Session → Restart R** y **Run All**.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+```{{r}}
+#| label: importar
+#| message: false
+library(tidyverse)
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex))
+```
+
+```{{r}}
+#| label: tabla-resumen
+resumen <- pinguinos %>%
+  group_by(species) %>%
+  summarise(n = n(), masa_media = mean(body_mass_g))
+knitr::kable(resumen, digits = 0)
+```
+````
+
+El objeto `resumen` se había creado en la consola, no en el documento. Todo lo que el reporte usa tiene que crearse **dentro** del reporte, en orden.
 :::
 
 ::: {.sol-pendiente}
@@ -351,7 +563,7 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -411,16 +623,16 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
 ```{{r}}
 #| label: tbl-____
 #| tbl-cap: "Número de pingüinos y masa media por especie."
-pinguinos |>
-  group_by(species) |>
-  summarise(n = n(), masa_media_g = mean(body_mass_g, na.rm = TRUE)) |>
+pinguinos %>%
+  group_by(species) %>%
+  summarise(n = n(), masa_media_g = mean(body_mass_g)) %>%
   knitr::____(digits = 0)
 ```
 
@@ -438,16 +650,16 @@ La @tbl-____ resume los datos de cada especie.
 ```{{r}}
 #| label: tbl-masa
 #| tbl-cap: "Número de pingüinos y masa media por especie."
-pinguinos |>
-  group_by(species) |>
-  summarise(n = n(), masa_media_g = mean(body_mass_g, na.rm = TRUE)) |>
+pinguinos %>%
+  group_by(species) %>%
+  summarise(n = n(), masa_media_g = mean(body_mass_g)) %>%
   knitr::kable(digits = 0)
 ```
 
 La @tbl-masa resume los datos de cada especie.
 ````
 
-La tabla muestra Adelie (152; 3701 g), Chinstrap (68; 3733 g) y Gentoo (124; 5076 g), numerada como "Tabla 1".
+La tabla muestra Adelie (146; 3706 g), Chinstrap (68; 3733 g) y Gentoo (119; 5092 g), numerada como "Tabla 1".
 :::
 
 ::: {.sol-pendiente}
@@ -456,7 +668,111 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 :::
 
-### Ejercicio 3.3: Word y PDF
+### Ejercicio 3.3: Dos figuras lado a lado
+
+**Agrega un fragmento con un histograma de la masa y un diagrama de dispersión de aleta y masa, uno al lado del otro, como una sola figura numerada.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+```{{r}}
+#| label: fig-distribucion
+#| fig-cap: "Distribución de la masa (izquierda) y su relación con el largo de la aleta (derecha)."
+#| layout-ncol: ____
+ggplot(pinguinos, aes(x = body_mass_g)) +
+  geom_histogram(bins = 20)
+ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point()
+```
+
+La @fig-____ muestra que los pingüinos con aletas más largas pesan más.
+````
+
+## Pista
+
+`layout-ncol: 2` pone las figuras de un mismo fragmento en dos columnas. Las dos comparten la etiqueta y el título del fragmento.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+```{{r}}
+#| label: fig-distribucion
+#| fig-cap: "Distribución de la masa (izquierda) y su relación con el largo de la aleta (derecha)."
+#| layout-ncol: 2
+ggplot(pinguinos, aes(x = body_mass_g)) +
+  geom_histogram(bins = 20)
+ggplot(pinguinos, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
+  geom_point()
+```
+
+La @fig-distribucion muestra que los pingüinos con aletas más largas pesan más.
+````
+
+Las dos gráficas aparecen lado a lado bajo un solo título, como "Figura 2".
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 3.4: Un html para enviar por correo
+
+**Configura el html con un tema, secciones numeradas, código plegable y todo en un solo archivo, para poder enviarlo por correo.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+format:
+  html:
+    theme: ____
+    toc: true
+    number-sections: ____
+    code-fold: true
+    embed-resources: ____
+````
+
+## Pista
+
+`embed-resources: true` mete las figuras dentro del html: un solo archivo, que se abre en cualquier navegador. Prueba temas como `cosmo`, `flatly` o `journal`. Con `code-fold: true` y `echo: true`, el código queda escondido bajo un botón.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+format:
+  html:
+    theme: flatly
+    toc: true
+    number-sections: true
+    code-fold: true
+    embed-resources: true
+````
+
+El archivo `reporte.html` ahora pesa más (lleva las figuras adentro), pero puedes enviarlo solo, sin la carpeta de figuras. Las secciones aparecen numeradas, también en la tabla de contenidos.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 3.5: Word y PDF
 
 **Cambia el encabezado para que el mismo documento se renderice también en Word y en PDF. Renderiza los tres formatos.**
 
@@ -465,7 +781,7 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -491,7 +807,7 @@ format:
   pdf: default
 ````
 
-Quarto crea `reporte.html`, `reporte.docx` y `reporte.pdf`. La figura y la tabla están numeradas en los tres. El documento de Word se puede editar como cualquier otro.
+Quarto crea `reporte.html`, `reporte.docx` y `reporte.pdf`. Las figuras y la tabla están numeradas en los tres. El documento de Word se puede editar como cualquier otro.
 :::
 
 ::: {.sol-pendiente}
@@ -502,52 +818,46 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 ## Parte 4: Más práctica {#parte-4}
 
-### Ejercicio 4.1: Secciones numeradas
+### Ejercicio 4.1: Conclusiones y una referencia a una sección
 
-**Numera las secciones del reporte y agrega una sección `Conclusiones` con dos frases.**
+**Agrega una sección `Conclusiones` con una etiqueta, y cítala desde la introducción.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
-format:
-  html:
-    toc: true
-    number-sections: ____
+## Introducción
 
-...
+... Las respuestas están en la @sec-____.
 
-## ____
+## Conclusiones {#sec-____}
 
-Los Gentoo pesan unos 1300 g más que Adelie y Chinstrap. En las tres especies, los machos son más pesados que las hembras.
+Los Gentoo pesan unos 1400 g más que Adelie y Chinstrap. En las tres especies, los machos son más pesados que las hembras.
 ````
 
 ## Pista
 
-`number-sections: true` numera los títulos (1, 1.1, ...). Funciona en html, Word y PDF.
+Las etiquetas de secciones empiezan con `sec-` y van entre llaves después del título. Para que la referencia diga "Sección 3", las secciones deben estar numeradas (`number-sections: true`).
 
 ## Solución
 
 ::: {.solucion-local}
 ````markdown
-format:
-  html:
-    toc: true
-    number-sections: true
+## Introducción
 
-...
+... Las respuestas están en la @sec-conclusiones.
 
-## Conclusiones
+## Conclusiones {#sec-conclusiones}
 
-Los Gentoo pesan unos 1300 g más que Adelie y Chinstrap. En las tres especies, los machos son más pesados que las hembras.
+Los Gentoo pesan unos 1400 g más que Adelie y Chinstrap. En las tres especies, los machos son más pesados que las hembras.
 ````
 
-Las secciones aparecen como "1 Introducción", "2 Resultados" y "3 Conclusiones", también en la tabla de contenidos.
+En el html, `@sec-conclusiones` se convierte en un enlace a esa sección.
 :::
 
 ::: {.sol-pendiente}
@@ -565,7 +875,7 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -592,40 +902,56 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 :::
 
-### Ejercicio 4.3: Un recuadro destacado
+### Ejercicio 4.3: Una tabla con {flextable}
 
-**Agrega un recuadro de nota (*callout*) que explique de dónde vienen los datos.**
+**Haz la tabla del ejercicio 3.2 con `{flextable}`, con los nombres de las columnas en español.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
-::: {.callout-____}
-## Sobre los datos
-Datos de Gorman, Williams y Fraser (2014), publicados en el paquete `{palmerpenguins}`.
-:::
+```{{r}}
+#| label: tbl-masa-ft
+#| tbl-cap: "Número de pingüinos y masa media por especie."
+library(flextable)
+pinguinos %>%
+  group_by(species) %>%
+  summarise(n = n(), masa_media_g = mean(body_mass_g)) %>%
+  ____() %>%
+  set_header_labels(species = "____", masa_media_g = "Masa media (g)") %>%
+  colformat_double(digits = 0) %>%
+  autofit()
+```
 ````
 
 ## Pista
 
-Quarto tiene cinco tipos de recuadros: `note`, `tip`, `warning`, `important` y `caution`.
+`flextable()` convierte la tabla; `set_header_labels()` cambia los nombres de las columnas; `colformat_double(digits = 0)` redondea; `autofit()` ajusta el ancho. Funciona igual en html, Word y PDF.
 
 ## Solución
 
 ::: {.solucion-local}
 ````markdown
-::: {.callout-note}
-## Sobre los datos
-Datos de Gorman, Williams y Fraser (2014), publicados en el paquete `{palmerpenguins}`.
-:::
+```{{r}}
+#| label: tbl-masa-ft
+#| tbl-cap: "Número de pingüinos y masa media por especie."
+library(flextable)
+pinguinos %>%
+  group_by(species) %>%
+  summarise(n = n(), masa_media_g = mean(body_mass_g)) %>%
+  flextable() %>%
+  set_header_labels(species = "Especie", masa_media_g = "Masa media (g)") %>%
+  colformat_double(digits = 0) %>%
+  autofit()
+```
 ````
 
-En html se ve un recuadro azul con su título. En Word y PDF también aparece, con otro estilo.
+Renderiza también a Word: `{flextable}` es una buena opción cuando el reporte final es un docx.
 :::
 
 ::: {.sol-pendiente}
@@ -634,31 +960,37 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 :::
 
-### Ejercicio 4.4: Código plegable en html
+### Ejercicio 4.4: El tamaño de las figuras
 
-**En el formato html, muestra el código pero plegado, con un botón para desplegarlo.**
+**Fija para todo el html un ancho de 6 pulgadas y la proporción áurea, y muestra la figura del ejercicio 3.1 al 70% del ancho, centrada.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
 format:
   html:
-    toc: true
-    code-fold: ____
-    code-summary: "____"
-execute:
-  echo: true
+    fig-width: ____
+    fig-asp: 0.618
+
+```{{r}}
+#| label: fig-masa
+#| fig-cap: "Masa corporal de los pingüinos por especie."
+#| out-width: "____"
+#| fig-align: ____
+ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
+  geom_boxplot()
+```
 ````
 
 ## Pista
 
-`code-fold: true` muestra el código plegado bajo un botón; `code-summary` cambia el texto del botón. Necesita `echo: true`: si el código no se muestra, no hay nada que plegar.
+`fig-width` y `fig-asp` controlan cómo **dibuja** R la figura; `out-width`, cómo se **muestra** en la página. Quita `fig-width` y `fig-height` del fragmento para que use los valores del encabezado.
 
 ## Solución
 
@@ -666,14 +998,20 @@ execute:
 ````markdown
 format:
   html:
-    toc: true
-    code-fold: true
-    code-summary: "Mostrar el código"
-execute:
-  echo: true
+    fig-width: 6
+    fig-asp: 0.618
+
+```{{r}}
+#| label: fig-masa
+#| fig-cap: "Masa corporal de los pingüinos por especie."
+#| out-width: "70%"
+#| fig-align: center
+ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
+  geom_boxplot()
+```
 ````
 
-Cada fragmento aparece como un botón "Mostrar el código" sobre su resultado. Así, el mismo reporte sirve para quien solo quiere los resultados y para quien quiere revisar el análisis.
+Todas las figuras tienen la misma proporción, y esta se muestra más angosta y centrada.
 :::
 
 ::: {.sol-pendiente}
@@ -682,16 +1020,136 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 :::
 
-### Ejercicio 4.5: Un reporte con tus datos
+### Ejercicio 4.5: Del reporte a una presentación
 
-**Usa tu reporte de los pingüinos como plantilla para un reporte con tus propios datos: introducción, una tabla, dos figuras numeradas y citadas, y conclusiones. Renderízalo en html y en Word.**
+**Copia tu reporte como `presentacion.qmd` y conviértelo en una presentación: cambia el formato y deja cada figura y tabla en su propia diapositiva.**
 
 ::: {.panel-tabset}
 
 ## Ejercicio
 
 ::: {.callout-tip appearance="simple"}
-Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el código, complétalo y córrelo (o renderiza el documento).
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+---
+title: "Pingüinos del archipiélago Palmer"
+author: "Tu nombre"
+format: ____
+execute:
+  echo: false
+  message: false
+---
+
+## Los datos
+
+- 333 pingüinos de tres especies
+
+## ____
+
+```{{r}}
+ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
+  geom_boxplot()
+```
+````
+
+## Pista
+
+`format: revealjs` crea una presentación web; `format: pptx`, un PowerPoint. Cada `##` empieza una diapositiva. No olvides el fragmento que importa los datos.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+---
+title: "Pingüinos del archipiélago Palmer"
+author: "Tu nombre"
+format: revealjs
+execute:
+  echo: false
+  message: false
+---
+
+```{{r}}
+library(tidyverse)
+pinguinos <- read_csv("datos/pinguinos.csv") %>%
+  filter(!is.na(sex))
+```
+
+## Los datos
+
+- 333 pingüinos de tres especies
+
+## La masa por especie
+
+```{{r}}
+ggplot(pinguinos, aes(x = species, y = body_mass_g)) +
+  geom_boxplot()
+```
+````
+
+Presiona **F** para pantalla completa y las flechas para avanzar. Prueba también `format: pptx` y abre el resultado en PowerPoint.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 4.6: Word con tu propia plantilla
+
+**Crea una plantilla de Word con los estilos que quieras y úsala para renderizar el reporte.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
+:::
+
+````markdown
+format:
+  docx:
+    toc: true
+    reference-doc: ____.docx
+````
+
+## Pista
+
+Primero renderiza el reporte a Word. Abre `reporte.docx`, cambia los **estilos** (Título 1, Normal...: clic derecho en el estilo → Modificar), y guárdalo como `plantilla.docx`. Quarto copia los estilos de ese archivo, no su texto.
+
+## Solución
+
+::: {.solucion-local}
+````markdown
+format:
+  docx:
+    toc: true
+    reference-doc: plantilla.docx
+````
+
+El nuevo `reporte.docx` usa la letra, los colores y los márgenes de tu plantilla. Es la manera de seguir el formato de tu universidad o de una revista.
+:::
+
+::: {.sol-pendiente}
+La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientras tanto, usa la pestaña **Pista**.
+:::
+
+:::
+
+### Ejercicio 4.7: Un reporte con tus datos
+
+**Usa tu reporte de los pingüinos como plantilla para un reporte con tus propios datos: introducción, métodos, una tabla, dos figuras numeradas y citadas, y conclusiones. Renderízalo en html (un solo archivo) y en Word.**
+
+::: {.panel-tabset}
+
+## Ejercicio
+
+::: {.callout-tip appearance="simple"}
+Este ejercicio se hace **en RStudio**, en tu proyecto de Quarto: copia el código en tu documento, completa los `____` y presiona **Render**.
 :::
 
 ````markdown
@@ -699,10 +1157,12 @@ Este ejercicio se hace **en RStudio**, en tu proyecto del curso: copia el códig
 title: "____"
 author: "____"
 date: today
+lang: es
 format:
   html:
     toc: true
     number-sections: true
+    embed-resources: true
   docx: default
 execute:
   echo: false
@@ -715,7 +1175,7 @@ execute:
 
 ## Resultados
 
-## Conclusiones
+## Conclusiones {#sec-conclusiones}
 ````
 
 ## Pista
@@ -727,8 +1187,9 @@ Empieza por copiar tu reporte de los pingüinos y cambiar los datos y las pregun
 ::: {.solucion-local}
 No hay una única solución. Revisa que tu reporte:
 
-- se renderice sin errores en html y en Word;
+- se renderice sin errores en html y en Word, después de **Session → Restart R**;
 - tenga al menos una tabla (`tbl-`) y dos figuras (`fig-`) con título, todas citadas en el texto;
+- use código en línea para los números del texto;
 - no muestre mensajes ni advertencias;
 - termine con conclusiones que respondan a la pregunta de la introducción.
 :::
@@ -741,4 +1202,4 @@ La solución se publicará después de la sesión ({{< var fecha-m4 >}}). Mientr
 
 ## Antes del examen
 
-El examen incluye un reporte corto de Quarto. Si completaste las partes 1 a 3, ya tienes todo lo necesario: encabezado, texto, fragmentos con opciones, una figura y una tabla numeradas, y el render a html.
+El examen incluye un reporte corto de Quarto. Si completaste las partes 1 a 3, ya tienes todo lo necesario: encabezado, texto, ecuaciones, recuadros, fragmentos con opciones, código en línea, figuras y tablas numeradas y citadas, y el render a html.

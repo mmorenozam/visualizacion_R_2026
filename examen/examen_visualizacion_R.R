@@ -10,11 +10,15 @@
 #  INSTRUCCIONES
 #  1. Copia en tu proyecto de R del curso: este script y reporte_examen.qmd en
 #     la carpeta del proyecto, y "datos_examen.csv" en la carpeta datos/.
-#  2. Reemplaza cada ____ por el código o el valor que corresponda.
+#  2. Las preguntas van de más fáciles a más difíciles:
+#       Nivel 1 (preguntas 1 a 4):   reemplaza cada ____ por una palabra o valor.
+#       Nivel 2 (preguntas 5 a 9):   completa varias partes de cada línea.
+#       Nivel 3 (preguntas 10 y 11): escribe tú partes del código.
+#       Nivel 4 (preguntas 12 y 13): escribe tú el código completo.
 #  3. NO cambies los nombres de los objetos que empiezan con p1_, p2_, ...,
-#     r5_, r6_, ni el de la tabla cafe. La revisión busca exactamente esos
+#     r8_, r9_, ni el de la tabla cafe. La revisión busca exactamente esos
 #     nombres.
-#  4. Las respuestas escritas (r5_, r6_) van entre comillas, en una o dos frases.
+#  4. Las respuestas escritas (r8_, r9_) van entre comillas, en una o dos frases.
 #  5. Antes de entregar, reinicia R (Session > Restart R) y ejecuta TODO el
 #     script con el botón "Source". Si aparece un error, el script no corre
 #     completo y las preguntas siguientes no se pueden revisar.
@@ -34,10 +38,17 @@
 # =============================================================================
 
 library(tidyverse)
+library(patchwork)
+library(tidyplots)
+
+
+# =============================================================================
+#  NIVEL 1. Reemplaza cada ____ por una palabra o un valor.
+# =============================================================================
 
 
 # -----------------------------------------------------------------------------
-# PREGUNTA 1 (0.5 puntos). Importar
+# PREGUNTA 1 (0.5 puntos). Importar).
 # Importa el archivo con read_csv() y guarda el número de filas y de columnas.
 # -----------------------------------------------------------------------------
 
@@ -49,119 +60,186 @@ p1_n_columnas <- ____(cafe)
 
 
 # -----------------------------------------------------------------------------
-# PREGUNTA 2 (1 punto). Filtrar y resumir con {dplyr}
-# a) ¿Cuántas muestras de Loja vienen de fincas a más de 1500 m?
-# b) Para cada provincia: número de muestras, puntaje medio y su desviación
-#    estándar, ordenado del puntaje medio más alto al más bajo.
+# PREGUNTA 2 (0.5 puntos). Estadísticos básicos).
+# Calcula la media, la mediana y la desviación estándar del puntaje en taza.
 # -----------------------------------------------------------------------------
 
-p2_loja_altas <- cafe |>
-  filter(provincia == "____", altitud_m ____ 1500) |>
+p2_media   <- mean(cafe$____)
+p2_mediana <- ____(cafe$puntaje_taza)
+p2_de      <- ____(cafe$puntaje_taza)
+
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 3 (0.5 puntos). Filtrar).
+# ¿Cuántas muestras de Loja vienen de fincas a más de 1500 m?
+# -----------------------------------------------------------------------------
+
+p3_loja_altas <- cafe %>%
+  filter(provincia == "____", altitud_m ____ 1500) %>%
   nrow()
 
-p2_resumen <- cafe |>
-  group_by(____) |>
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 4 (0.5 puntos). Resumir por grupos).
+# Para cada provincia: número de muestras, puntaje medio y su desviación
+# estándar, ordenado del puntaje medio más alto al más bajo.
+# -----------------------------------------------------------------------------
+
+p4_resumen <- cafe %>%
+  group_by(____) %>%
   summarise(n = n(),
             puntaje_medio = mean(puntaje_taza),
-            puntaje_de = ____(puntaje_taza)) |>
+            puntaje_de = ____(puntaje_taza)) %>%
   arrange(____(puntaje_medio))
-p2_resumen
+p4_resumen
+
+
+# =============================================================================
+#  NIVEL 2. Completa varias partes de cada línea.
+# =============================================================================
 
 
 # -----------------------------------------------------------------------------
-# PREGUNTA 3 (1 punto). Crear columnas y valores faltantes
+# PREGUNTA 5 (0.5 puntos). Crear columnas y valores faltantes).
 # a) Crea la columna altitud_km (altitud en kilómetros).
 # b) Cuenta cuántos valores faltan en humedad.
 # c) Calcula la humedad media por variedad, ignorando los valores faltantes.
 # -----------------------------------------------------------------------------
 
-cafe <- cafe |>
-  mutate(altitud_km = ____ / 1000)
+cafe <- cafe %>%
+  mutate(altitud_km = ____ / ____)
 
-p3_n_faltantes <- sum(is.na(cafe$____))
+p5_n_faltantes <- sum(____(cafe$humedad))
 
-p3_humedad <- cafe |>
-  group_by(variedad) |>
+p5_humedad <- cafe %>%
+  group_by(____) %>%
   summarise(humedad_media = mean(humedad, ____))
-p3_humedad
+p5_humedad
 
 
 # -----------------------------------------------------------------------------
-# PREGUNTA 4 (0.5 puntos). De largo a ancho
+# PREGUNTA 6 (0.5 puntos). De largo a ancho).
 # Cuenta las muestras por provincia y variedad, y pasa la tabla a formato
-# ancho: una fila por provincia y una columna por variedad.
+# ancho: una fila por provincia y una columna por variedad (con 0 donde no hay).
 # -----------------------------------------------------------------------------
 
-p4_ancho <- cafe |>
-  count(provincia, variedad) |>
-  pivot_wider(names_from = ____, values_from = n, values_fill = 0)
-p4_ancho
-
-
-# -----------------------------------------------------------------------------
-# PREGUNTA 5 (1 punto). Relación entre dos variables numéricas
-# Gráfico de dispersión de altitud_m (eje x) y puntaje_taza (eje y), coloreado
-# por variedad, con una recta de regresión ("lm") por variedad.
-# Luego describe la relación en r5_relacion.
-# -----------------------------------------------------------------------------
-
-p5_grafico <- ggplot(cafe, aes(x = ____, y = puntaje_taza, color = ____)) +
-  geom_point() +
-  geom_smooth(method = "____", se = FALSE)
-p5_grafico
-
-r5_relacion <- "____"
+p6_ancho <- cafe %>%
+  count(____, ____) %>%
+  pivot_wider(names_from = ____, values_from = ____, values_fill = 0)
+p6_ancho
 
 
 # -----------------------------------------------------------------------------
-# PREGUNTA 6 (1 punto). Comparar grupos
-# Diagramas de caja del puntaje en taza por provincia, con los títulos de los
-# ejes en español. Luego indica en r6_provincia qué provincia tiene los puntajes
-# más bajos y una posible razón, a la vista de la pregunta 5.
+# PREGUNTA 7 (0.5 puntos). Barras de proporciones).
+# Gráfico de barras con una barra por provincia, dividida por variedad, en
+# proporciones (cada barra llega a 1).
 # -----------------------------------------------------------------------------
 
-p6_grafico <- ggplot(cafe, aes(x = provincia, y = puntaje_taza)) +
-  geom_____() +
-  labs(x = "____", y = "____")
-p6_grafico
-
-r6_provincia <- "____"
-
-
-# -----------------------------------------------------------------------------
-# PREGUNTA 7 (1 punto). Una figura con estadísticos
-# Calcula la media y el error estándar del puntaje por variedad, y grafica las
-# medias con barras (geom_col) y barras de error de ± un error estándar.
-# -----------------------------------------------------------------------------
-
-p7_resumen <- cafe |>
-  group_by(variedad) |>
-  summarise(media = mean(puntaje_taza),
-            ee = sd(puntaje_taza) / sqrt(____))
-p7_resumen
-
-p7_grafico <- ggplot(p7_resumen, aes(x = variedad, y = media)) +
-  geom_col() +
-  geom_errorbar(aes(ymin = media - ee, ymax = ____), width = 0.2)
+p7_grafico <- ggplot(cafe, aes(x = ____, fill = ____)) +
+  geom_bar(position = "____") +
+  labs(y = "Proporción")
 p7_grafico
 
 
 # -----------------------------------------------------------------------------
-# PREGUNTA 8 (1 punto). Facetas, formato y exportar
-# Histograma de la acidez con un panel por provincia (facet_wrap), un título,
-# y el tema theme_minimal(). Guárdalo en "resultados/acidez.png" con 16 x 10 cm
-# y 300 dpi.
+# PREGUNTA 8 (0.75 puntos). Relación entre dos variables numéricas).
+# Gráfico de dispersión de altitud_m (eje x) y puntaje_taza (eje y), coloreado
+# por variedad, con una recta de regresión ("lm") por variedad, sin la banda
+# de confianza, y con la paleta viridis para el color.
+# Luego describe la relación en r8_relacion.
 # -----------------------------------------------------------------------------
 
-p8_grafico <- ggplot(cafe, aes(x = acidez)) +
-  geom_histogram(binwidth = 0.5) +
-  facet_wrap(~ ____) +
-  labs(title = "____") +
-  theme_minimal()
+p8_grafico <- ggplot(cafe, aes(x = ____, y = ____, color = ____)) +
+  geom_____() +
+  geom_smooth(method = "____", se = ____) +
+  scale_color_____()
 p8_grafico
 
+r8_relacion <- "____"
+
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 9 (0.75 puntos). Comparar grupos).
+# Diagramas de caja del puntaje en taza por provincia, con los títulos de los
+# ejes en español y el tema theme_bw(). Luego indica en r9_provincia qué
+# provincia tiene los puntajes más bajos y una posible razón, a la vista de la
+# pregunta 8.
+# -----------------------------------------------------------------------------
+
+p9_grafico <- ggplot(cafe, aes(x = ____, y = ____)) +
+  geom_____() +
+  labs(x = "____", y = "____") +
+  theme_____()
+p9_grafico
+
+r9_provincia <- "____"
+
+
+# =============================================================================
+#  NIVEL 3. Escribe tú partes del código.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 10 (0.5 puntos). Una figura con estadísticos).
+# a) Completa summarise() para calcular, por variedad, la media del puntaje
+#    (columna media) y su error estándar (columna ee = sd / raíz de n).
+# b) Grafica las medias con geom_col() y barras de error de ± un error
+#    estándar: completa los aes() de geom_errorbar().
+# -----------------------------------------------------------------------------
+
+p10_resumen <- cafe %>%
+  group_by(variedad) %>%
+  summarise(____)
+p10_resumen
+
+p10_grafico <- ggplot(p10_resumen, aes(x = variedad, y = media)) +
+  geom_col() +
+  geom_errorbar(aes(____), width = 0.2)
+p10_grafico
+
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 11 (0.75 puntos). Facetas, formato y exportar).
+# Escribe el código de un histograma de la acidez (binwidth = 0.5) con:
+#   - un panel por provincia (facet_wrap),
+#   - un título (labs),
+#   - el tema theme_minimal().
+# Luego guárdalo con ggsave() en "resultados/acidez.png", de 16 x 10 cm y
+# 300 dpi.
+# -----------------------------------------------------------------------------
+
+p11_grafico <- ____
+p11_grafico
+
 dir.create("resultados", showWarnings = FALSE)
-ggsave("resultados/acidez.png", plot = ____, width = 16, height = 10, units = "cm", dpi = ____)
+# Escribe aquí la línea con ggsave():
+
+
+# =============================================================================
+#  NIVEL 4. Escribe tú el código completo.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 12 (0.25 puntos). Combinar gráficos).
+# Con {patchwork}, combina p8_grafico y p9_grafico lado a lado en una sola
+# figura, con las letras A y B. Guárdala en p12_figura.
+# -----------------------------------------------------------------------------
+
+p12_figura <- ____
+p12_figura
+
+
+# -----------------------------------------------------------------------------
+# PREGUNTA 13 (0.5 puntos). Un gráfico con {tidyplots}).
+# Con {tidyplots}, dibuja el puntaje en taza por provincia (x = provincia,
+# y = puntaje_taza, color = provincia) con la media como barras, su error
+# estándar y los puntos de cada muestra. Guárdalo en p13_grafico.
+# -----------------------------------------------------------------------------
+
+p13_grafico <- ____
+p13_grafico
 
 
 # =============================================================================

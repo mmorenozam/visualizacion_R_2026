@@ -192,6 +192,10 @@
       margin-right: 0; 
     }
   </style>
+  <link href="../site_libs/tabwid-1.1.3/tabwid.css" rel="stylesheet">
+
+  <script src="../site_libs/tabwid-1.1.3/tabwid.js"></script>
+
 <meta property="og:title" content="Módulo 4: Introducción a Quarto">
 <meta property="og:image" content="icon1.png">
 <meta property="og:site_name" content="Visualización de datos en R">
@@ -220,11 +224,53 @@
 <ol type="1">
 <li>¿Qué es Quarto?</li>
 <li>Preparar el ambiente de trabajo</li>
-<li>Estructura básica de un documento</li>
-<li>Figuras y tablas</li>
-<li>Generar reportes en html, Word y PDF</li>
+<li>Estructura de un documento: YAML, Markdown y ecuaciones</li>
+<li>Fragmentos de código y sus opciones</li>
+<li>Figuras, tablas y referencias cruzadas</li>
+<li>Reportes en html, Word, PDF y presentaciones</li>
 <li>Cierre del curso, examen y certificado</li>
 </ol>
+</section>
+<section id="los-datos-de-hoy" class="slide level2 smaller">
+<h2>Los datos de hoy</h2>
+<p>Los ejemplos de hoy usan la tabla <code>pinguinos</code>, como en los módulos anteriores.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Mostrar el código</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a></a>pinguinos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"datos/pinguinos.csv"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1-3"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(sex)) <span class="sc">%&gt;%</span></span>
+<span id="cb1-4"><a></a>  <span class="fu">mutate</span>(<span class="at">species =</span> <span class="fu">factor</span>(species), <span class="at">sex =</span> <span class="fu">factor</span>(sex), <span class="at">island =</span> <span class="fu">factor</span>(island))</span>
+<span id="cb1-5"><a></a>pinguinos</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 333 × 8
+   species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
+   &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;
+ 1 Adelie  Torgersen           39.1          18.7               181        3750
+ 2 Adelie  Torgersen           39.5          17.4               186        3800
+ 3 Adelie  Torgersen           40.3          18                 195        3250
+ 4 Adelie  Torgersen           36.7          19.3               193        3450
+ 5 Adelie  Torgersen           39.3          20.6               190        3650
+ 6 Adelie  Torgersen           38.9          17.8               181        3625
+ 7 Adelie  Torgersen           39.2          19.6               195        4675
+ 8 Adelie  Torgersen           41.1          17.6               182        3200
+ 9 Adelie  Torgersen           38.6          21.2               191        3800
+10 Adelie  Torgersen           34.6          21.1               198        4400
+# ℹ 323 more rows
+# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;dbl&gt;</code></pre>
+</div>
+</div>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Hoy el protagonista no es un gráfico nuevo, sino <strong>dónde</strong> ponemos los gráficos y tablas que ya sabemos hacer: un reporte que se actualiza solo.</p>
+</div>
+</div>
+</div>
 </section>
 <section>
 <section id="qué-es-quarto" class="title-slide slide level1 center">
@@ -240,6 +286,62 @@
 <li class="fragment">Al presionar <strong>Render</strong>, Quarto ejecuta el código y genera el documento: html, Word, PDF, presentaciones o sitios web.</li>
 <li class="fragment">Estas diapositivas y la página del curso están hechas con Quarto.</li>
 </ul>
+</section>
+<section id="qué-es-quarto-1" class="slide level2 smaller">
+<h2>¿Qué es Quarto?</h2>
+<div class="columns">
+<div class="column" style="width:65%;">
+<ul>
+<li class="fragment">Un sistema de publicación científica, gratuito y de código abierto, construido sobre <a href="https://pandoc.org/" target="_blank">Pandoc</a>.</li>
+<li class="fragment">Funciona con R, Python, Julia y Observable.</li>
+<li class="fragment">Produce páginas web (html), Word, PDF, presentaciones, PowerPoint, sitios web y libros.</li>
+<li class="fragment">Su nombre viene del <strong>cuarto</strong> (<em>quarto</em>), el formato de libro que se obtiene doblando dos veces una hoja impresa: 8 páginas por hoja. Se cree que el primer libro europeo impreso fue un cuarto, el <a href="https://en.wikipedia.org/wiki/Sibyllenbuch_fragment" target="_blank">Sibyllenbuch</a>, atribuido a Gutenberg (1452-1453).</li>
+</ul>
+</div><div class="column" style="width:35%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/quarto.jpg" style="width:70.0%"></p>
+<figcaption>Un cuarto: fragmento de <em>Hamlet</em>, impreso en vida de Shakespeare</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="de-r-markdown-a-quarto" class="slide level2 smaller">
+<h2>De R Markdown a Quarto</h2>
+<ul>
+<li class="fragment">Antes, los reportes en R se hacían con <code>{rmarkdown}</code>. Funcionaba bien, pero:
+<ul>
+<li class="fragment">era solo para R;</li>
+<li class="fragment">necesitaba un paquete distinto para cada cosa: <code>{blogdown}</code> para sitios web, <code>{bookdown}</code> para libros, <code>{xaringan}</code> para presentaciones;</li>
+<li class="fragment">instalar extensiones era complicado.</li>
+</ul></li>
+<li class="fragment">En 2022, Posit (la empresa de RStudio) lanzó Quarto como la siguiente generación de R Markdown:
+<ul>
+<li class="fragment">un solo sistema para documentos, presentaciones, sitios web y libros;</li>
+<li class="fragment">varios lenguajes;</li>
+<li class="fragment">extensiones fáciles de instalar (por ejemplo, el puntero láser y el temporizador de estas diapositivas).</li>
+</ul></li>
+<li class="fragment">Si tienes archivos <code>.Rmd</code>, casi todos se renderizan en Quarto sin cambios.</li>
+</ul>
+</section>
+<section id="qué-es-latex" class="slide level2 smaller">
+<h2>¿Qué es <span class="math inline">\(\LaTeX\)</span>?</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<ul>
+<li class="fragment"><span class="math inline">\(\TeX\)</span> es un sistema para componer textos con fórmulas, creado por el matemático <a href="https://en.wikipedia.org/wiki/Donald_Knuth" target="_blank">Donald Knuth</a> en 1978.</li>
+<li class="fragment">En 1984, <a href="https://en.wikipedia.org/wiki/Leslie_Lamport" target="_blank">Leslie Lamport</a> creó <span class="math inline">\(\LaTeX\)</span>, que lo hace más fácil de usar.</li>
+<li class="fragment">Es el estándar en matemáticas, física, estadística e ingenierías.</li>
+<li class="fragment">Las ecuaciones de Quarto se escriben con la sintaxis de <span class="math inline">\(\LaTeX\)</span>, en cualquier formato.</li>
+<li class="fragment">Para generar <strong>PDF</strong>, Quarto necesita una instalación de <span class="math inline">\(\LaTeX\)</span>.</li>
+</ul>
+</div><div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/equation.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
 </section></section>
 <section>
 <section id="preparar-el-ambiente" class="title-slide slide level1 center">
@@ -249,14 +351,31 @@
 <section id="instalación" class="slide level2 smaller">
 <h2>Instalación</h2>
 <ul>
-<li class="fragment">Quarto viene incluido en las versiones recientes de RStudio. Comprueba con <strong>File → New File → Quarto Document…</strong></li>
-<li class="fragment">Para documentos en <strong>PDF</strong> hace falta LaTeX. La forma más sencilla es TinyTeX:</li>
+<li class="fragment">Quarto viene incluido en las versiones recientes de RStudio. Comprueba con <strong>File → New File → Quarto Document…</strong> (si no aparece, descarga el instalador de <a href="https://quarto.org/docs/download/" target="_blank">quarto.org</a>).</li>
+<li class="fragment">Desde R, Quarto usa los paquetes <code>{knitr}</code> y <code>{rmarkdown}</code>: <code>install.packages(c("knitr", "rmarkdown"))</code>.</li>
+<li class="fragment">Para <strong>PDF</strong> hace falta <span class="math inline">\(\LaTeX\)</span>. Quarto recomienda <strong>TinyTeX</strong>, que se instala desde la pestaña <strong>Terminal</strong> de RStudio (no desde la consola de R):</li>
 </ul>
 <div class="fragment">
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">install.packages</span>(<span class="st">"tinytex"</span>)</span>
-<span id="cb1-2"><a></a>tinytex<span class="sc">::</span><span class="fu">install_tinytex</span>()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">quarto</span> install tinytex</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-content">
+<p>Desde la consola de R también se puede: <code>install.packages("tinytex")</code> y luego <code>tinytex::install_tinytex()</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/tiny_2.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div></div>
 </div>
 </section>
 <section id="un-proyecto-de-quarto" class="slide level2 smaller">
@@ -265,48 +384,122 @@
 <div class="column" style="width:40%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="images/paso_4.png" class="quarto-figure quarto-figure-center"></p>
+<p><img data-src="images/paso_1.png" class="quarto-figure quarto-figure-center"></p>
 </figure>
 </div>
 </div><div class="column" style="width:60%;">
 <ol type="1">
 <li><em>File</em> → <em>New Project…</em></li>
 <li><em>New Directory</em> → <em>Quarto Project</em></li>
-<li>Elegimos el nombre y la ubicación de la carpeta → <em>Create Project</em>.</li>
 </ol>
 </div></div>
 </section>
 <section id="un-proyecto-de-quarto-1" class="slide level2 smaller" data-visibility="uncounted">
 <h2>Un proyecto de Quarto</h2>
-<p>RStudio crea un documento de ejemplo. Presiona <strong>Render</strong>:</p>
+<div class="columns">
+<div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/paso_3.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div><div class="column" style="width:60%;">
+<ol type="1">
+<li><em>File</em> → <em>New Project…</em></li>
+<li><em>New Directory</em> → <em>Quarto Project</em></li>
+<li>Elegimos el nombre de la carpeta y dónde guardarla, y dejamos lo demás como está → <em>Create Project</em>.</li>
+</ol>
+</div></div>
+</section>
+<section id="un-proyecto-de-quarto-2" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Un proyecto de Quarto</h2>
+<p>RStudio crea la carpeta del proyecto con un documento de ejemplo (<code>.qmd</code>) ya abierto:</p>
 
-<img data-src="images/paso_6.png" class="quarto-figure quarto-figure-center r-stretch"></section></section>
+<img data-src="images/paso_5.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="todo-funciona" class="slide level2 smaller">
+<h2>¿Todo funciona?</h2>
+<ul>
+<li class="fragment">Presiona <strong>Render</strong> (o <code>Ctrl + Shift + K</code>).</li>
+<li class="fragment">Quarto ejecuta el código y abre el resultado en el visor de RStudio o en tu navegador.</li>
+<li class="fragment">Por defecto, el resultado es un <strong>html</strong>, en la misma carpeta que el <code>.qmd</code>.</li>
+</ul>
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/paso_6.png" class="quarto-figure quarto-figure-center"></p>
+</figure>
+</div>
+</div>
+</section>
+<section id="organizar-el-proyecto" class="slide level2 smaller">
+<h2>Organizar el proyecto</h2>
+<p>Una estructura sencilla, como la del curso:</p>
+<pre><code>mi_reporte/
+├── mi_reporte.Rproj
+├── reporte.qmd
+├── datos/
+│   └── pinguinos.csv
+├── images/
+│   └── foto.png
+└── resultados/</code></pre>
+<ul>
+<li class="fragment">Las rutas se escriben <strong>relativas a la carpeta del proyecto</strong>: <code>"datos/pinguinos.csv"</code>, nunca <code>"C:/Users/..."</code>.</li>
+<li class="fragment">Así el proyecto funciona en cualquier computadora: lo comprimes, lo envías, y quien lo recibe solo presiona <strong>Render</strong>.</li>
+</ul>
+</section></section>
 <section>
-<section id="estructura-básica" class="title-slide slide level1 center">
-<h1>Estructura básica</h1>
+<section id="estructura-de-un-documento" class="title-slide slide level1 center">
+<h1>Estructura de un documento</h1>
 
 </section>
 <section id="las-tres-partes-de-un-documento" class="slide level2 smaller">
 <h2>Las tres partes de un documento</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a></a><span class="co">---</span></span>
-<span id="cb2-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
-<span id="cb2-3"><a></a><span class="an">author:</span><span class="co"> "Tu nombre"</span></span>
-<span id="cb2-4"><a></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb2-5"><a></a><span class="co">---</span></span>
-<span id="cb2-6"><a></a></span>
-<span id="cb2-7"><a></a><span class="fu">## Introducción</span></span>
-<span id="cb2-8"><a></a></span>
-<span id="cb2-9"><a></a>Analizamos la **masa corporal** de tres especies de pingüinos.</span>
-<span id="cb2-10"><a></a></span>
-<span id="cb2-11"><a></a><span class="in">```{r}</span></span>
-<span id="cb2-12"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb2-13"><a></a>pinguinos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"datos/pinguinos.csv"</span>)</span>
-<span id="cb2-14"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a></a><span class="co">---</span></span>
+<span id="cb5-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
+<span id="cb5-3"><a></a><span class="an">author:</span><span class="co"> "Tu nombre"</span></span>
+<span id="cb5-4"><a></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb5-5"><a></a><span class="co">---</span></span>
+<span id="cb5-6"><a></a></span>
+<span id="cb5-7"><a></a><span class="fu">## Introducción</span></span>
+<span id="cb5-8"><a></a></span>
+<span id="cb5-9"><a></a>Analizamos la **masa corporal** de tres especies de pingüinos.</span>
+<span id="cb5-10"><a></a></span>
+<span id="cb5-11"><a></a><span class="in">```{r}</span></span>
+<span id="cb5-12"><a></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb5-13"><a></a>pinguinos <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"datos/pinguinos.csv"</span>)</span>
+<span id="cb5-14"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ol type="1">
 <li><strong>Encabezado YAML</strong>, entre <code>---</code>: título, autor, formato.</li>
 <li><strong>Texto</strong> en Markdown.</li>
 <li><strong>Fragmentos de código</strong> (<em>chunks</em>), entre <code>```</code>.</li>
 </ol>
+</section>
+<section id="el-encabezado-yaml" class="slide level2 smaller">
+<h2>El encabezado YAML</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a></a><span class="co">---</span></span>
+<span id="cb6-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
+<span id="cb6-3"><a></a><span class="an">subtitle:</span><span class="co"> "Reporte del Módulo 4"</span></span>
+<span id="cb6-4"><a></a><span class="an">author:</span><span class="co"> "Tu nombre"</span></span>
+<span id="cb6-5"><a></a><span class="an">date:</span><span class="co"> today</span></span>
+<span id="cb6-6"><a></a><span class="an">lang:</span><span class="co"> es</span></span>
+<span id="cb6-7"><a></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb6-8"><a></a><span class="co">---</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li class="fragment">Cada línea es <code>opción: valor</code>.</li>
+<li class="fragment"><strong>La sangría importa</strong>: las opciones de un formato van dos espacios hacia adentro, debajo del formato.</li>
+<li class="fragment"><code>date: today</code> pone la fecha del día en que se renderiza.</li>
+<li class="fragment"><code>lang: es</code> traduce al español las palabras automáticas: “Figura”, “Tabla”, “Tabla de contenidos”.</li>
+</ul>
+</section>
+<section id="editor-visual-y-código-fuente" class="slide level2 smaller">
+<h2>Editor visual y código fuente</h2>
+<ul>
+<li class="fragment">En la esquina superior izquierda del documento, RStudio ofrece dos modos: <strong>Source</strong> y <strong>Visual</strong>.</li>
+<li class="fragment"><strong>Visual</strong> se parece a Word: negritas, listas, tablas e imágenes con botones, y vemos el formato mientras escribimos.</li>
+<li class="fragment"><strong>Source</strong> muestra el texto tal como está guardado, con sus símbolos de Markdown.</li>
+<li class="fragment">Los dos editan el <strong>mismo archivo</strong>: podemos cambiar de modo cuando queramos.</li>
+<li class="fragment">Para empezar, el editor visual es más cómodo; con el tiempo, el código fuente es más rápido.</li>
+</ul>
 </section>
 <section id="markdown-en-un-minuto" class="slide level2 smaller">
 <h2>Markdown en un minuto</h2>
@@ -345,54 +538,61 @@
 </tbody>
 </table>
 <div class="fragment">
-<p>Y código en línea: <code>`r nrow(pinguinos)`</code> escribe el número de filas dentro del texto, y se actualiza solo.</p>
+<div class="callout callout-important callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Deja una <strong>línea en blanco</strong> antes y después de títulos, listas y fragmentos de código. Es el error de Markdown más común.</p>
+</div>
+</div>
+</div>
 </div>
 </section>
-<section id="opciones-de-los-fragmentos" class="slide level2 smaller">
-<h2>Opciones de los fragmentos</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a></a><span class="in">```{r}</span></span>
-<span id="cb3-2"><a></a><span class="co">#| label: importar</span></span>
-<span id="cb3-3"><a></a><span class="co">#| echo: false</span></span>
-<span id="cb3-4"><a></a><span class="co">#| message: false</span></span>
-<span id="cb3-5"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb3-6"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Opción</th>
-<th style="text-align: left;">Qué hace</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><code>echo: false</code></td>
-<td style="text-align: left;">muestra el resultado pero no el código</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>eval: false</code></td>
-<td style="text-align: left;">muestra el código pero no lo ejecuta</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>include: false</code></td>
-<td style="text-align: left;">ejecuta, pero no muestra nada</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>warning: false</code>, <code>message: false</code></td>
-<td style="text-align: left;">oculta advertencias y mensajes</td>
-</tr>
-</tbody>
-</table>
+<section id="un-poco-más-de-markdown" class="slide level2 smaller">
+<h2>Un poco más de Markdown</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a></a><span class="ss">1.  </span>Importar los datos</span>
+<span id="cb7-2"><a></a><span class="ss">2.  </span>Graficar</span>
+<span id="cb7-3"><a></a><span class="ss">3.  </span>Reportar</span>
+<span id="cb7-4"><a></a></span>
+<span id="cb7-5"><a></a><span class="at">&gt; Citas o texto destacado.</span></span>
+<span id="cb7-6"><a></a></span>
+<span id="cb7-7"><a></a>Una nota al pie.<span class="ot">[^1]</span></span>
+<span id="cb7-8"><a></a></span>
+<span id="cb7-9"><a></a><span class="ot">[^1]: </span>El texto de la nota.</span>
+<span id="cb7-10"><a></a></span>
+<span id="cb7-11"><a></a><span class="al">![Pingüino Gentoo](images/gentoo.jpg)</span>{width=40%}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li class="fragment">Listas numeradas con <code>1.</code>, <code>2.</code>…</li>
+<li class="fragment">Citas con <code>&gt;</code>.</li>
+<li class="fragment">Notas al pie con <code>[^1]</code>.</li>
+<li class="fragment">Imágenes con <code>![texto](ruta)</code>: igual que un enlace, con <code>!</code> delante.</li>
+</ul>
+</div></div>
 </section>
-<section id="opciones-globales" class="slide level2 smaller">
-<h2>Opciones globales</h2>
-<p>Para todo el documento, en el encabezado:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a></a><span class="co">---</span></span>
-<span id="cb4-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
-<span id="cb4-3"><a></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb4-4"><a></a><span class="an">execute:</span></span>
-<span id="cb4-5"><a></a><span class="co">  echo: false</span></span>
-<span id="cb4-6"><a></a><span class="co">  warning: false</span></span>
-<span id="cb4-7"><a></a><span class="co">---</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="ecuaciones" class="slide level2 smaller">
+<h2>Ecuaciones</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>En línea, entre <code>$</code>:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a></a>La media es $\bar{x} = 4207$ g.</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>En su propia línea, entre <code>$$</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a></a>$$</span>
+<span id="cb9-2"><a></a>\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i</span>
+<span id="cb9-3"><a></a>$$</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment" style="width:50%;">
+<p>La media es <span class="math inline">\(\bar{x} = 4207\)</span> g.</p>
+<p><span class="math display">\[
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\]</span></p>
+<p><span class="math display">\[
+s = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n - 1}}
+\]</span></p>
+</div></div>
 <div class="fragment">
 <div class="callout callout-tip callout-style-simple">
 <div class="callout-body">
@@ -400,98 +600,75 @@
 <i class="callout-icon"></i>
 </div>
 <div class="callout-content">
-<p>En un reporte para otras personas, lo habitual es <code>echo: false</code>: se ven los resultados, no el código.</p>
+<p>El editor visual tiene <strong>Insert → LaTeX Math</strong> y muestra la ecuación mientras la escribes.</p>
 </div>
 </div>
 </div>
 </div>
-</section></section>
-<section>
-<section id="figuras-y-tablas" class="title-slide slide level1 center">
-<h1>Figuras y tablas</h1>
-
 </section>
-<section id="figuras" class="slide level2 smaller">
-<h2>Figuras</h2>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a></a><span class="in">```{r}</span></span>
-<span id="cb5-2"><a></a><span class="co">#| label: fig-masa</span></span>
-<span id="cb5-3"><a></a><span class="co">#| fig-cap: "Masa corporal por especie."</span></span>
-<span id="cb5-4"><a></a><span class="co">#| fig-width: 6</span></span>
-<span id="cb5-5"><a></a><span class="co">#| fig-height: 4</span></span>
-<span id="cb5-6"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb5-7"><a></a>  <span class="fu">geom_boxplot</span>()</span>
-<span id="cb5-8"><a></a><span class="in">```</span></span>
-<span id="cb5-9"><a></a></span>
-<span id="cb5-10"><a></a>Como se ve en la @fig-masa, los Gentoo son los más pesados.</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li class="fragment">Una etiqueta que empieza con <code>fig-</code> numera la figura y permite citarla con <code>@fig-masa</code>.</li>
-<li class="fragment"><code>fig-width</code> y <code>fig-height</code>, en pulgadas.</li>
-<li class="fragment">Para una imagen guardada: <code>![Título](images/foto.png){width=50%}</code>.</li>
-</ul>
+<section id="recuadros-destacados" class="slide level2 smaller">
+<h2>Recuadros destacados</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a></a>::: {.callout-note}</span>
+<span id="cb10-2"><a></a><span class="fu">## Sobre los datos</span></span>
+<span id="cb10-3"><a></a>Datos del programa de investigación</span>
+<span id="cb10-4"><a></a>ecológica de largo plazo de</span>
+<span id="cb10-5"><a></a>la estación Palmer (Antártida).</span>
+<span id="cb10-6"><a></a>:::</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Hay cinco tipos: <code>note</code>, <code>tip</code>, <code>important</code>, <code>warning</code> y <code>caution</code>.</p>
+</div><div class="column fragment" style="width:50%;">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Sobre los datos</strong></p>
+</div>
+<div class="callout-content">
+<p>Datos del programa de investigación ecológica de largo plazo de la estación Palmer (Antártida).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Cuidado</strong></p>
+</div>
+<div class="callout-content">
+<p>Quitamos 11 pingüinos sin dato de sexo.</p>
+</div>
+</div>
+</div>
+</div></div>
 </section>
-<section id="tablas" class="slide level2 smaller">
-<h2>Tablas</h2>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a></a><span class="in">```{r}</span></span>
-<span id="cb6-2"><a></a><span class="co">#| label: tbl-masa</span></span>
-<span id="cb6-3"><a></a><span class="co">#| tbl-cap: "Masa corporal media por especie (g)."</span></span>
-<span id="cb6-4"><a></a>pinguinos <span class="sc">|&gt;</span></span>
-<span id="cb6-5"><a></a>  <span class="fu">group_by</span>(species) <span class="sc">|&gt;</span></span>
-<span id="cb6-6"><a></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">masa_media =</span> <span class="fu">mean</span>(body_mass_g, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb6-7"><a></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">0</span>)</span>
-<span id="cb6-8"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="código-en-línea" class="slide level2 smaller">
+<h2>Código en línea</h2>
+<p>Los números del texto también pueden salir del código:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a></a>Analizamos <span class="in">`r nrow(pinguinos)`</span> pingüinos, con una masa media de</span>
+<span id="cb11-2"><a></a><span class="in">`r round(mean(pinguinos$body_mass_g))`</span> g.</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="fragment">
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">species</th>
-<th style="text-align: right;">n</th>
-<th style="text-align: right;">masa_media</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Adelie</td>
-<td style="text-align: right;">152</td>
-<td style="text-align: right;">3701</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Chinstrap</td>
-<td style="text-align: right;">68</td>
-<td style="text-align: right;">3733</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Gentoo</td>
-<td style="text-align: right;">124</td>
-<td style="text-align: right;">5076</td>
-</tr>
-</tbody>
-</table>
+<p>Se ve así:</p>
+<blockquote>
+<p>Analizamos 333 pingüinos, con una masa media de 4207 g.</p>
+</blockquote>
+</div>
+<div class="fragment">
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Si cambian los datos, los números del texto se actualizan solos al renderizar. Se acabó copiar y pegar.</p>
 </div>
 </div>
 </div>
-</section></section>
-<section>
-<section id="generar-reportes" class="title-slide slide level1 center">
-<h1>Generar reportes</h1>
-
-</section>
-<section id="html-word-y-pdf" class="slide level2 smaller">
-<h2>html, Word y PDF</h2>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a></a><span class="co">---</span></span>
-<span id="cb7-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
-<span id="cb7-3"><a></a><span class="an">format:</span></span>
-<span id="cb7-4"><a></a><span class="co">  html: default</span></span>
-<span id="cb7-5"><a></a><span class="co">  docx: default</span></span>
-<span id="cb7-6"><a></a><span class="co">  pdf: default</span></span>
-<span id="cb7-7"><a></a><span class="co">---</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<ul>
-<li class="fragment">El mismo <code>.qmd</code> produce los tres formatos. En RStudio, la flecha junto a <strong>Render</strong> elige cuál.</li>
-<li class="fragment"><strong>html:</strong> el más rico (interactivo, sin instalar nada más).</li>
-<li class="fragment"><strong>docx:</strong> para quien necesita editar en Word.</li>
-<li class="fragment"><strong>pdf:</strong> necesita TinyTeX.</li>
-</ul>
+</div>
 </section>
 <section id="section-1" class="slide level2">
 <h2></h2>
@@ -500,18 +677,549 @@
 
 </div><div class="column" style="width:60%;">
 <div class="title" data-id="title">
-<p><a href="../ejercicios-4.html#parte-1" target="_blank">Ejercicios</a></p>
+<p><a href="https://forms.cloud.microsoft/r/7mqFeg3tpE?origin=QRCode" target="_blank">Encuesta</a></p>
+</div>
+                    <div id="Timer0"></div>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            initializeTimer("Timer0", 300, "interaction");
+                        });
+                    </script>
+                
+</div></div>
+
+<img data-src="images/encuesta.png" class="image-left r-stretch"></section>
+<section id="section-2" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:37.5%;">
+
+</div><div class="column" style="width:60%;">
+<div class="title" data-id="title">
+<p><a href="../ejercicios-4.html#parte-1" target="_blank">Ejercicios, Parte 1</a></p>
 </div>
                     <div id="Timer1"></div>
                     <script>
                         document.addEventListener("DOMContentLoaded", function () {
-                            initializeTimer("Timer1", 2400, "interaction");
+                            initializeTimer("Timer1", 900, "interaction");
+                        });
+                    </script>
+                
+</div></div>
+
+<img data-src="images/snop.png" class="image-left r-stretch"></section></section>
+<section>
+<section id="fragmentos-de-código" class="title-slide slide level1 center">
+<h1>Fragmentos de código</h1>
+
+</section>
+<section id="opciones-de-los-fragmentos" class="slide level2 smaller">
+<h2>Opciones de los fragmentos</h2>
+<p>Se escriben al inicio del fragmento, con <code>#|</code>:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Opción</th>
+<th style="text-align: center;">¿Corre el código?</th>
+<th style="text-align: center;">¿Muestra el código?</th>
+<th style="text-align: center;">¿Muestra resultados?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(por defecto)</td>
+<td style="text-align: center;">sí</td>
+<td style="text-align: center;">sí</td>
+<td style="text-align: center;">sí</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>echo: false</code></td>
+<td style="text-align: center;">sí</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">sí</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>eval: false</code></td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">sí</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>include: false</code></td>
+<td style="text-align: center;">sí</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>warning: false</code>, <code>message: false</code></td>
+<td style="text-align: left;">oculta advertencias y mensajes (por ejemplo, al cargar paquetes)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>error: true</code></td>
+<td style="text-align: left;">si hay un error, lo muestra y sigue renderizando</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>code-fold: true</code></td>
+<td style="text-align: left;">en html, esconde el código detrás de un botón</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>label: grafico-masa</code></td>
+<td style="text-align: left;">le da un nombre al fragmento: lo encuentras en el menú de navegación de RStudio y sabes <strong>dónde</strong> falló el render</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="opciones-globales" class="slide level2 smaller">
+<h2>Opciones globales</h2>
+<p>Para todo el documento, en el encabezado:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a></a><span class="co">---</span></span>
+<span id="cb12-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
+<span id="cb12-3"><a></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb12-4"><a></a><span class="an">execute:</span></span>
+<span id="cb12-5"><a></a><span class="co">  echo: false</span></span>
+<span id="cb12-6"><a></a><span class="co">  warning: false</span></span>
+<span id="cb12-7"><a></a><span class="co">  message: false</span></span>
+<span id="cb12-8"><a></a><span class="co">---</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="fragment">
+<ul>
+<li class="fragment">Las opciones de un fragmento mandan sobre las globales: con <code>echo: false</code> global, un fragmento con <code>#| echo: true</code> sí muestra su código.</li>
+<li class="fragment">En un reporte para otras personas, lo habitual es <code>echo: false</code>: se ven los resultados, no el código.</li>
+</ul>
+</div>
+</section>
+<section id="el-render-empieza-de-cero" class="slide level2 smaller">
+<h2>El render empieza de cero</h2>
+<ul>
+<li class="fragment">Al renderizar, Quarto abre una <strong>sesión nueva de R</strong>: no ve lo que tienes en tu entorno (<em>Environment</em>).</li>
+<li class="fragment">Por eso, todo lo que el documento necesita tiene que estar <strong>dentro</strong> del documento: <code>library()</code>, la lectura de los datos y cada paso de limpieza.</li>
+<li class="fragment">Los errores más comunes al renderizar:
+<ul>
+<li class="fragment"><code>could not find function "ggplot"</code>: falta <code>library(tidyverse)</code> en el documento.</li>
+<li class="fragment"><code>object 'pinguinos' not found</code>: el objeto se creó en la consola, no en el documento.</li>
+<li class="fragment"><code>'datos/pinguinos.csv' does not exist</code>: la ruta no es relativa al proyecto, o el archivo no está ahí.</li>
+</ul></li>
+<li class="fragment">Truco: antes de renderizar, <strong>Session → Restart R</strong> y corre todos los fragmentos en orden (<strong>Run All</strong>). Si funciona así, funcionará al renderizar.</li>
+</ul>
+</section>
+<section id="section-3" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:37.5%;">
+
+</div><div class="column" style="width:60%;">
+<div class="title" data-id="title">
+<p><a href="../ejercicios-4.html#parte-2" target="_blank">Ejercicios, Parte 2</a></p>
+</div>
+                    <div id="Timer2"></div>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            initializeTimer("Timer2", 900, "interaction");
                         });
                     </script>
                 
 </div></div>
 
 <img data-src="images/marcha.png" class="image-left r-stretch"></section></section>
+<section>
+<section id="figuras" class="title-slide slide level1 center">
+<h1>Figuras</h1>
+
+</section>
+<section id="imágenes-guardadas" class="slide level2 smaller">
+<h2>Imágenes guardadas</h2>
+<p>Para una foto, un logo o un diagrama que ya tienes como archivo:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a></a><span class="al">![Logo del curso](images/icon1_nb.png)</span>{fig-align="center" width=15%}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/icon1_nb.png" style="width:15.0%"></p>
+<figcaption>Logo del curso</figcaption>
+</figure>
+</div>
+<ul>
+<li class="fragment">Guarda las imágenes en una carpeta del proyecto, por ejemplo <code>images/</code>, y escribe la ruta desde ahí.</li>
+<li class="fragment"><code>width</code> en porcentaje del ancho de la página; <code>fig-align</code> para centrar.</li>
+</ul>
+</div>
+</section>
+<section id="figuras-desde-el-código" class="slide level2 smaller">
+<h2>Figuras desde el código</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a></a><span class="in">```{r}</span></span>
+<span id="cb14-2"><a></a><span class="co">#| fig-cap: "Masa corporal por especie."</span></span>
+<span id="cb14-3"><a></a><span class="fu">ggplot</span>(pinguinos,</span>
+<span id="cb14-4"><a></a>       <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g,</span>
+<span id="cb14-5"><a></a>           <span class="at">fill =</span> species)) <span class="sc">+</span></span>
+<span id="cb14-6"><a></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb14-7"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Masa corporal (g)"</span>) <span class="sc">+</span></span>
+<span id="cb14-8"><a></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb14-9"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column fragment" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="modulo-4_files/figure-revealjs/unnamed-chunk-2-1.png" width="960"></p>
+<figcaption>Masa corporal por especie.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<ul>
+<li>Un fragmento que produce un gráfico lo pone en el documento. <code>fig-cap</code> le agrega un título debajo.</li>
+</ul>
+</section>
+<section id="el-tamaño-de-las-figuras" class="slide level2 smaller">
+<h2>El tamaño de las figuras</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Qué controla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>fig-width</code>, <code>fig-height</code></td>
+<td style="text-align: left;">el tamaño con el que R <strong>dibuja</strong> la figura, en pulgadas</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fig-asp</code></td>
+<td style="text-align: left;">la proporción alto/ancho (0.618 es la proporción áurea)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>out-width</code></td>
+<td style="text-align: left;">el tamaño con el que se <strong>muestra</strong>, en % del ancho de la página</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fig-align</code></td>
+<td style="text-align: left;"><code>left</code>, <code>center</code> o <code>right</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>fig-dpi</code></td>
+<td style="text-align: left;">la resolución, para png</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Para todo el documento, en el encabezado:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb15-2"><a></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb15-3"><a></a><span class="at">    </span><span class="fu">fig-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">6</span></span>
+<span id="cb15-4"><a></a><span class="at">    </span><span class="fu">fig-asp</span><span class="kw">:</span><span class="at"> </span><span class="fl">0.618</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:50%;">
+<p>Para una figura, en su fragmento:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a></a><span class="co">#| fig-asp: 0.4</span></span>
+<span id="cb16-2"><a></a><span class="co">#| out-width: "70%"</span></span>
+<span id="cb16-3"><a></a><span class="co">#| fig-align: center</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></div>
+</div>
+</section>
+<section id="varias-figuras-juntas" class="slide level2 smaller">
+<h2>Varias figuras juntas</h2>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a></a><span class="in">```{r}</span></span>
+<span id="cb17-2"><a></a><span class="co">#| layout-ncol: 2</span></span>
+<span id="cb17-3"><a></a><span class="co">#| fig-height: 4</span></span>
+<span id="cb17-4"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> body_mass_g)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>)</span>
+<span id="cb17-5"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>()</span>
+<span id="cb17-6"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="modulo-4_files/figure-revealjs/unnamed-chunk-3-1.png" width="960"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img data-src="modulo-4_files/figure-revealjs/unnamed-chunk-3-2.png" width="960"></p>
+</div>
+</div>
+</div>
+<ul>
+<li><code>layout-ncol: 2</code> pone las figuras de un fragmento en dos columnas. También existe <code>layout-nrow</code>.</li>
+</ul>
+</section></section>
+<section>
+<section id="tablas" class="title-slide slide level1 center">
+<h1>Tablas</h1>
+
+</section>
+<section id="tablas-desde-el-código" class="slide level2 smaller">
+<h2>Tablas desde el código</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>Por defecto, una tabla se imprime como en la consola:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a></a><span class="in">```{r}</span></span>
+<span id="cb18-2"><a></a>resumen <span class="ot">&lt;-</span> pinguinos <span class="sc">%&gt;%</span></span>
+<span id="cb18-3"><a></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb18-4"><a></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb18-5"><a></a>            <span class="at">masa =</span> <span class="fu">mean</span>(body_mass_g))</span>
+<span id="cb18-6"><a></a>resumen</span>
+<span id="cb18-7"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  species       n  masa
+  &lt;fct&gt;     &lt;int&gt; &lt;dbl&gt;
+1 Adelie      146 3706.
+2 Chinstrap    68 3733.
+3 Gentoo      119 5092.</code></pre>
+</div>
+</div>
+</div><div class="column fragment" style="width:50%;">
+<p>Con <code>knitr::kable()</code> se convierte en una tabla de verdad:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a></a><span class="in">```{r}</span></span>
+<span id="cb20-2"><a></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resumen, <span class="at">digits =</span> <span class="dv">0</span>,</span>
+<span id="cb20-3"><a></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Especie"</span>, <span class="st">"n"</span>,</span>
+<span id="cb20-4"><a></a>                <span class="st">"Masa media (g)"</span>))</span>
+<span id="cb20-5"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Especie</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Masa media (g)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Adelie</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">3706</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chinstrap</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">3733</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gentoo</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">5092</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+</section>
+<section id="tablas-con-flextable" class="slide level2 smaller">
+<h2>Tablas con <code>{flextable}</code></h2>
+<p><code>{flextable}</code> da más control sobre el formato, y la misma tabla funciona en html, Word y PDF:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb21-1"><a></a><span class="in">```{r}</span></span>
+<span id="cb21-2"><a></a><span class="fu">library</span>(flextable)</span>
+<span id="cb21-3"><a></a>resumen <span class="sc">%&gt;%</span></span>
+<span id="cb21-4"><a></a>  <span class="fu">flextable</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb21-5"><a></a>  <span class="fu">set_header_labels</span>(<span class="at">species =</span> <span class="st">"Especie"</span>, <span class="at">masa =</span> <span class="st">"Masa media (g)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-6"><a></a>  <span class="fu">colformat_double</span>(<span class="at">digits =</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-7"><a></a>  <span class="fu">autofit</span>()</span>
+<span id="cb21-8"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="tabwid"><style>.cl-d8bad469{}.cl-9f1c1ce9{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-6477613b{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-a1958ec5{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-261fa677{width:0.939in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-f1b1ecab{width:0.54in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-b620ab4a{width:1.346in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-090ed96a{width:0.939in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-50bef126{width:0.54in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3d57c437{width:1.346in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-1147fdd6{width:0.939in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-afe82dcc{width:0.54in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e5cf79cb{width:1.346in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-d8bad469"><thead><tr style="overflow-wrap:break-word;"><th class="cl-261fa677"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Especie</span></p></th><th class="cl-f1b1ecab"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">n</span></p></th><th class="cl-b620ab4a"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">Masa media (g)</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-090ed96a"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Adelie</span></p></td><td class="cl-50bef126"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">146</span></p></td><td class="cl-3d57c437"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">3,706</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-090ed96a"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Chinstrap</span></p></td><td class="cl-50bef126"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">68</span></p></td><td class="cl-3d57c437"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">3,733</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-1147fdd6"><p class="cl-6477613b"><span class="cl-9f1c1ce9">Gentoo</span></p></td><td class="cl-afe82dcc"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">119</span></p></td><td class="cl-e5cf79cb"><p class="cl-a1958ec5"><span class="cl-9f1c1ce9">5,092</span></p></td></tr></tbody></table></div>
+</div>
+</div>
+</section>
+<section id="referencias-cruzadas" class="slide level2 smaller">
+<h2>Referencias cruzadas</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="sourceCode" id="cb22"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb22-1"><a></a><span class="in">```{r}</span></span>
+<span id="cb22-2"><a></a><span class="co">#| label: fig-masa</span></span>
+<span id="cb22-3"><a></a><span class="co">#| fig-cap: "Masa corporal por especie."</span></span>
+<span id="cb22-4"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(species, body_mass_g)) <span class="sc">+</span></span>
+<span id="cb22-5"><a></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb22-6"><a></a><span class="in">```</span></span>
+<span id="cb22-7"><a></a></span>
+<span id="cb22-8"><a></a><span class="in">```{r}</span></span>
+<span id="cb22-9"><a></a><span class="co">#| label: tbl-masa</span></span>
+<span id="cb22-10"><a></a><span class="co">#| tbl-cap: "Masa corporal media por especie."</span></span>
+<span id="cb22-11"><a></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resumen, <span class="at">digits =</span> <span class="dv">0</span>)</span>
+<span id="cb22-12"><a></a><span class="in">```</span></span>
+<span id="cb22-13"><a></a></span>
+<span id="cb22-14"><a></a>Como se ve en la @fig-masa y en la @tbl-masa,</span>
+<span id="cb22-15"><a></a>los Gentoo son los más pesados.</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li class="fragment">Una etiqueta que empieza con <code>fig-</code> numera la figura; con <code>tbl-</code>, la tabla.</li>
+<li class="fragment"><code>@fig-masa</code> escribe “Figura 1” con un enlace, y se renumera solo si agregas o mueves figuras.</li>
+<li class="fragment">También para secciones: <code>## Resultados {#sec-resultados}</code> y luego <code>@sec-resultados</code>.</li>
+<li class="fragment">Con <code>lang: es</code>, el documento dice “Figura” y “Tabla”.</li>
+</ul>
+</div></div>
+</section></section>
+<section>
+<section id="generar-reportes" class="title-slide slide level1 center">
+<h1>Generar reportes</h1>
+
+</section>
+<section id="html-word-y-pdf" class="slide level2 smaller">
+<h2>html, Word y PDF</h2>
+<div class="sourceCode" id="cb23"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a></a><span class="co">---</span></span>
+<span id="cb23-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
+<span id="cb23-3"><a></a><span class="an">format:</span></span>
+<span id="cb23-4"><a></a><span class="co">  html: default</span></span>
+<span id="cb23-5"><a></a><span class="co">  docx: default</span></span>
+<span id="cb23-6"><a></a><span class="co">  pdf: default</span></span>
+<span id="cb23-7"><a></a><span class="co">---</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li class="fragment">El mismo <code>.qmd</code> produce los tres formatos. En RStudio, la flecha junto a <strong>Render</strong> elige cuál.</li>
+<li class="fragment"><strong>html:</strong> el más rico (interactivo, sin instalar nada más).</li>
+<li class="fragment"><strong>docx:</strong> para quien necesita editar en Word.</li>
+<li class="fragment"><strong>pdf:</strong> necesita TinyTeX.</li>
+</ul>
+<div class="fragment">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="images/pdf_quarto.png" class="quarto-figure quarto-figure-center" style="width:45.0%"></p>
+</figure>
+</div>
+</div>
+</section>
+<section id="opciones-del-formato-html" class="slide level2 smaller">
+<h2>Opciones del formato html</h2>
+<div class="sourceCode" id="cb24"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a></a><span class="co">---</span></span>
+<span id="cb24-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
+<span id="cb24-3"><a></a><span class="an">format:</span></span>
+<span id="cb24-4"><a></a><span class="co">  html:</span></span>
+<span id="cb24-5"><a></a><span class="co">    theme: cosmo</span></span>
+<span id="cb24-6"><a></a><span class="co">    toc: true</span></span>
+<span id="cb24-7"><a></a><span class="co">    number-sections: true</span></span>
+<span id="cb24-8"><a></a><span class="co">    code-fold: true</span></span>
+<span id="cb24-9"><a></a><span class="co">    embed-resources: true</span></span>
+<span id="cb24-10"><a></a><span class="co">---</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li class="fragment"><code>theme</code>: el estilo visual (<code>cosmo</code>, <code>flatly</code>, <code>journal</code>… hay más de 20 en <a href="https://quarto.org/docs/output-formats/html-themes.html" target="_blank">quarto.org</a>).</li>
+<li class="fragment"><code>toc: true</code>: tabla de contenidos; <code>number-sections: true</code>: secciones numeradas.</li>
+<li class="fragment"><code>code-fold: true</code>: el código queda escondido detrás de un botón.</li>
+<li class="fragment"><code>embed-resources: true</code>: <strong>un solo archivo html</strong> con las figuras adentro, listo para enviar por correo.</li>
+</ul>
+</section>
+<section id="opciones-de-word-y-pdf" class="slide level2 smaller">
+<h2>Opciones de Word y PDF</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Word</strong></p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb25-1"><a></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb25-2"><a></a><span class="at">  </span><span class="fu">docx</span><span class="kw">:</span></span>
+<span id="cb25-3"><a></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb25-4"><a></a><span class="at">    </span><span class="fu">reference-doc</span><span class="kw">:</span><span class="at"> plantilla.docx</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li><code>reference-doc</code> toma los estilos (letra, títulos, márgenes) de un Word que ya tengas, por ejemplo la plantilla de tu institución.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><strong>PDF</strong></p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb26-1"><a></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb26-2"><a></a><span class="at">  </span><span class="fu">pdf</span><span class="kw">:</span></span>
+<span id="cb26-3"><a></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb26-4"><a></a><span class="at">    </span><span class="fu">number-sections</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb26-5"><a></a><span class="at">    </span><span class="fu">papersize</span><span class="kw">:</span><span class="at"> a4</span></span>
+<span id="cb26-6"><a></a><span class="at">    </span><span class="fu">fig-format</span><span class="kw">:</span><span class="at"> png</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<ul>
+<li>Las figuras de un PDF son vectoriales. Con miles de puntos, el archivo se vuelve pesado: <code>fig-format: png</code> lo evita.</li>
+</ul>
+</div></div>
+</section>
+<section id="presentaciones" class="slide level2 smaller">
+<h2>Presentaciones</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="sourceCode" id="cb27"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb27-1"><a></a><span class="co">---</span></span>
+<span id="cb27-2"><a></a><span class="an">title:</span><span class="co"> "Pingüinos del archipiélago Palmer"</span></span>
+<span id="cb27-3"><a></a><span class="an">format:</span><span class="co"> revealjs</span></span>
+<span id="cb27-4"><a></a><span class="co">---</span></span>
+<span id="cb27-5"><a></a></span>
+<span id="cb27-6"><a></a><span class="fu">## Los datos</span></span>
+<span id="cb27-7"><a></a></span>
+<span id="cb27-8"><a></a><span class="ss">- </span>333 pingüinos de tres especies</span>
+<span id="cb27-9"><a></a></span>
+<span id="cb27-10"><a></a><span class="fu">## La masa</span></span>
+<span id="cb27-11"><a></a></span>
+<span id="cb27-12"><a></a><span class="in">```{r}</span></span>
+<span id="cb27-13"><a></a><span class="fu">ggplot</span>(pinguinos, <span class="fu">aes</span>(species, body_mass_g)) <span class="sc">+</span></span>
+<span id="cb27-14"><a></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb27-15"><a></a><span class="in">```</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li class="fragment">Cada <code>##</code> empieza una diapositiva nueva.</li>
+<li class="fragment"><code>format: revealjs</code>: una presentación web, como estas diapositivas.</li>
+<li class="fragment"><code>format: pptx</code>: un PowerPoint editable.</li>
+<li class="fragment">Todo lo que vimos (código, figuras, tablas, ecuaciones) funciona igual.</li>
+</ul>
+</div></div>
+</section>
+<section id="un-reporte-reproducible" class="slide level2 smaller">
+<h2>Un reporte reproducible</h2>
+<ol type="1">
+<li class="fragment">Todo en un <strong>proyecto</strong> de RStudio, con rutas relativas.</li>
+<li class="fragment">Los <strong>datos originales</strong> no se tocan: la limpieza se hace con código, dentro del documento.</li>
+<li class="fragment">Al inicio, un fragmento con todos los <code>library()</code>.</li>
+<li class="fragment">Los números del texto, con <strong>código en línea</strong>.</li>
+<li class="fragment">Figuras y tablas con <strong>etiqueta y título</strong>, citadas con <code>@fig-</code> y <code>@tbl-</code>.</li>
+<li class="fragment"><strong>Session → Restart R</strong> y renderiza: si funciona en una sesión limpia, funcionará en otra computadora.</li>
+</ol>
+<div class="fragment">
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Prueba de fuego: ¿podría un colega obtener el mismo reporte solo con tu carpeta y el botón <strong>Render</strong>?</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="section-4" class="slide level2">
+<h2></h2>
+<div class="columns">
+<div class="column" style="width:37.5%;">
+
+</div><div class="column" style="width:60%;">
+<div class="title" data-id="title">
+<p><a href="../ejercicios-4.html#parte-3" target="_blank">Ejercicios, Parte 3</a></p>
+</div>
+                    <div id="Timer3"></div>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            initializeTimer("Timer3", 1200, "interaction");
+                        });
+                    </script>
+                
+</div></div>
+
+<img data-src="images/korean.png" class="image-left r-stretch"></section></section>
 <section>
 <section id="cierre-del-curso" class="title-slide slide level1 center">
 <h1>Cierre del curso</h1>
@@ -537,18 +1245,28 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Transformar y resumir tablas con <code>{dplyr}</code>, y hacer los primeros gráficos.</td>
+<td style="text-align: left;">Transformar, resumir y cambiar el formato de tablas con <code>{dplyr}</code> y <code>{tidyr}</code>, y construir y mejorar gráficos con <code>{ggplot2}</code>.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Elegir, mejorar y exportar gráficos con <code>{ggplot2}</code>.</td>
+<td style="text-align: left;">Elegir el gráfico según las variables, combinarlos y exportarlos, añadir estadísticos y usar <code>{tidyplots}</code> y <code>{GWalkR}</code>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Reunir análisis, figuras y texto en un reporte reproducible.</td>
+<td style="text-align: left;">Reunir análisis, figuras y texto en un reporte reproducible con Quarto.</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="para-seguir-aprendiendo" class="slide level2 smaller">
+<h2>Para seguir aprendiendo</h2>
+<ul>
+<li class="fragment">La documentación oficial: <a href="https://quarto.org/" target="_blank">quarto.org</a>, con guías para cada formato y una galería de ejemplos.</li>
+<li class="fragment">El capítulo de Quarto de <a href="https://r4ds.hadley.nz/quarto.html" target="_blank"><em>R for Data Science</em></a> (2.ª edición, gratis en línea).</li>
+<li class="fragment">Cuando algo no funciona: busca el mensaje de error, o revisa los <a href="https://github.com/quarto-dev/quarto-cli/issues" target="_blank"><em>issues</em> de Quarto en GitHub</a>.</li>
+<li class="fragment">Quarto es joven y crece rápido: cada versión trae funciones nuevas. Los conceptos de hoy (YAML, Markdown, fragmentos) no cambian.</li>
+<li class="fragment">Lo más útil: tomar tu próximo análisis y escribirlo directamente en un <code>.qmd</code>.</li>
+</ul>
 </section>
 <section id="examen-y-certificado" class="slide level2 smaller">
 <h2>Examen y certificado</h2>
@@ -559,7 +1277,7 @@
 <li class="fragment">Antes del examen, completa <strong>todos</strong> los <a href="../ejercicios-4.html" target="_blank">ejercicios</a> del Módulo 4 y repasa las <a href="../autoevaluacion-1.html" target="_blank">autoevaluaciones</a>.</li>
 </ul>
 </section>
-<section id="section-2" class="slide level2">
+<section id="section-5" class="slide level2">
 <h2></h2>
 <div class="columns">
 <div class="column" style="width:60%;">
